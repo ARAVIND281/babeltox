@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-09-27T14:29:16.413568+00:00",
+  "method": "Public GitHub repository metadata and commit lookup only. No source executed, services probed, or vulnerability determination made.",
+  "rows": [
+    {
+      "requested_repository": "BerriAI/litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "classification": "not_yet_audited",
+      "status": "reachable",
+      "repository": "BerriAI/litellm",
+      "commit": "f4308bc124eebc783dfc51790ce8db27ed21ae00",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested_repository": "langchain-ai/langchain",
+      "url": "https://github.com/langchain-ai/langchain",
+      "classification": "not_yet_audited",
+      "status": "reachable",
+      "repository": "langchain-ai/langchain",
+      "commit": "80b74090515a594cc8421fb2d82e98f4e256c29f",
+      "default_branch": "master",
+      "archived": false
+    },
+    {
+      "requested_repository": "microsoft/semantic-kernel",
+      "url": "https://github.com/microsoft/semantic-kernel",
+      "classification": "not_yet_audited",
+      "status": "reachable",
+      "repository": "microsoft/semantic-kernel",
+      "commit": "ca40aa7226531d28a721d0ca0e451d0aaf86dafc",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested_repository": "pydantic/pydantic-ai",
+      "url": "https://github.com/pydantic/pydantic-ai",
+      "classification": "not_yet_audited",
+      "status": "reachable",
+      "repository": "pydantic/pydantic-ai",
+      "commit": "69eb81bde23c8db52ee8617217bdaf46bf0468df",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested_repository": "deepset-ai/haystack",
+      "url": "https://github.com/deepset-ai/haystack",
+      "classification": "not_yet_audited",
+      "status": "reachable",
+      "repository": "deepset-ai/haystack",
+      "commit": "8a5406eea71a0fc19e94c4b9a5cd96df2158a45a",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested_repository": "microsoft/mcp-gateway",
+      "url": "https://github.com/microsoft/mcp-gateway",
+      "classification": "not_yet_audited",
+      "status": "reachable",
+      "repository": "microsoft/mcp-gateway",
+      "commit": "3594c4eee36308ac131aad1c946ea14140b4353d",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested_repository": "invariantlabs-ai/mcp-scan",
+      "url": "https://github.com/invariantlabs-ai/mcp-scan",
+      "classification": "not_yet_audited",
+      "status": "reachable",
+      "repository": "snyk/agent-scan",
+      "commit": "2527530b842e681404a8daad06c65f1973fc90c8",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested_repository": "IBM/mcp-context-forge",
+      "repository": "IBM/mcp-context-forge",
+      "url": "https://github.com/IBM/mcp-context-forge",
+      "commit": "d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7",
+      "default_branch": "main",
+      "archived": false,
+      "status": "reachable",
+      "classification": "not_yet_audited",
+      "selection_note": "Replaces an HTTP-404 candidate before any source inspection."
+    }
+  ],
+  "excluded_unreachable_candidates": [
+    {
+      "requested_repository": "LassoSecurity/mcp-gateway",
+      "url": "https://github.com/LassoSecurity/mcp-gateway",
+      "classification": "not_yet_audited",
+      "status": "unavailable",
+      "error_type": "HTTPError",
+      "http_code": 404
+    }
+  ]
+}

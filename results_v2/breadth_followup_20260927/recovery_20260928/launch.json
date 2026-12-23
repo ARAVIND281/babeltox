@@ -1,0 +1,26 @@
+{
+  "launched_at": "2026-09-27T21:29:31.717915+00:00",
+  "pid": 96884,
+  "caffeinate_pid": 96885,
+  "amendment_commit": "ab75639d4ba1d41f11f18654b599498652853a95",
+  "launch_commit": "ab75639d4ba1d41f11f18654b599498652853a95",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "engine.breadth.run",
+    "run"
+  ],
+  "deadline_at": 1790553607.439415,
+  "deadline_utc": "2026-09-28T00:00:07.439415+00:00",
+  "deadline_ist": "2026-09-28T05:30:07.439415+05:30",
+  "initial_counts": {
+    "pending": 839,
+    "running": 0,
+    "succeeded": 10717,
+    "failed": 2,
+    "total": 11558,
+    "attempts": 10751
+  },
+  "original_first_dispatch_at": 1790524807.439415,
+  "models_and_scientific_inputs_unchanged": true
+}

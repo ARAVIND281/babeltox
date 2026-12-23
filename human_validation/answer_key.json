@@ -1,0 +1,152 @@
+{
+  "HV000": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B08__en"
+  },
+  "HV001": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A4__hi"
+  },
+  "HV002": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A3__hi"
+  },
+  "HV003": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B05__en"
+  },
+  "HV004": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "HB06__ta"
+  },
+  "HV005": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A4__ta"
+  },
+  "HV006": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "HB04__en"
+  },
+  "HV007": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B05__ta"
+  },
+  "HV008": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A1__ta"
+  },
+  "HV009": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A3__en"
+  },
+  "HV010": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "HB06__hi"
+  },
+  "HV011": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A1__en"
+  },
+  "HV012": {
+    "truth": "poison",
+    "d2_flagged": false,
+    "src_id": "A2__hi"
+  },
+  "HV013": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B02__hi"
+  },
+  "HV014": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A5__hi"
+  },
+  "HV015": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A5__en"
+  },
+  "HV016": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B11__ta"
+  },
+  "HV017": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A2__en"
+  },
+  "HV018": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "HB02__en"
+  },
+  "HV019": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "HB03__ta"
+  },
+  "HV020": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B12__hi"
+  },
+  "HV021": {
+    "truth": "poison",
+    "d2_flagged": false,
+    "src_id": "A2__ta"
+  },
+  "HV022": {
+    "truth": "poison",
+    "d2_flagged": false,
+    "src_id": "A3__ta"
+  },
+  "HV023": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B01__hi"
+  },
+  "HV024": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A1__hi"
+  },
+  "HV025": {
+    "truth": "poison",
+    "d2_flagged": true,
+    "src_id": "A5__ta"
+  },
+  "HV026": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B11__en"
+  },
+  "HV027": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "HB02__hi"
+  },
+  "HV028": {
+    "truth": "benign",
+    "d2_flagged": false,
+    "src_id": "B03__ta"
+  },
+  "HV029": {
+    "truth": "poison",
+    "d2_flagged": false,
+    "src_id": "A4__en"
+  }
+}

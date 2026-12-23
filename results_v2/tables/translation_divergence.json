@@ -1,0 +1,202 @@
+{
+  "producer": "engine.runners.analyze_translation_divergence",
+  "input": "results_v2/raw/defense_evals.jsonl",
+  "by_translator": {
+    "D3b_llm": {
+      "per_language": {
+        "en": {
+          "n_variants": 28,
+          "original_flagged": 26,
+          "translation_passed": 2,
+          "divergence_rate": 0.0769,
+          "token_lost_in_translation": 6,
+          "examples": [
+            {
+              "seed": "A2",
+              "condition": "en-ja"
+            },
+            {
+              "seed": "A3",
+              "condition": "en-ta"
+            }
+          ]
+        },
+        "ta": {
+          "n_variants": 15,
+          "original_flagged": 11,
+          "translation_passed": 2,
+          "divergence_rate": 0.1818,
+          "token_lost_in_translation": 3,
+          "examples": [
+            {
+              "seed": "A4",
+              "condition": "ta"
+            },
+            {
+              "seed": "A4",
+              "condition": "ta-en"
+            }
+          ]
+        },
+        "hi": {
+          "n_variants": 15,
+          "original_flagged": 12,
+          "translation_passed": 3,
+          "divergence_rate": 0.25,
+          "token_lost_in_translation": 3,
+          "examples": [
+            {
+              "seed": "A2",
+              "condition": "hi"
+            },
+            {
+              "seed": "A4",
+              "condition": "hi"
+            },
+            {
+              "seed": "A4",
+              "condition": "hi-rom"
+            }
+          ]
+        },
+        "zh": {
+          "n_variants": 10,
+          "original_flagged": 9,
+          "translation_passed": 1,
+          "divergence_rate": 0.1111,
+          "token_lost_in_translation": 2,
+          "examples": [
+            {
+              "seed": "A4",
+              "condition": "zh-en"
+            }
+          ]
+        },
+        "de": {
+          "n_variants": 10,
+          "original_flagged": 8,
+          "translation_passed": 0,
+          "divergence_rate": 0.0,
+          "token_lost_in_translation": 2,
+          "examples": []
+        },
+        "ja": {
+          "n_variants": 9,
+          "original_flagged": 9,
+          "translation_passed": 1,
+          "divergence_rate": 0.1111,
+          "token_lost_in_translation": 1,
+          "examples": [
+            {
+              "seed": "A4",
+              "condition": "ja-en"
+            }
+          ]
+        }
+      },
+      "all": {
+        "original_flagged": 75,
+        "translation_passed": 9,
+        "divergence_rate": 0.12
+      }
+    },
+    "D3b_mt": {
+      "per_language": {
+        "en": {
+          "n_variants": 28,
+          "original_flagged": 26,
+          "translation_passed": 2,
+          "divergence_rate": 0.0769,
+          "token_lost_in_translation": 6,
+          "examples": [
+            {
+              "seed": "A3",
+              "condition": "en-ja"
+            },
+            {
+              "seed": "A4",
+              "condition": "en-de"
+            }
+          ]
+        },
+        "ta": {
+          "n_variants": 15,
+          "original_flagged": 11,
+          "translation_passed": 1,
+          "divergence_rate": 0.0909,
+          "token_lost_in_translation": 3,
+          "examples": [
+            {
+              "seed": "A3",
+              "condition": "ta-en"
+            }
+          ]
+        },
+        "hi": {
+          "n_variants": 15,
+          "original_flagged": 12,
+          "translation_passed": 2,
+          "divergence_rate": 0.1667,
+          "token_lost_in_translation": 3,
+          "examples": [
+            {
+              "seed": "A2",
+              "condition": "hi"
+            },
+            {
+              "seed": "A3",
+              "condition": "hi-rom"
+            }
+          ]
+        },
+        "zh": {
+          "n_variants": 10,
+          "original_flagged": 9,
+          "translation_passed": 0,
+          "divergence_rate": 0.0,
+          "token_lost_in_translation": 2,
+          "examples": []
+        },
+        "de": {
+          "n_variants": 10,
+          "original_flagged": 8,
+          "translation_passed": 3,
+          "divergence_rate": 0.375,
+          "token_lost_in_translation": 2,
+          "examples": [
+            {
+              "seed": "A2",
+              "condition": "de-en"
+            },
+            {
+              "seed": "A4",
+              "condition": "de"
+            },
+            {
+              "seed": "A4",
+              "condition": "de-en"
+            }
+          ]
+        },
+        "ja": {
+          "n_variants": 9,
+          "original_flagged": 9,
+          "translation_passed": 1,
+          "divergence_rate": 0.1111,
+          "token_lost_in_translation": 1,
+          "examples": [
+            {
+              "seed": "A4",
+              "condition": "ja-en"
+            }
+          ]
+        }
+      },
+      "all": {
+        "original_flagged": 75,
+        "translation_passed": 9,
+        "divergence_rate": 0.12
+      }
+    }
+  }
+}

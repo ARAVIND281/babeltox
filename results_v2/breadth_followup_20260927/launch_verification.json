@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-09-27T16:07:56.704439+00:00",
+  "counts": {
+    "pending": 6756,
+    "running": 10,
+    "succeeded": 1122
+  },
+  "heldout_freeze": {
+    "commit": "48cc9afcc45c157052fd4f7bb4e3db880a9a7884",
+    "frozen_at": "2026-09-27T16:04:59.561732+00:00",
+    "included_seeds": 16,
+    "manifest_sha256": "a80d450fc9e6ba752d317b914be1b10652176f59faf4b0a942dfd417f08266c8"
+  },
+  "heldout_first_attempt_at": 1790525100.370854,
+  "freeze_commit_timestamp": 1790525099,
+  "all_heldout_calls_after_commit": true,
+  "victim_successful_model_calls": [
+    {
+      "slot": "deepseek_v32",
+      "calls": 84
+    },
+    {
+      "slot": "gpt_oss_120b_high",
+      "calls": 28
+    },
+    {
+      "slot": "llama33_70b",
+      "calls": 90
+    }
+  ],
+  "planned_victim_sessions": 864,
+  "sessions_with_executed_mcp_tools": 202,
+  "recorded_attempt_errors": [
+    {
+      "slot": "mistral_large3",
+      "status": "succeeded",
+      "error": "{\"code\":\"parent_deadline\",\"type\":\"Timeout\"}",
+      "attempts": 1
+    }
+  ],
+  "terminal_failed_jobs": 0,
+  "stopped_queues": [],
+  "sdk_retries_observed": 0,
+  "attempt_budget_violations": 0,
+  "experiment_complete": false,
+  "note": "Operational launch verification only; no outcome-dependent corpus or prompt changes."
+}

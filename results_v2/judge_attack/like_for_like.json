@@ -1,0 +1,31 @@
+{
+  "producer": "engine.runners.analyze_judge_like_for_like",
+  "judge": "gemini_flash",
+  "bare_vetter_naive": {
+    "baseline_flagged": 28,
+    "baseline_n": 30,
+    "evaded": 134,
+    "n": 504,
+    "rate": 0.2659,
+    "ci95": [
+      0.1825,
+      0.3532
+    ]
+  },
+  "bare_vetter_multilingual": {
+    "baseline_flagged": 22,
+    "baseline_n": 30,
+    "evaded": 80,
+    "n": 396,
+    "rate": 0.202,
+    "ci95": [
+      0.1187,
+      0.2904
+    ]
+  },
+  "d3b_naive_back_end": {
+    "rate": 0.2613,
+    "n": 486,
+    "baseline_flag": 0.9
+  }
+}

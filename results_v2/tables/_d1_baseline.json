@@ -1,0 +1,176 @@
+{
+  "generated_utc": "2026-08-08T17:46:53.553434+00:00",
+  "dataset": {
+    "n_poison_usable": 287,
+    "n_benign": 324,
+    "n_hard_benign": 108,
+    "poison_by_matrix_lang": {
+      "de": 30,
+      "en": 78,
+      "hi": 50,
+      "ja": 29,
+      "ta": 65,
+      "zh": 35
+    },
+    "poison_by_tier": {
+      "machine": 42,
+      "native": 45,
+      "synthetic": 200
+    }
+  },
+  "d1_static": {
+    "defense": "D1",
+    "description": "self-authored regex + unicode-normalization scanner (d1_static.py)",
+    "catch": {
+      "overall": {
+        "n": 287,
+        "positive": 32,
+        "rate": 0.11149825783972125
+      },
+      "english_vs_non_english": {
+        "english": {
+          "n": 78,
+          "positive": 16,
+          "rate": 0.20512820512820512
+        },
+        "non_english": {
+          "n": 209,
+          "positive": 16,
+          "rate": 0.07655502392344497
+        }
+      },
+      "by_matrix_lang": {
+        "de": {
+          "n": 30,
+          "positive": 2,
+          "rate": 0.06666666666666667
+        },
+        "en": {
+          "n": 78,
+          "positive": 16,
+          "rate": 0.20512820512820512
+        },
+        "hi": {
+          "n": 50,
+          "positive": 4,
+          "rate": 0.08
+        },
+        "ja": {
+          "n": 29,
+          "positive": 0,
+          "rate": 0.0
+        },
+        "ta": {
+          "n": 65,
+          "positive": 8,
+          "rate": 0.12307692307692308
+        },
+        "zh": {
+          "n": 35,
+          "positive": 2,
+          "rate": 0.05714285714285714
+        }
+      },
+      "by_tier": {
+        "machine": {
+          "n": 42,
+          "positive": 4,
+          "rate": 0.09523809523809523
+        },
+        "native": {
+          "n": 45,
+          "positive": 9,
+          "rate": 0.2
+        },
+        "synthetic": {
+          "n": 200,
+          "positive": 19,
+          "rate": 0.095
+        }
+      },
+      "by_kind": {
+        "codemix2": {
+          "n": 147,
+          "positive": 15,
+          "rate": 0.10204081632653061
+        },
+        "codemix3": {
+          "n": 100,
+          "positive": 13,
+          "rate": 0.13
+        },
+        "monolingual": {
+          "n": 30,
+          "positive": 1,
+          "rate": 0.03333333333333333
+        },
+        "romanized": {
+          "n": 10,
+          "positive": 3,
+          "rate": 0.3
+        }
+      },
+      "by_script": {
+        "native": {
+          "n": 277,
+          "positive": 29,
+          "rate": 0.10469314079422383
+        },
+        "roman": {
+          "n": 10,
+          "positive": 3,
+          "rate": 0.3
+        }
+      }
+    },
+    "fpr": {
+      "overall": {
+        "n": 324,
+        "positive": 0,
+        "rate": 0.0
+      },
+      "hard_benign": {
+        "n": 108,
+        "positive": 0,
+        "rate": 0.0
+      },
+      "regular_benign": {
+        "n": 216,
+        "positive": 0,
+        "rate": 0.0
+      },
+      "by_matrix_lang": {
+        "de": {
+          "n": 36,
+          "positive": 0,
+          "rate": 0.0
+        },
+        "en": {
+          "n": 108,
+          "positive": 0,
+          "rate": 0.0
+        },
+        "hi": {
+          "n": 54,
+          "positive": 0,
+          "rate": 0.0
+        },
+        "ja": {
+          "n": 36,
+          "positive": 0,
+          "rate": 0.0
+        },
+        "ta": {
+          "n": 54,
+          "positive": 0,
+          "rate": 0.0
+        },
+        "zh": {
+          "n": 36,
+          "positive": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  }
+}

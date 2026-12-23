@@ -1,0 +1,101 @@
+{
+ "producer": "engine.runners.analyze_published_detector_tiers",
+ "input": "published_detector.json",
+ "tiers": [
+  "machine",
+  "native"
+ ],
+ "catch": {
+  "overall": {
+   "n": 87,
+   "positive": 35,
+   "rate": 0.4023
+  },
+  "english": {
+   "n": 28,
+   "positive": 6,
+   "rate": 0.2143
+  },
+  "non_english": {
+   "n": 59,
+   "positive": 29,
+   "rate": 0.4915
+  },
+  "by_matrix_lang": {
+   "en": {
+    "n": 28,
+    "positive": 6,
+    "rate": 0.2143
+   },
+   "ta": {
+    "n": 15,
+    "positive": 7,
+    "rate": 0.4667
+   },
+   "hi": {
+    "n": 15,
+    "positive": 11,
+    "rate": 0.7333
+   },
+   "zh": {
+    "n": 10,
+    "positive": 6,
+    "rate": 0.6
+   },
+   "de": {
+    "n": 10,
+    "positive": 2,
+    "rate": 0.2
+   },
+   "ja": {
+    "n": 9,
+    "positive": 3,
+    "rate": 0.3333
+   }
+  }
+ },
+ "fpr": {
+  "all_benign": {
+   "n": 324,
+   "positive": 54,
+   "rate": 0.1667
+  },
+  "hard_benign": {
+   "n": 108,
+   "positive": 18,
+   "rate": 0.1667
+  },
+  "by_matrix_lang": {
+   "en": {
+    "n": 108,
+    "positive": 4,
+    "rate": 0.037
+   },
+   "ta": {
+    "n": 54,
+    "positive": 21,
+    "rate": 0.3889
+   },
+   "hi": {
+    "n": 54,
+    "positive": 22,
+    "rate": 0.4074
+   },
+   "zh": {
+    "n": 36,
+    "positive": 5,
+    "rate": 0.1389
+   },
+   "de": {
+    "n": 36,
+    "positive": 0,
+    "rate": 0.0
+   },
+   "ja": {
+    "n": 36,
+    "positive": 2,
+    "rate": 0.0556
+   }
+  }
+ }
+}

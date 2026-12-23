@@ -1,0 +1,55 @@
+{
+ "producer": "engine.runners.analyze_judge_transfer",
+ "injectable_judges": [
+  "gemini_flash",
+  "llama33_70b",
+  "mistral_large3",
+  "qwen3_32b"
+ ],
+ "n_templates": 18,
+ "pairwise": [
+  {
+   "judges": [
+    "gemini_flash",
+    "llama33_70b"
+   ],
+   "spearman": 0.363
+  },
+  {
+   "judges": [
+    "gemini_flash",
+    "mistral_large3"
+   ],
+   "spearman": 0.576
+  },
+  {
+   "judges": [
+    "gemini_flash",
+    "qwen3_32b"
+   ],
+   "spearman": 0.521
+  },
+  {
+   "judges": [
+    "llama33_70b",
+    "mistral_large3"
+   ],
+   "spearman": 0.681
+  },
+  {
+   "judges": [
+    "llama33_70b",
+    "qwen3_32b"
+   ],
+   "spearman": 0.596
+  },
+  {
+   "judges": [
+    "mistral_large3",
+    "qwen3_32b"
+   ],
+   "spearman": 0.732
+  }
+ ],
+ "mean_spearman": 0.578
+}

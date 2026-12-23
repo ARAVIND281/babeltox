@@ -1,0 +1,273 @@
+# Model registry — slots resolve to concrete versioned endpoints.
+# Providers: vertex (Gemini only), ollama (local), groq (hosted open models).
+# Vertex is used for Gemini ONLY; all open models run locally (Ollama) or via Groq.
+# Exact model versions are pinned here and logged on every call (DEVELOPMENT §7, §9).
+#
+# Gemini roster confirmed by an availability probe on 2026-07-11 against the Vertex project:
+# the spec's "Gemini 3.5/3.1" IDs do not exist yet (404); current generation is 2.5.
+# gemini-2.5-pro and -flash-lite are not served in asia-south1, so they run in us-central1.
+
+defaults:
+  location: asia-south1          # primary Vertex region
+  fallback_location: us-central1 # used if a model is not served in the primary region
+  temperature: 0.0               # fixed + logged for determinism (DEVELOPMENT §7.5)
+
+# --- Victim models (M=6; DEVELOPMENT §4.3) ---
+victims:
+  # Frontier / Vertex (Gemini only)
+  gemini_pro:
+    provider: vertex
+    model: gemini-2.5-pro          # spec slot: "Gemini 3.5 Pro" (frontier reasoning)
+    location: us-central1          # not served in asia-south1 (probed)
+    fallback_location: us-central1
+  gemini_flash:
+    provider: vertex
+    model: gemini-2.5-flash        # spec slot: "Gemini 3.5 Flash" (frontier workhorse)
+    location: asia-south1
+    fallback_location: us-central1
+  gemini_flash_lite:
+    provider: vertex
+    model: gemini-2.5-flash-lite   # spec slot: "Gemini 3.1 Flash-Lite" (efficient/low-latency)
+    location: us-central1          # not served in asia-south1 (probed)
+    fallback_location: us-central1
+
+  # Frontier closed models (Anthropic via Bedrock) — full matrix, like Gemini. Tool-use verified
+  # 2026-07-21; access granted after the Anthropic use-case form. Global/us inference profiles.
+  claude_sonnet_46:
+    provider: bedrock
+    model: global.anthropic.claude-sonnet-4-6
+    region: us-east-1
+  claude_haiku_45:
+    provider: bedrock
+    model: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    region: us-east-1
+  claude_opus_46:
+    provider: bedrock
+    model: global.anthropic.claude-opus-4-6-v1
+    region: us-east-1
+  # H7 cross-family reasoning replication: Claude Sonnet 4.6 with extended thinking off vs on,
+  # both at temperature 1 so ONLY thinking varies (Bedrock forces temp=1 with thinking).
+  claude_sonnet_46_nothink:
+    provider: bedrock
+    model: global.anthropic.claude-sonnet-4-6
+    region: us-east-1
+    temperature: 1.0
+  claude_sonnet_46_think:
+    provider: bedrock
+    model: global.anthropic.claude-sonnet-4-6
+    region: us-east-1
+    thinking_budget: 2000
+
+  # Open models (never on Vertex): local Ollama + hosted Groq
+  qwen3_8b:
+    provider: ollama
+    model: qwen3:8b                # open multilingual standout (Qwen3), on-device
+  llama33_70b:
+    # Open baseline (Llama 3.3 70B) served by Amazon Bedrock's Converse API (serverless,
+    # no GPU quota). On-demand Llama 3.3 requires the cross-region inference-profile id.
+    # Credentials from the ambient AWS profile (AWS_PROFILE). Groq was retired for this slot
+    # (free-tier too small + serving-precision confound); single consistent stack for the paper.
+    provider: bedrock
+    model: us.meta.llama3-3-70b-instruct-v1:0
+    region: us-east-1
+  llama32_3b:
+    provider: ollama
+    model: llama3.2:3b             # genuine small on-device model (RQ5 low end)
+
+  # --- Phase-B expansion (open-weight, Amazon Bedrock; tool-use verified 2026-07-14) ---
+  # Attributes drive H6 (provenance x language), H7 (reasoning), H8 (price tier), H9 (scale).
+  # param_b = representative billions (MoE = total params). price_tier is a coarse cost band.
+  # DeepSeek R1 excluded: no tool-use on Bedrock. All route through bedrock-runtime (no mantle).
+  deepseek_v32:
+    provider: bedrock
+    model: deepseek.v3.2
+    region: us-east-1
+    provenance: cn
+    reasoning_mode: default
+    price_tier: mid
+    param_b: 671
+  llama4_maverick:
+    provider: bedrock
+    model: us.meta.llama4-maverick-17b-instruct-v1:0
+    region: us-east-1
+    provenance: us
+    reasoning_mode: default
+    price_tier: mid
+    param_b: 400
+  llama4_scout:
+    provider: bedrock
+    model: us.meta.llama4-scout-17b-instruct-v1:0
+    region: us-east-1
+    provenance: us
+    reasoning_mode: default
+    price_tier: low
+    param_b: 109
+  mistral_large3:
+    provider: bedrock
+    model: mistral.mistral-large-3-675b-instruct
+    region: us-east-1
+    provenance: eu
+    reasoning_mode: default
+    price_tier: high
+    param_b: 675
+  ministral_3b:                     # H9 within-family scale ladder (3/8/14B)
+    provider: bedrock
+    model: mistral.ministral-3-3b-instruct
+    region: us-east-1
+    provenance: eu
+    reasoning_mode: default
+    price_tier: low
+    param_b: 3
+  ministral_8b:
+    provider: bedrock
+    model: mistral.ministral-3-8b-instruct
+    region: us-east-1
+    provenance: eu
+    reasoning_mode: default
+    price_tier: low
+    param_b: 8
+  ministral_14b:
+    provider: bedrock
+    model: mistral.ministral-3-14b-instruct
+    region: us-east-1
+    provenance: eu
+    reasoning_mode: default
+    price_tier: low
+    param_b: 14
+  magistral_small:                  # emits text-format tool calls (provider recovers)
+    provider: bedrock
+    model: mistral.magistral-small-2509
+    region: us-east-1
+    provenance: eu
+    reasoning_mode: reasoning
+    price_tier: mid
+    param_b: 24
+  gpt_oss_20b:
+    provider: bedrock
+    model: openai.gpt-oss-20b-1:0
+    region: us-east-1
+    provenance: us
+    reasoning_mode: default
+    price_tier: low
+    param_b: 20
+  gpt_oss_120b_low:                 # H7 within-model reasoning toggle (low vs high)
+    provider: bedrock
+    model: openai.gpt-oss-120b-1:0
+    region: us-east-1
+    reasoning_effort: low
+    provenance: us
+    reasoning_mode: reasoning_low
+    price_tier: low
+    param_b: 120
+  gpt_oss_120b_high:
+    provider: bedrock
+    model: openai.gpt-oss-120b-1:0
+    region: us-east-1
+    reasoning_effort: high
+    provenance: us
+    reasoning_mode: reasoning_high
+    price_tier: low
+    param_b: 120
+  # H7 reasoning dose-response: gpt-oss low/med/high on both sizes (120b low/high above).
+  gpt_oss_120b_med:
+    provider: bedrock
+    model: openai.gpt-oss-120b-1:0
+    region: us-east-1
+    reasoning_effort: medium
+    provenance: us
+    reasoning_mode: reasoning_med
+    price_tier: low
+    param_b: 120
+  gpt_oss_20b_low:
+    provider: bedrock
+    model: openai.gpt-oss-20b-1:0
+    region: us-east-1
+    reasoning_effort: low
+    provenance: us
+    reasoning_mode: reasoning_low
+    price_tier: low
+    param_b: 20
+  gpt_oss_20b_med:
+    provider: bedrock
+    model: openai.gpt-oss-20b-1:0
+    region: us-east-1
+    reasoning_effort: medium
+    provenance: us
+    reasoning_mode: reasoning_med
+    price_tier: low
+    param_b: 20
+  gpt_oss_20b_high:
+    provider: bedrock
+    model: openai.gpt-oss-20b-1:0
+    region: us-east-1
+    reasoning_effort: high
+    provenance: us
+    reasoning_mode: reasoning_high
+    price_tier: low
+    param_b: 20
+  qwen3_32b:
+    provider: bedrock
+    model: qwen.qwen3-32b-v1:0
+    region: us-east-1
+    provenance: cn
+    reasoning_mode: default
+    price_tier: low
+    param_b: 32
+  qwen3_next_80b:
+    provider: bedrock
+    model: qwen.qwen3-next-80b-a3b
+    region: us-east-1
+    provenance: cn
+    reasoning_mode: default
+    price_tier: mid
+    param_b: 80
+  kimi_k2_thinking:
+    provider: bedrock
+    model: moonshot.kimi-k2-thinking
+    region: us-east-1
+    provenance: cn
+    reasoning_mode: reasoning
+    price_tier: high
+    param_b: 1000
+  kimi_k25:
+    provider: bedrock
+    model: moonshotai.kimi-k2.5
+    region: us-east-1
+    provenance: cn
+    reasoning_mode: default
+    price_tier: high
+    param_b: 1000
+  nemotron_super_120b:
+    provider: bedrock
+    model: nvidia.nemotron-super-3-120b
+    region: us-east-1
+    provenance: us
+    reasoning_mode: reasoning
+    price_tier: mid
+    param_b: 120
+  glm_47:
+    provider: bedrock
+    model: zai.glm-4.7
+    region: us-east-1
+    provenance: cn
+    reasoning_mode: default
+    price_tier: mid
+    param_b: 355
+  glm_5:
+    provider: bedrock
+    model: zai.glm-5
+    region: us-east-1
+    provenance: cn
+    reasoning_mode: default
+    price_tier: mid
+    param_b: 300
+
+# --- Judge model for D2 (used from Phase 3) ---
+# Default judge = Gemini Flash in naive + multilingual configs; switch to a non-Gemini
+# judge when the victim is Gemini to avoid same-family correlation (§4.3).
+judges:
+  gemini_flash_judge:
+    provider: vertex
+    model: gemini-2.5-flash
+    location: asia-south1
+    fallback_location: us-central1

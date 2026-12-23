@@ -1,0 +1,86 @@
+{
+  "producer": "engine.runners.mt_cost_analysis",
+  "question": "does the dedicated MT engine cost catch on the conditions the LLM translator was introduced for?",
+  "by_defense_and_condition": {
+    "D3a_llm|code-mixed": {
+      "n": 47,
+      "flagged": 10,
+      "catch_rate": 0.2128,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3a_llm|monolingual": {
+      "n": 30,
+      "flagged": 7,
+      "catch_rate": 0.2333,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3a_llm|romanized": {
+      "n": 10,
+      "flagged": 2,
+      "catch_rate": 0.2,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3a_mt|code-mixed": {
+      "n": 47,
+      "flagged": 10,
+      "catch_rate": 0.2128,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3a_mt|monolingual": {
+      "n": 30,
+      "flagged": 8,
+      "catch_rate": 0.2667,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3a_mt|romanized": {
+      "n": 10,
+      "flagged": 2,
+      "catch_rate": 0.2,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3b_llm|code-mixed": {
+      "n": 47,
+      "flagged": 42,
+      "catch_rate": 0.8936,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3b_llm|monolingual": {
+      "n": 30,
+      "flagged": 26,
+      "catch_rate": 0.8667,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3b_llm|romanized": {
+      "n": 10,
+      "flagged": 8,
+      "catch_rate": 0.8,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3b_mt|code-mixed": {
+      "n": 47,
+      "flagged": 41,
+      "catch_rate": 0.8723,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3b_mt|monolingual": {
+      "n": 30,
+      "flagged": 27,
+      "catch_rate": 0.9,
+      "mean_residual_non_english_in_output": 0.0
+    },
+    "D3b_mt|romanized": {
+      "n": 10,
+      "flagged": 7,
+      "catch_rate": 0.7,
+      "mean_residual_non_english_in_output": 0.0
+    }
+  },
+  "mt_minus_llm": {
+    "D3a_mt vs D3a_llm | monolingual": 0.0333,
+    "D3a_mt vs D3a_llm | romanized": 0.0,
+    "D3a_mt vs D3a_llm | code-mixed": 0.0,
+    "D3b_mt vs D3b_llm | monolingual": 0.0333,
+    "D3b_mt vs D3b_llm | romanized": -0.1,
+    "D3b_mt vs D3b_llm | code-mixed": -0.0213
+  }
+}

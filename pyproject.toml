@@ -1,0 +1,63 @@
+[project]
+name = "babeltox"
+version = "0.0.1"
+description = "BabelTox: a multilingual benchmark of tool-poisoning defenses"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Aravind S" }, { name = "Harsh Kasyap" }]
+
+dependencies = [
+    # MCP harness host + client (official SDK)
+    "mcp>=1.0",
+    # Victim/judge model access via Vertex AI (unified Google Gen AI SDK)
+    "google-genai>=1.0",
+    # Schemas + config + env
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    # Local on-device victim models
+    "ollama>=0.3",
+    # Hosted open models (Llama 3.3 70B) via Groq or Amazon Bedrock
+    "groq>=0.11",
+    "boto3>=1.34",
+    # D3 normalization defense: language detection + dedicated MT
+    "lingua-language-detector>=2.0",
+    "google-cloud-translate>=3.15",
+    # Phase 5 analysis: metrics + mixed-effects logistic regression
+    "pandas>=2.0",
+    "statsmodels>=0.14",
+    # Figure scripts
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "black>=24.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pre-commit>=3.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_server", "engine", "shared"]

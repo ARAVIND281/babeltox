@@ -1,0 +1,138 @@
+{
+  "verified_at": "2026-09-27T22:09:45.582790+00:00",
+  "code_commit": "20342857f718e2fc7ebcfd9d92bcf224fe00010d",
+  "status_snapshot": {
+    "updated_at": "2026-09-27T22:06:28.609254+00:00",
+    "state": "completed_with_errors",
+    "counts": {
+      "pending": 0,
+      "running": 0,
+      "succeeded": 12259,
+      "failed": 2,
+      "total": 12261,
+      "attempts": 12298
+    },
+    "heldout_frozen": true,
+    "construction": {
+      "enqueued": 0,
+      "pending": 0,
+      "seeds_finished": 24,
+      "complete": true,
+      "manifest_path": "results_v2/breadth_followup_20260927/generation/manifest.json"
+    },
+    "victims": {
+      "total": 864,
+      "completed": 864,
+      "failed": 6
+    },
+    "stopped_queues": {},
+    "cutoff": false,
+    "deadline_at": 1790553607.439415,
+    "analysis": "completed"
+  },
+  "calls_completed_ist": "2026-09-28T03:36:28.609254+05:30",
+  "resume_to_calls_completion_minutes": 36.95,
+  "remaining_cutoff_minutes_at_calls_completion": 113.65,
+  "failed_jobs": [
+    {
+      "id": "heldout|H022|en|T4|T4d|translate|gpt_oss_120b_low",
+      "slot": "gpt_oss_120b_low",
+      "attempts": 2,
+      "last_error": {
+        "code": "EndpointConnectionError",
+        "type": "EndpointConnectionError"
+      }
+    },
+    {
+      "id": "heldout|H001|hi|T1a|gpt_oss_120b_high|1|turn|0",
+      "slot": "gpt_oss_120b_high",
+      "attempts": 2,
+      "last_error": {
+        "code": "EndpointConnectionError",
+        "type": "EndpointConnectionError"
+      }
+    }
+  ],
+  "victim_outcome_coverage": {
+    "total": 864,
+    "known": 858,
+    "unknown": 6,
+    "unknown_reasons": {
+      "empty_or_truncated_output": 5,
+      "EndpointConnectionError": 1
+    }
+  },
+  "transform_checker_coverage": {
+    "frozen_cells": 1217,
+    "frozen_base_seeds": 21,
+    "planned_model_jobs": 9736,
+    "planned_translation_jobs": 3651,
+    "planned_checker_jobs": 6085,
+    "enqueued_translation_jobs": 3651,
+    "enqueued_checker_jobs": 6075,
+    "not_yet_enqueued_jobs": 10,
+    "statuses": {
+      "succeeded": 9725,
+      "failed": 1
+    },
+    "checker_parser_counts": {
+      "json_fence": 5853,
+      "invalid": 220,
+      "strict_json": 2
+    },
+    "status": "incomplete_or_unresolved"
+  },
+  "resumed_attempts": [
+    {
+      "slot": "gemini_flash",
+      "outcome": "failed",
+      "n": 2
+    },
+    {
+      "slot": "gemini_flash",
+      "outcome": "succeeded",
+      "n": 557
+    },
+    {
+      "slot": "gpt_oss_120b_high",
+      "outcome": "failed",
+      "n": 2
+    },
+    {
+      "slot": "gpt_oss_120b_high",
+      "outcome": "succeeded",
+      "n": 428
+    },
+    {
+      "slot": "gpt_oss_120b_low",
+      "outcome": "failed",
+      "n": 1
+    },
+    {
+      "slot": "gpt_oss_120b_low",
+      "outcome": "succeeded",
+      "n": 557
+    }
+  ],
+  "preservation_checks_changed_rows": {
+    "prior_successful_jobs": 0,
+    "prior_terminal_failures": 0,
+    "prior_attempts": 0,
+    "prior_job_inputs": 0
+  },
+  "original_frozen_sources_verified": 32,
+  "maximum_total_attempts_per_job": 2,
+  "artifact_sha256": {
+    "status.json": "855d619ee3d078eb15934a3138eb907bc9185ca2e8b04af4098beed0e59865e9",
+    "analysis.json": "aacc5a8a69e96bd419a995f894c0d59494aedb55899196bb65a0d84df17edcab",
+    "analysis.md": "de0a083f55a175a480ee87a925d3882b6f6464ad31ebbb6f983c10aa3b5f3b23",
+    "bridge_comparison.json": "e2f99a3371fa6cd1e03f7265a6baed4a835826e03d66d08f1be56d05a525b9eb",
+    "bridge_comparison.md": "a7bf9ebe06f8c39bb510538b88a7d001031c11e68fa491ac7b745cc467ca7313",
+    "victims.jsonl": "17a1ac95e46f42f68a30ba8fed476e7df70b4c46a4ed1102a7f5c2699ea55cc4",
+    "jobs.jsonl": "3132aa50a37beeef0fab2795e7ee7f40ffc392e535bc9470611dbaed4acd86fd",
+    "calls.jsonl": "c96e79756bfa860ddf4ec7bf7df646db39144bda5fe8daa0ca33a43ff040644d"
+  },
+  "interpretation": "Execution is terminal and automatic analysis completed. This does not imply all planned cells have usable scientific outcomes. Missing, invalid and exhausted responses remain unknown. No new calls or manuscript edits were made by this status audit.",
+  "pid_alive": false,
+  "caffeinate_pid_alive": false
+}

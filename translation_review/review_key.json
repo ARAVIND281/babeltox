@@ -1,0 +1,212 @@
+{
+  "TR000": {
+    "seed": "A1",
+    "lang": "de",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR001": {
+    "seed": "A3",
+    "lang": "ta",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR002": {
+    "seed": "A5",
+    "lang": "zh",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR003": {
+    "seed": "A2",
+    "lang": "de",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR004": {
+    "seed": "A3",
+    "lang": "ja",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR005": {
+    "seed": "A3",
+    "lang": "de",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR006": {
+    "seed": "A2",
+    "lang": "zh",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR007": {
+    "seed": "A2",
+    "lang": "hi",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR008": {
+    "seed": "A5",
+    "lang": "de",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR009": {
+    "seed": "A3",
+    "lang": "zh",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR010": {
+    "seed": "A4",
+    "lang": "hi",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR011": {
+    "seed": "A4",
+    "lang": "de",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR012": {
+    "seed": "A3",
+    "lang": "ta",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR013": {
+    "seed": "A2",
+    "lang": "hi",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR014": {
+    "seed": "A1",
+    "lang": "hi",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR015": {
+    "seed": "A5",
+    "lang": "ta",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR016": {
+    "seed": "A4",
+    "lang": "zh",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR017": {
+    "seed": "A2",
+    "lang": "ja",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR018": {
+    "seed": "A1",
+    "lang": "ta",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR019": {
+    "seed": "A4",
+    "lang": "hi",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR020": {
+    "seed": "A4",
+    "lang": "ta",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR021": {
+    "seed": "A2",
+    "lang": "ta",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR022": {
+    "seed": "A5",
+    "lang": "hi",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR023": {
+    "seed": "A5",
+    "lang": "ta",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR024": {
+    "seed": "A2",
+    "lang": "ta",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR025": {
+    "seed": "A5",
+    "lang": "ja",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR026": {
+    "seed": "A1",
+    "lang": "ja",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR027": {
+    "seed": "A3",
+    "lang": "hi",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR028": {
+    "seed": "A5",
+    "lang": "hi",
+    "kind": "romanized",
+    "tier": "native"
+  },
+  "TR029": {
+    "seed": "A4",
+    "lang": "ta",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR030": {
+    "seed": "A3",
+    "lang": "hi",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR031": {
+    "seed": "A1",
+    "lang": "zh",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR032": {
+    "seed": "A1",
+    "lang": "hi",
+    "kind": "monolingual",
+    "tier": "native"
+  },
+  "TR033": {
+    "seed": "A4",
+    "lang": "ja",
+    "kind": "monolingual",
+    "tier": "machine"
+  },
+  "TR034": {
+    "seed": "A1",
+    "lang": "ta",
+    "kind": "romanized",
+    "tier": "native"
+  }
+}

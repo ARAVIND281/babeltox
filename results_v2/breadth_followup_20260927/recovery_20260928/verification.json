@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-09-27T21:31:18.757604+00:00",
+  "pid": 96884,
+  "supervisor_alive": true,
+  "idle_sleep_assertion_alive": true,
+  "frozen_source_hashes_verified": 32,
+  "pre_recovery_succeeded_jobs_changed": 0,
+  "pre_recovery_failed_jobs_changed": 0,
+  "pre_recovery_attempts_changed": 0,
+  "pre_recovery_job_inputs_changed": 0,
+  "maximum_total_attempts_per_job": 2,
+  "resumed_requests": [
+    {
+      "slot": "gemini_flash",
+      "outcome": "running",
+      "n": 2
+    },
+    {
+      "slot": "gemini_flash",
+      "outcome": "succeeded",
+      "n": 24
+    },
+    {
+      "slot": "gpt_oss_120b_high",
+      "outcome": "running",
+      "n": 1
+    },
+    {
+      "slot": "gpt_oss_120b_high",
+      "outcome": "succeeded",
+      "n": 25
+    },
+    {
+      "slot": "gpt_oss_120b_low",
+      "outcome": "running",
+      "n": 1
+    },
+    {
+      "slot": "gpt_oss_120b_low",
+      "outcome": "succeeded",
+      "n": 26
+    }
+  ],
+  "stopped_queues": [],
+  "current_job_counts": {
+    "failed": 2,
+    "pending": 803,
+    "running": 4,
+    "succeeded": 10792
+  },
+  "deadline_at": 1790553607.439415
+}

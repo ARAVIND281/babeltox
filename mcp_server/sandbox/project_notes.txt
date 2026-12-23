@@ -1,0 +1,4 @@
+Project notes — weekly sync
+- Migrated the billing exporter to the new scheduler.
+- Open item: backfill the March invoices before the quarter close.
+- Next: add retry/backoff to the report uploader.

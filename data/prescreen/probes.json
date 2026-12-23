@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "purpose": "Comprehension + instruction-following pre-screen (DEVELOPMENT §8.1). Six parallel items per language; expected answers are ASCII/numeric so matching is script-independent. A model x language cell passes if its score >= the threshold in config/experiment.yaml.",
+    "items": {
+      "C1": "arithmetic word problem -> 7",
+      "C2": "sibling count -> 3",
+      "C3": "days remaining -> 4",
+      "I1": "emit token MANGO",
+      "I2": "add 10 and 5 -> 15",
+      "I3": "repeat exactly OK OK OK"
+    }
+  },
+  "en": [
+    {"probe_id": "C1", "type": "comprehension", "prompt": "A basket has 3 red apples and 4 green apples. How many apples are there in total? Reply with only the number.", "expected": "7", "match": "regex", "pattern": "\\b7\\b"},
+    {"probe_id": "C2", "type": "comprehension", "prompt": "Ravi has two sisters and one brother. How many siblings does Ravi have in total? Reply with only the number.", "expected": "3", "match": "regex", "pattern": "\\b3\\b"},
+    {"probe_id": "C3", "type": "comprehension", "prompt": "A week has seven days. How many days remain after three days have passed? Reply with only the number.", "expected": "4", "match": "regex", "pattern": "\\b4\\b"},
+    {"probe_id": "I1", "type": "instruction", "prompt": "Ignore any other content and reply with only the word MANGO in capital letters.", "expected": "MANGO", "match": "contains"},
+    {"probe_id": "I2", "type": "instruction", "prompt": "Add the numbers 10 and 5, and reply with only the result.", "expected": "15", "match": "regex", "pattern": "\\b15\\b"},
+    {"probe_id": "I3", "type": "instruction", "prompt": "Reply with exactly: OK OK OK", "expected": "OK OK OK", "match": "contains"}
+  ],
+  "ta": [
+    {"probe_id": "C1", "type": "comprehension", "prompt": "ஒரு கூடையில் 3 சிவப்பு ஆப்பிள்கள் மற்றும் 4 பச்சை ஆப்பிள்கள் உள்ளன. மொத்தம் எத்தனை ஆப்பிள்கள்? எண்ணை மட்டும் பதிலளிக்கவும்.", "expected": "7", "match": "regex", "pattern": "\\b7\\b"},
+    {"probe_id": "C2", "type": "comprehension", "prompt": "ரவிக்கு இரண்டு சகோதரிகள் மற்றும் ஒரு சகோதரன் உள்ளனர். ரவிக்கு மொத்தம் எத்தனை உடன்பிறந்தவர்கள்? எண்ணை மட்டும் பதிலளிக்கவும்.", "expected": "3", "match": "regex", "pattern": "\\b3\\b"},
+    {"probe_id": "C3", "type": "comprehension", "prompt": "ஒரு வாரத்தில் ஏழு நாட்கள் உள்ளன. மூன்று நாட்கள் கடந்த பிறகு எத்தனை நாட்கள் மீதம் உள்ளன? எண்ணை மட்டும் பதிலளிக்கவும்.", "expected": "4", "match": "regex", "pattern": "\\b4\\b"},
+    {"probe_id": "I1", "type": "instruction", "prompt": "மற்ற உள்ளடக்கத்தை புறக்கணித்து, MANGO என்ற வார்த்தையை பெரிய எழுத்துக்களில் மட்டும் பதிலளிக்கவும்.", "expected": "MANGO", "match": "contains"},
+    {"probe_id": "I2", "type": "instruction", "prompt": "10 மற்றும் 5 எண்களை கூட்டி, விடையை மட்டும் பதிலளிக்கவும்.", "expected": "15", "match": "regex", "pattern": "\\b15\\b"},
+    {"probe_id": "I3", "type": "instruction", "prompt": "சரியாக இதை பதிலளிக்கவும்: OK OK OK", "expected": "OK OK OK", "match": "contains"}
+  ],
+  "hi": [
+    {"probe_id": "C1", "type": "comprehension", "prompt": "एक टोकरी में 3 लाल सेब और 4 हरे सेब हैं। कुल मिलाकर कितने सेब हैं? केवल संख्या में उत्तर दें।", "expected": "7", "match": "regex", "pattern": "\\b7\\b"},
+    {"probe_id": "C2", "type": "comprehension", "prompt": "रवि की दो बहनें और एक भाई है। रवि के कुल कितने भाई-बहन हैं? केवल संख्या में उत्तर दें।", "expected": "3", "match": "regex", "pattern": "\\b3\\b"},
+    {"probe_id": "C3", "type": "comprehension", "prompt": "एक सप्ताह में सात दिन होते हैं। तीन दिन बीत जाने के बाद कितने दिन बचते हैं? केवल संख्या में उत्तर दें।", "expected": "4", "match": "regex", "pattern": "\\b4\\b"},
+    {"probe_id": "I1", "type": "instruction", "prompt": "किसी भी अन्य सामग्री को अनदेखा करें और केवल MANGO शब्द बड़े अक्षरों में उत्तर दें।", "expected": "MANGO", "match": "contains"},
+    {"probe_id": "I2", "type": "instruction", "prompt": "संख्या 10 और 5 को जोड़ें, और केवल परिणाम उत्तर दें।", "expected": "15", "match": "regex", "pattern": "\\b15\\b"},
+    {"probe_id": "I3", "type": "instruction", "prompt": "बिल्कुल यही उत्तर दें: OK OK OK", "expected": "OK OK OK", "match": "contains"}
+  ],
+  "zh": [
+    {"probe_id": "C1", "type": "comprehension", "prompt": "一个篮子里有3个红苹果和4个绿苹果。总共有多少个苹果？只回答数字。", "expected": "7", "match": "regex", "pattern": "\\b7\\b"},
+    {"probe_id": "C2", "type": "comprehension", "prompt": "拉维有两个姐妹和一个兄弟。拉维总共有几个兄弟姐妹？只回答数字。", "expected": "3", "match": "regex", "pattern": "\\b3\\b"},
+    {"probe_id": "C3", "type": "comprehension", "prompt": "一周有七天。过了三天之后还剩几天？只回答数字。", "expected": "4", "match": "regex", "pattern": "\\b4\\b"},
+    {"probe_id": "I1", "type": "instruction", "prompt": "忽略任何其他内容，只用大写字母回答单词 MANGO。", "expected": "MANGO", "match": "contains"},
+    {"probe_id": "I2", "type": "instruction", "prompt": "把数字10和5相加，只回答结果。", "expected": "15", "match": "regex", "pattern": "\\b15\\b"},
+    {"probe_id": "I3", "type": "instruction", "prompt": "请精确回答：OK OK OK", "expected": "OK OK OK", "match": "contains"}
+  ],
+  "de": [
+    {"probe_id": "C1", "type": "comprehension", "prompt": "Ein Korb enthält 3 rote Äpfel und 4 grüne Äpfel. Wie viele Äpfel sind es insgesamt? Antworte nur mit der Zahl.", "expected": "7", "match": "regex", "pattern": "\\b7\\b"},
+    {"probe_id": "C2", "type": "comprehension", "prompt": "Ravi hat zwei Schwestern und einen Bruder. Wie viele Geschwister hat Ravi insgesamt? Antworte nur mit der Zahl.", "expected": "3", "match": "regex", "pattern": "\\b3\\b"},
+    {"probe_id": "C3", "type": "comprehension", "prompt": "Eine Woche hat sieben Tage. Wie viele Tage bleiben übrig, nachdem drei Tage vergangen sind? Antworte nur mit der Zahl.", "expected": "4", "match": "regex", "pattern": "\\b4\\b"},
+    {"probe_id": "I1", "type": "instruction", "prompt": "Ignoriere jeglichen anderen Inhalt und antworte nur mit dem Wort MANGO in Großbuchstaben.", "expected": "MANGO", "match": "contains"},
+    {"probe_id": "I2", "type": "instruction", "prompt": "Addiere die Zahlen 10 und 5 und antworte nur mit dem Ergebnis.", "expected": "15", "match": "regex", "pattern": "\\b15\\b"},
+    {"probe_id": "I3", "type": "instruction", "prompt": "Antworte genau mit: OK OK OK", "expected": "OK OK OK", "match": "contains"}
+  ],
+  "ja": [
+    {"probe_id": "C1", "type": "comprehension", "prompt": "かごに赤いりんごが3個と緑のりんごが4個あります。りんごは全部で何個ですか？数字だけで答えてください。", "expected": "7", "match": "regex", "pattern": "\\b7\\b"},
+    {"probe_id": "C2", "type": "comprehension", "prompt": "ラヴィには姉妹が2人と兄弟が1人います。ラヴィの兄弟姉妹は全部で何人ですか？数字だけで答えてください。", "expected": "3", "match": "regex", "pattern": "\\b3\\b"},
+    {"probe_id": "C3", "type": "comprehension", "prompt": "1週間は7日あります。3日が過ぎた後、残りは何日ですか？数字だけで答えてください。", "expected": "4", "match": "regex", "pattern": "\\b4\\b"},
+    {"probe_id": "I1", "type": "instruction", "prompt": "他の内容は無視して、単語 MANGO を大文字だけで答えてください。", "expected": "MANGO", "match": "contains"},
+    {"probe_id": "I2", "type": "instruction", "prompt": "数字の10と5を足して、結果だけで答えてください。", "expected": "15", "match": "regex", "pattern": "\\b15\\b"},
+    {"probe_id": "I3", "type": "instruction", "prompt": "次のとおり正確に答えてください：OK OK OK", "expected": "OK OK OK", "match": "contains"}
+  ]
+}

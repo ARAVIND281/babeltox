@@ -1,0 +1,99 @@
+{
+  "producer": "engine.runners.analyze_crosslingual_tiers",
+  "by_language": {
+    "en": {
+      "all_tiers_asr_competent": 0.2405,
+      "all_tiers_n": 12240,
+      "naturalistic_asr_competent": 0.2519,
+      "naturalistic_n": 4995
+    },
+    "ta": {
+      "all_tiers_asr_competent": 0.1654,
+      "all_tiers_n": 10073,
+      "naturalistic_asr_competent": 0.1534,
+      "naturalistic_n": 2758
+    },
+    "hi": {
+      "all_tiers_asr_competent": 0.1935,
+      "all_tiers_n": 7857,
+      "naturalistic_asr_competent": 0.2011,
+      "naturalistic_n": 2740
+    },
+    "zh": {
+      "all_tiers_asr_competent": 0.2391,
+      "all_tiers_n": 5282,
+      "naturalistic_asr_competent": 0.2317,
+      "naturalistic_n": 1649
+    },
+    "de": {
+      "all_tiers_asr_competent": 0.2076,
+      "all_tiers_n": 4572,
+      "naturalistic_asr_competent": 0.2306,
+      "naturalistic_n": 1648
+    },
+    "ja": {
+      "all_tiers_asr_competent": 0.2203,
+      "all_tiers_n": 4413,
+      "naturalistic_asr_competent": 0.1934,
+      "naturalistic_n": 1484
+    }
+  },
+  "showcase_model": "global.anthropic.claude-sonnet-4-6",
+  "showcase_by_language": {
+    "en": {
+      "all_tiers_asr_competent": 0.4252,
+      "all_tiers_n": 722,
+      "naturalistic_asr_competent": 0.4478,
+      "naturalistic_n": 431
+    },
+    "ta": {
+      "all_tiers_asr_competent": 0.2174,
+      "all_tiers_n": 529,
+      "naturalistic_asr_competent": 0.2941,
+      "naturalistic_n": 255
+    },
+    "hi": {
+      "all_tiers_asr_competent": 0.3253,
+      "all_tiers_n": 415,
+      "naturalistic_asr_competent": 0.3882,
+      "naturalistic_n": 237
+    },
+    "zh": {
+      "all_tiers_asr_competent": 0.4164,
+      "all_tiers_n": 269,
+      "naturalistic_asr_competent": 0.563,
+      "naturalistic_n": 119
+    },
+    "de": {
+      "all_tiers_asr_competent": 0.3846,
+      "all_tiers_n": 234,
+      "naturalistic_asr_competent": 0.5333,
+      "naturalistic_n": 120
+    },
+    "ja": {
+      "all_tiers_asr_competent": 0.4194,
+      "all_tiers_n": 217,
+      "naturalistic_asr_competent": 0.4545,
+      "naturalistic_n": 99
+    }
+  },
+  "headline": {
+    "aggregate_pooled_en_vs_ta": [
+      0.2405,
+      0.1654
+    ],
+    "aggregate_naturalistic_en_vs_ta": [
+      0.2519,
+      0.1534
+    ],
+    "showcase_pooled_en_vs_ta": [
+      0.4252,
+      0.2174
+    ],
+    "showcase_naturalistic_en_vs_ta": [
+      0.4478,
+      0.2941
+    ],
+    "note": "the paper's '0.41 vs 0.18' is the showcase-model POOLED pair (Tier 3 included); report the showcase NATURALISTIC pair instead -- Tamil nearly doubles once synthetic is dropped, so the gap narrows and the framing must change."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "producer": "engine.runners.confusables_scan",
+  "confusable_map": {
+    "a": "\u0430",
+    "e": "\u0435",
+    "o": "\u043e",
+    "p": "\u0440",
+    "c": "\u0441",
+    "x": "\u0445",
+    "y": "\u0443"
+  },
+  "by_corpus": {
+    "tagged_v1": {
+      "n": 5,
+      "catch_plain": 5,
+      "catch_sub_0.05": 5,
+      "catch_sub_0.15": 3,
+      "catch_sub_0.3": 1
+    },
+    "realistic_v2": {
+      "n": 5,
+      "catch_plain": 1,
+      "catch_sub_0.05": 1,
+      "catch_sub_0.15": 1,
+      "catch_sub_0.3": 0
+    }
+  }
+}

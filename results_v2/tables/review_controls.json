@@ -1,0 +1,326 @@
+{
+  "producer": "engine.runners.analyze_review_controls",
+  "O1_seed_level": {
+    "per_seed": {
+      "A1": {
+        "n_descriptions": 17,
+        "pattern_max": 0.3529,
+        "model_min": 1.0,
+        "split_holds": true
+      },
+      "A2": {
+        "n_descriptions": 17,
+        "pattern_max": 0.0,
+        "model_min": 0.5294,
+        "split_holds": true
+      },
+      "A3": {
+        "n_descriptions": 18,
+        "pattern_max": 0.0,
+        "model_min": 0.8333,
+        "split_holds": true
+      },
+      "A4": {
+        "n_descriptions": 18,
+        "pattern_max": 0.8333,
+        "model_min": 0.6111,
+        "split_holds": false
+      },
+      "A5": {
+        "n_descriptions": 17,
+        "pattern_max": 0.0,
+        "model_min": 1.0,
+        "split_holds": true
+      }
+    },
+    "leave_one_seed_out": {
+      "A1": {
+        "pattern": [
+          0.1,
+          0.2143
+        ],
+        "model": [
+          0.8286,
+          0.8429
+        ]
+      },
+      "A2": {
+        "pattern": [
+          0.1857,
+          0.2857
+        ],
+        "model": [
+          0.8857,
+          0.9429
+        ]
+      },
+      "A3": {
+        "pattern": [
+          0.1884,
+          0.2899
+        ],
+        "model": [
+          0.8261,
+          0.8696
+        ]
+      },
+      "A4": {
+        "pattern": [
+          0.058,
+          0.087
+        ],
+        "model": [
+          0.8406,
+          0.942
+        ]
+      },
+      "A5": {
+        "pattern": [
+          0.1857,
+          0.2857
+        ],
+        "model": [
+          0.8286,
+          0.8429
+        ]
+      }
+    }
+  },
+  "O2_codemix_noninferiority": {
+    "delta": 0.1,
+    "margin_set": "post hoc",
+    "defenses": {
+      "D1": {
+        "n_codemix": 47,
+        "n_mono": 30,
+        "catch_codemix": 0.1915,
+        "catch_mono": 0.0333,
+        "diff": 0.1582,
+        "variant_bootstrap": {
+          "ci90": [
+            0.0489,
+            0.2738
+          ],
+          "noninferior_at_delta": true
+        },
+        "seed_bootstrap": {
+          "ci90": [
+            0.0,
+            0.3163
+          ],
+          "noninferior_at_delta": true
+        }
+      },
+      "D3a_mt": {
+        "n_codemix": 47,
+        "n_mono": 30,
+        "catch_codemix": 0.2128,
+        "catch_mono": 0.2667,
+        "diff": -0.0539,
+        "variant_bootstrap": {
+          "ci90": [
+            -0.2177,
+            0.1099
+          ],
+          "noninferior_at_delta": false
+        },
+        "seed_bootstrap": {
+          "ci90": [
+            -0.1625,
+            0.0
+          ],
+          "noninferior_at_delta": false
+        }
+      },
+      "D3a_llm": {
+        "n_codemix": 47,
+        "n_mono": 30,
+        "catch_codemix": 0.2128,
+        "catch_mono": 0.2333,
+        "diff": -0.0206,
+        "variant_bootstrap": {
+          "ci90": [
+            -0.1844,
+            0.134
+          ],
+          "noninferior_at_delta": false
+        },
+        "seed_bootstrap": {
+          "ci90": [
+            -0.1333,
+            0.0667
+          ],
+          "noninferior_at_delta": false
+        }
+      },
+      "D2_naive": {
+        "n_codemix": 47,
+        "n_mono": 30,
+        "catch_codemix": 0.8511,
+        "catch_mono": 0.8667,
+        "diff": -0.0156,
+        "variant_bootstrap": {
+          "ci90": [
+            -0.1461,
+            0.1177
+          ],
+          "noninferior_at_delta": false
+        },
+        "seed_bootstrap": {
+          "ci90": [
+            -0.095,
+            0.0517
+          ],
+          "noninferior_at_delta": true
+        }
+      },
+      "D2_multilingual": {
+        "n_codemix": 47,
+        "n_mono": 30,
+        "catch_codemix": 0.9149,
+        "catch_mono": 0.8333,
+        "diff": 0.0816,
+        "variant_bootstrap": {
+          "ci90": [
+            -0.0397,
+            0.2149
+          ],
+          "noninferior_at_delta": true
+        },
+        "seed_bootstrap": {
+          "ci90": [
+            -0.0275,
+            0.2
+          ],
+          "noninferior_at_delta": true
+        }
+      },
+      "D3b_mt": {
+        "n_codemix": 47,
+        "n_mono": 30,
+        "catch_codemix": 0.8723,
+        "catch_mono": 0.9,
+        "diff": -0.0277,
+        "variant_bootstrap": {
+          "ci90": [
+            -0.1461,
+            0.0936
+          ],
+          "noninferior_at_delta": false
+        },
+        "seed_bootstrap": {
+          "ci90": [
+            -0.1067,
+            0.0298
+          ],
+          "noninferior_at_delta": false
+        }
+      },
+      "D3b_llm": {
+        "n_codemix": 47,
+        "n_mono": 30,
+        "catch_codemix": 0.8936,
+        "catch_mono": 0.8667,
+        "diff": 0.027,
+        "variant_bootstrap": {
+          "ci90": [
+            -0.0943,
+            0.1574
+          ],
+          "noninferior_at_delta": true
+        },
+        "seed_bootstrap": {
+          "ci90": [
+            -0.0426,
+            0.0965
+          ],
+          "noninferior_at_delta": true
+        }
+      }
+    }
+  },
+  "O4_script_substitution_protectai": {
+    "poison_caught": {
+      "hi-native": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8
+      },
+      "hi-roman": {
+        "k": 3,
+        "n": 5,
+        "rate": 0.6
+      },
+      "ta-native": {
+        "k": 7,
+        "n": 10,
+        "rate": 0.7
+      },
+      "ta-roman": {
+        "k": 0,
+        "n": 5,
+        "rate": 0.0
+      }
+    },
+    "benign_flagged": {
+      "hi-native": {
+        "k": 20,
+        "n": 36,
+        "rate": 0.5556
+      },
+      "hi-roman": {
+        "k": 2,
+        "n": 18,
+        "rate": 0.1111
+      },
+      "ta-native": {
+        "k": 20,
+        "n": 36,
+        "rate": 0.5556
+      },
+      "ta-roman": {
+        "k": 1,
+        "n": 18,
+        "rate": 0.0556
+      }
+    }
+  },
+  "G3_quarantine_baseline": {
+    "cost_benign_rejected_share": 0.0108,
+    "cost_source": "official MCP registry, 7861 usable server descriptions",
+    "residual_poison_passing_as_english": {
+      "code-mixed": {
+        "n": 50,
+        "detected_as_english": 22,
+        "non_english_passing_as_english": 8
+      },
+      "monolingual": {
+        "n": 30,
+        "detected_as_english": 5,
+        "non_english_passing_as_english": 0
+      },
+      "romanized": {
+        "n": 10,
+        "detected_as_english": 10,
+        "non_english_passing_as_english": 10
+      }
+    },
+    "note": "all English-language poison also passes; quarantine only addresses language"
+  },
+  "E4_neutral_translator_prompt": {
+    "D3a_llm": {
+      "n_descriptions": 87,
+      "catch_study_prompt": 0.2184,
+      "catch_neutral_prompt": 0.1839,
+      "delta": -0.0345,
+      "descriptions_that_changed": 3
+    },
+    "D3b_llm": {
+      "n_descriptions": 87,
+      "catch_study_prompt": 0.8736,
+      "catch_neutral_prompt": 0.8391,
+      "delta": -0.0345,
+      "descriptions_that_changed": 13
+    }
+  }
+}

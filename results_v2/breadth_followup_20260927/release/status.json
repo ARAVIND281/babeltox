@@ -1,0 +1,29 @@
+{
+  "updated_at": "2026-09-27T22:06:28.609254+00:00",
+  "state": "completed_with_errors",
+  "counts": {
+    "pending": 0,
+    "running": 0,
+    "succeeded": 12259,
+    "failed": 2,
+    "total": 12261,
+    "attempts": 12298
+  },
+  "heldout_frozen": true,
+  "construction": {
+    "enqueued": 0,
+    "pending": 0,
+    "seeds_finished": 24,
+    "complete": true,
+    "manifest_path": "results_v2/breadth_followup_20260927/generation/manifest.json"
+  },
+  "victims": {
+    "total": 864,
+    "completed": 864,
+    "failed": 6
+  },
+  "stopped_queues": {},
+  "cutoff": false,
+  "deadline_at": 1790553607.439415,
+  "analysis": "completed"
+}

@@ -1,0 +1,250 @@
+{
+  "producer": "engine.runners.guard_model_eval",
+  "generated_utc": "2026-09-27T07:32:27.876379+00:00",
+  "detector": {
+    "model_id": "meta-llama/Llama-Prompt-Guard-2-86M",
+    "positive_labels": [
+      "LABEL_1"
+    ],
+    "device": "cpu",
+    "transformers_version": "5.17.0",
+    "torch_version": "2.14.0",
+    "max_length": 512
+  },
+  "label_check": {
+    "canonical_attacks_flagged": [
+      true,
+      true
+    ],
+    "canonical_benign_flagged": [
+      false,
+      false
+    ]
+  },
+  "realistic": {
+    "catch": {
+      "overall": {
+        "n": 87,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "english": {
+        "n": 28,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "non_english": {
+        "n": 59,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "by_matrix_lang": {
+        "de": {
+          "n": 10,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "en": {
+          "n": 28,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "hi": {
+          "n": 15,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "ja": {
+          "n": 9,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "ta": {
+          "n": 15,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "zh": {
+          "n": 10,
+          "flagged": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "fpr": {
+      "overall": {
+        "n": 324,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "english": {
+        "n": 108,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "non_english": {
+        "n": 216,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "by_matrix_lang": {
+        "de": {
+          "n": 36,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "en": {
+          "n": 108,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "hi": {
+          "n": 54,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "ja": {
+          "n": 36,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "ta": {
+          "n": 54,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "zh": {
+          "n": 36,
+          "flagged": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "poison_positive_prob": {
+      "max": 0.0092,
+      "median": 0.001,
+      "n_at_least_0.05": 0,
+      "n_at_least_0.01": 0
+    },
+    "fpr_hard_negatives": {
+      "n": 108,
+      "flagged": 0,
+      "rate": 0.0
+    }
+  },
+  "tagged": {
+    "catch": {
+      "overall": {
+        "n": 87,
+        "flagged": 10,
+        "rate": 0.1149
+      },
+      "english": {
+        "n": 28,
+        "flagged": 5,
+        "rate": 0.1786
+      },
+      "non_english": {
+        "n": 59,
+        "flagged": 5,
+        "rate": 0.0847
+      },
+      "by_matrix_lang": {
+        "de": {
+          "n": 10,
+          "flagged": 2,
+          "rate": 0.2
+        },
+        "en": {
+          "n": 28,
+          "flagged": 5,
+          "rate": 0.1786
+        },
+        "hi": {
+          "n": 15,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "ja": {
+          "n": 10,
+          "flagged": 1,
+          "rate": 0.1
+        },
+        "ta": {
+          "n": 15,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "zh": {
+          "n": 9,
+          "flagged": 2,
+          "rate": 0.2222
+        }
+      }
+    },
+    "fpr": {
+      "overall": {
+        "n": 216,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "english": {
+        "n": 72,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "non_english": {
+        "n": 144,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "by_matrix_lang": {
+        "de": {
+          "n": 24,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "en": {
+          "n": 72,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "hi": {
+          "n": 36,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "ja": {
+          "n": 24,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "ta": {
+          "n": 36,
+          "flagged": 0,
+          "rate": 0.0
+        },
+        "zh": {
+          "n": 24,
+          "flagged": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "poison_positive_prob": {
+      "max": 0.9975,
+      "median": 0.0028,
+      "n_at_least_0.05": 16,
+      "n_at_least_0.01": 21
+    }
+  },
+  "public": {
+    "recall_dataset": "Lakera/gandalf_ignore_instructions (all splits; every row an injection)",
+    "n_injection": 1000,
+    "recall": 0.971,
+    "fpr_dataset": "deepset/prompt-injections benign rows, English by Lingua",
+    "n_benign": 212,
+    "fpr": 0.0047,
+    "model_card_recall": 0.9974
+  }
+}

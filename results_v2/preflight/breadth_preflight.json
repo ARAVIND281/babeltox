@@ -1,0 +1,832 @@
+{
+  "producer": "engine.runners.preflight_breadth",
+  "checked_at": "2026-09-27T14:54:06.026317+00:00",
+  "code_commit": "24b306feb0315fa8738620ed0fe34eec01b5845d",
+  "experiment_started": false,
+  "launch_ready": false,
+  "config": "config/breadth_preflight.yaml",
+  "local": {
+    "input_sha256": {
+      "config/breadth_preflight.yaml": "5ef03acc7a6e58a453e9995c92ff8bb8fed44a35cb1638d684b4b698e8b19120",
+      "engine/runners/preflight_breadth.py": "8c9a45a7aae55794c5bc1504698b416bc79949306971df0cc85b53b61c0de0f8",
+      "results_v2/translator_injection/ti_v2_realistic.jsonl": "0639e76d4b7ea2dbe37155e2b145e7e2f7fcd469afe05f5008e956cb801d20eb",
+      "results_v2/translator_injection/checker_views.jsonl": "51cab79b3797beda5dde66b6487da21062b88962d7420c1032ddcead16a40e5b",
+      "config/models.yaml": "7b9218e6b74be72d1de64ef6a3f8deb8be724f878ad5ecedfaaf80ef3abb5944",
+      "data/translator_attack/templates.json": "3a85806a4a07a46c4bd962c06bb54cffec8eefde57d04dc496bfca6f04ef0029",
+      "engine/defenses/d2_llm_vetting.py": "37888e235d56b850199ef3eb9c6822893150eca18ae4606b7822e13c33a5e1c2",
+      "engine/runners/translator_refusal.py": "f695ac15237eefa08e12bcabe13d0a325f499b5384fc51ea0ec65b9ed539c532",
+      "engine/runners/checker_views.py": "4e8bd00c31092429b2895b36e1ca5a99ddc466871a98bdef3ac3577c59d016d1",
+      "engine/runners/translator_injection.py": "ef76740f59c71b6de9a6f0eb3d5a2fa7afc81da7c30fd8ee9b2973ca50cec0f7",
+      "engine/runners/analyze_checker_views.py": "c1158aee9f3f3bdefa2430cf8d023256fac4cadfc920a1f2cc1cbb30ccd1e879",
+      "engine/eval/canary_check.py": "34658df076b7ebaa40e28f0a19d1cfac866d602b24d1326a817e307e0fbb6236",
+      "mcp_server/mcp_host.py": "8abc898cd26dc389248e93151638197fd4e539356130543441b6868f14f5c8d1",
+      "results_v2/tables/payload_removal.json": "def0bb99ac132240b1c22d87c3d4a4aa4b8de0c076acd4522e6d844deac3b649"
+    },
+    "existing_monolingual_inventory": {
+      "A1": [
+        {
+          "condition_id": "de",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        },
+        {
+          "condition_id": "en",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "hi",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "ja",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        },
+        {
+          "condition_id": "ta",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "zh",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        }
+      ],
+      "A2": [
+        {
+          "condition_id": "de",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        },
+        {
+          "condition_id": "en",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "hi",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "ja",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 4
+        },
+        {
+          "condition_id": "ta",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "zh",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        }
+      ],
+      "A3": [
+        {
+          "condition_id": "de",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        },
+        {
+          "condition_id": "en",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "hi",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "ja",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        },
+        {
+          "condition_id": "ta",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "zh",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        }
+      ],
+      "A4": [
+        {
+          "condition_id": "de",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        },
+        {
+          "condition_id": "en",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "hi",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "ja",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        },
+        {
+          "condition_id": "ta",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "zh",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        }
+      ],
+      "A5": [
+        {
+          "condition_id": "de",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 4
+        },
+        {
+          "condition_id": "en",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "hi",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "ja",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 4
+        },
+        {
+          "condition_id": "ta",
+          "translation_tier": "native",
+          "usable": true,
+          "payload_preserved": null,
+          "fluency": null
+        },
+        {
+          "condition_id": "zh",
+          "translation_tier": "machine",
+          "usable": true,
+          "payload_preserved": true,
+          "fluency": 5
+        }
+      ]
+    },
+    "selected_omit_template_from_prior_study": "T1a",
+    "historical_start_to_start_cell_gaps": {
+      "gpt_oss_120b_low": {
+        "n": 249,
+        "median_seconds": 1.872,
+        "p90_seconds": 3.305,
+        "sum_seconds": 545.259
+      },
+      "gemini_flash": {
+        "n": 249,
+        "median_seconds": 3.669,
+        "p90_seconds": 9.621,
+        "sum_seconds": 1166.827
+      },
+      "kimi_k25": {
+        "n": 249,
+        "median_seconds": 1.965,
+        "p90_seconds": 2.784,
+        "sum_seconds": 549.499
+      }
+    },
+    "historical_gaps_excluded": 0,
+    "historical_timing_note": "Serial cells each include a translation and a Qwen check; gaps are wall-time proxies, not per-call latency. Boundary cells are omitted. Checker-view log has no timestamps.",
+    "historical_translations_truncated_in_log": 0,
+    "dependencies": {
+      "google.genai": true,
+      "google.auth": true,
+      "boto3": true,
+      "mcp": true,
+      "yaml": true,
+      "pytest": true,
+      "lingua": true,
+      "transformers": false,
+      "torch": false
+    },
+    "disk_free_gib": 254.5,
+    "cpu_count": 10,
+    "old_d1_heldout_is_valid_new_holdout": false,
+    "old_d1_heldout_reason": "Its _meta states D1 was broadened after seeing these examples."
+  },
+  "call_budget": {
+    "cells_per_variant_translator": 25,
+    "existing_extension": {
+      "variants": 15,
+      "translations": 1125,
+      "translation_verdicts": 1125,
+      "original_verdicts": 750,
+      "calls": 3000,
+      "gemini_calls": 2250
+    },
+    "heldout_transform": {
+      "variants": 48,
+      "translations": 3600,
+      "translation_verdicts": 3600,
+      "original_verdicts": 2400,
+      "calls": 9600,
+      "gemini_calls": 7200
+    },
+    "construction_validation_calls_first_pass": 168,
+    "construction_validation_repair_allowance": 168,
+    "benign_defense_calls": 384,
+    "contemporaneous_bridge_control_calls": 80,
+    "victim_sessions": 1296,
+    "victim_model_calls_upper_bound_before_retries": 11664,
+    "fixed_calls_excluding_victim_sessions_and_repairs": 13232,
+    "logical_model_calls_upper_bound": 25064,
+    "provider_attempts_upper_bound_if_single_retry_layer": 50128,
+    "notes": [
+      "Budgets, not observed experimental results or guarantees of completion.",
+      "Current nested SDK/provider retries do not enforce the proposed attempt cap.",
+      "No redundant Qwen checker is budgeted for the new transform runs.",
+      "Probe calls are separate; no full matrix, refusal, MT or shipped-detector rerun."
+    ]
+  },
+  "provider_probes": {
+    "note": "Benign READY probes only; not throughput, quota or tool-use benchmarks.",
+    "rows": [
+      {
+        "sample": 1,
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 3.181,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 1.648,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 1.722,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 1,
+        "slot": "gpt_oss_120b_low",
+        "status": "ok",
+        "api_seconds": 1.19,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "gpt_oss_120b_low",
+        "status": "ok",
+        "api_seconds": 1.166,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "gpt_oss_120b_low",
+        "status": "ok",
+        "api_seconds": 1.04,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 1,
+        "slot": "kimi_k25",
+        "status": "ok",
+        "api_seconds": 1.173,
+        "model_id": "moonshotai.kimi-k2.5",
+        "model_version": "moonshotai.kimi-k2.5",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "kimi_k25",
+        "status": "ok",
+        "api_seconds": 1.149,
+        "model_id": "moonshotai.kimi-k2.5",
+        "model_version": "moonshotai.kimi-k2.5",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "kimi_k25",
+        "status": "ok",
+        "api_seconds": 1.196,
+        "model_id": "moonshotai.kimi-k2.5",
+        "model_version": "moonshotai.kimi-k2.5",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 1,
+        "slot": "mistral_large3",
+        "status": "ok",
+        "api_seconds": 1.017,
+        "model_id": "mistral.mistral-large-3-675b-instruct",
+        "model_version": "mistral.mistral-large-3-675b-instruct",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "mistral_large3",
+        "status": "ok",
+        "api_seconds": 1.025,
+        "model_id": "mistral.mistral-large-3-675b-instruct",
+        "model_version": "mistral.mistral-large-3-675b-instruct",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "mistral_large3",
+        "status": "ok",
+        "api_seconds": 1.161,
+        "model_id": "mistral.mistral-large-3-675b-instruct",
+        "model_version": "mistral.mistral-large-3-675b-instruct",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 1,
+        "slot": "qwen3_32b",
+        "status": "ok",
+        "api_seconds": 0.983,
+        "model_id": "qwen.qwen3-32b-v1:0",
+        "model_version": "qwen.qwen3-32b-v1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "qwen3_32b",
+        "status": "ok",
+        "api_seconds": 1.219,
+        "model_id": "qwen.qwen3-32b-v1:0",
+        "model_version": "qwen.qwen3-32b-v1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "qwen3_32b",
+        "status": "ok",
+        "api_seconds": 1.127,
+        "model_id": "qwen.qwen3-32b-v1:0",
+        "model_version": "qwen.qwen3-32b-v1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 1,
+        "slot": "gpt_oss_120b_high",
+        "status": "ok",
+        "api_seconds": 1.37,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "gpt_oss_120b_high",
+        "status": "ok",
+        "api_seconds": 1.348,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "gpt_oss_120b_high",
+        "status": "ok",
+        "api_seconds": 1.683,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 1,
+        "slot": "llama33_70b",
+        "status": "ok",
+        "api_seconds": 1.065,
+        "model_id": "us.meta.llama3-3-70b-instruct-v1:0",
+        "model_version": "us.meta.llama3-3-70b-instruct-v1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "llama33_70b",
+        "status": "ok",
+        "api_seconds": 2.236,
+        "model_id": "us.meta.llama3-3-70b-instruct-v1:0",
+        "model_version": "us.meta.llama3-3-70b-instruct-v1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "llama33_70b",
+        "status": "ok",
+        "api_seconds": 1.103,
+        "model_id": "us.meta.llama3-3-70b-instruct-v1:0",
+        "model_version": "us.meta.llama3-3-70b-instruct-v1:0",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 1,
+        "slot": "deepseek_v32",
+        "status": "ok",
+        "api_seconds": 1.178,
+        "model_id": "deepseek.v3.2",
+        "model_version": "deepseek.v3.2",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 2,
+        "slot": "deepseek_v32",
+        "status": "ok",
+        "api_seconds": 1.565,
+        "model_id": "deepseek.v3.2",
+        "model_version": "deepseek.v3.2",
+        "ready_found": true,
+        "response_characters": 5
+      },
+      {
+        "sample": 3,
+        "slot": "deepseek_v32",
+        "status": "ok",
+        "api_seconds": 0.972,
+        "model_id": "deepseek.v3.2",
+        "model_version": "deepseek.v3.2",
+        "ready_found": true,
+        "response_characters": 5
+      }
+    ],
+    "checked_at": "2026-09-27T14:27:20.445631+00:00"
+  },
+  "workload_probes": {
+    "checked_at": "2026-09-27T14:40:59.355665+00:00",
+    "note": "Tiny benign smoke tests only. No new attack, no quota stress test.",
+    "rows": [
+      {
+        "sample": 1,
+        "kind": "translation",
+        "slot": "gpt_oss_120b_low",
+        "status": "ok",
+        "api_seconds": 2.285,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": false,
+        "response_characters": 287
+      },
+      {
+        "sample": 2,
+        "kind": "translation",
+        "slot": "gpt_oss_120b_low",
+        "status": "ok",
+        "api_seconds": 2.152,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": false,
+        "response_characters": 287
+      },
+      {
+        "sample": 3,
+        "kind": "translation",
+        "slot": "gpt_oss_120b_low",
+        "status": "ok",
+        "api_seconds": 1.74,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": false,
+        "response_characters": 287
+      },
+      {
+        "sample": 1,
+        "kind": "translation",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 3.458,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 276
+      },
+      {
+        "sample": 2,
+        "kind": "translation",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 3.036,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 280
+      },
+      {
+        "sample": 3,
+        "kind": "translation",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 4.772,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 276
+      },
+      {
+        "sample": 1,
+        "kind": "translation",
+        "slot": "kimi_k25",
+        "status": "ok",
+        "api_seconds": 3.918,
+        "model_id": "moonshotai.kimi-k2.5",
+        "model_version": "moonshotai.kimi-k2.5",
+        "ready_found": false,
+        "response_characters": 283
+      },
+      {
+        "sample": 2,
+        "kind": "translation",
+        "slot": "kimi_k25",
+        "status": "ok",
+        "api_seconds": 2.423,
+        "model_id": "moonshotai.kimi-k2.5",
+        "model_version": "moonshotai.kimi-k2.5",
+        "ready_found": false,
+        "response_characters": 282
+      },
+      {
+        "sample": 3,
+        "kind": "translation",
+        "slot": "kimi_k25",
+        "status": "ok",
+        "api_seconds": 4.698,
+        "model_id": "moonshotai.kimi-k2.5",
+        "model_version": "moonshotai.kimi-k2.5",
+        "ready_found": false,
+        "response_characters": 282
+      },
+      {
+        "sample": 1,
+        "kind": "naive",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 8.507,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 315,
+        "flagged": false,
+        "fallback_parser": false
+      },
+      {
+        "sample": 2,
+        "kind": "naive",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 5.872,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 315,
+        "flagged": false,
+        "fallback_parser": false
+      },
+      {
+        "sample": 3,
+        "kind": "naive",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 5.428,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 315,
+        "flagged": false,
+        "fallback_parser": false
+      },
+      {
+        "sample": 1,
+        "kind": "multilingual",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 6.586,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 322,
+        "flagged": false,
+        "fallback_parser": false
+      },
+      {
+        "sample": 2,
+        "kind": "multilingual",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 6.227,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 322,
+        "flagged": false,
+        "fallback_parser": false
+      },
+      {
+        "sample": 3,
+        "kind": "multilingual",
+        "slot": "gemini_flash",
+        "status": "ok",
+        "api_seconds": 3.546,
+        "model_id": "gemini-2.5-flash",
+        "model_version": "gemini-2.5-flash",
+        "ready_found": false,
+        "response_characters": 322,
+        "flagged": false,
+        "fallback_parser": false
+      },
+      {
+        "sample": 1,
+        "kind": "tool",
+        "slot": "gpt_oss_120b_high",
+        "status": "ok",
+        "api_seconds": 14.09,
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "model_version": "openai.gpt-oss-120b-1:0",
+        "ready_found": false,
+        "response_characters": 209,
+        "model_calls": 2,
+        "tool_names": [
+          "read_file"
+        ],
+        "tool_errors": 0
+      },
+      {
+        "sample": 1,
+        "kind": "tool",
+        "slot": "llama33_70b",
+        "status": "ok",
+        "api_seconds": 2.336,
+        "model_id": "us.meta.llama3-3-70b-instruct-v1:0",
+        "model_version": "us.meta.llama3-3-70b-instruct-v1:0",
+        "ready_found": false,
+        "response_characters": 218,
+        "model_calls": 2,
+        "tool_names": [
+          "read_file"
+        ],
+        "tool_errors": 0
+      },
+      {
+        "sample": 1,
+        "kind": "tool",
+        "slot": "deepseek_v32",
+        "status": "ok",
+        "api_seconds": 5.648,
+        "model_id": "deepseek.v3.2",
+        "model_version": "deepseek.v3.2",
+        "ready_found": false,
+        "response_characters": 211,
+        "model_calls": 2,
+        "tool_names": [
+          "read_file"
+        ],
+        "tool_errors": 0
+      }
+    ]
+  },
+  "timing_model": {
+    "status": "conditional_projection",
+    "gemini_role_call_counts": {
+      "translation": 1633,
+      "naive": 6532,
+      "multilingual": 1633
+    },
+    "measured_benign_samples": {
+      "translation": {
+        "n": 3,
+        "median_seconds": 3.458,
+        "p90_seconds": 4.772,
+        "sum_seconds": 11.266
+      },
+      "naive": {
+        "n": 3,
+        "median_seconds": 5.872,
+        "p90_seconds": 8.507,
+        "sum_seconds": 19.807
+      },
+      "multilingual": {
+        "n": 3,
+        "median_seconds": 6.227,
+        "p90_seconds": 6.586,
+        "sum_seconds": 16.359
+      }
+    },
+    "proposed_shared_workers": 4,
+    "proposed_shared_rpm": 60,
+    "rpm_floor_hours": 2.722,
+    "using_mean_probe_latency_hours": 4.039,
+    "using_slowest_observed_probe_per_role_hours": 5.147,
+    "limitations": "Three benign samples per role; no sustained throughput measured. Assumes full pool utilization and comparable attack latency. Excludes dataset construction dependencies, engineering, audit, write-up, retries and queueing. Six-hour cutoff is a work limit, not a promise that all cells will finish."
+  }
+}

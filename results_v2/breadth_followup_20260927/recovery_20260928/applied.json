@@ -1,0 +1,30 @@
+{
+  "id": "gpt_oss_recovery_20260928",
+  "applied_at": 1790544531.074983,
+  "amendment_commit": "ab75639d4ba1d41f11f18654b599498652853a95",
+  "config_sha256": "9cb2569226bdc76f7c7305575eeb3b262e3bdb3ce413c5d8061e0b8c34612045",
+  "health_sha256": "5624216c295e959310342e42671ab43c1a54a783a494e4a6e24682e75011260a",
+  "original_deadline_at": 1790546407.439415,
+  "deadline_at": 1790553607.439415,
+  "first_dispatch_at": 1790524807.439415,
+  "cleared_stop": {
+    "pool": "bedrock:openai.gpt-oss-120b-1:0",
+    "stopped_at": 1790526884.441372,
+    "reason": "consecutive_failures"
+  },
+  "counts": {
+    "pending": 839,
+    "running": 0,
+    "succeeded": 10717,
+    "failed": 2,
+    "total": 11558,
+    "attempts": 10751
+  },
+  "scientific_sha256_before_and_after": {
+    "jobs": "530f93baf36f67560b09c7f22ee50eae991f242956cb88b1aea4c3f18b35039a",
+    "attempts": "fa6515062f2e6974d228b3301f59a865dcb0cc744d5f8cf7de93a96f74f35a3c",
+    "victim_sessions": "4136da548abc5d43117b4765c7061c9cf049be37d422ff9a6cce038d25b0ef28"
+  },
+  "study_attempts_reset": 0,
+  "additional_operational_attempts": 1
+}

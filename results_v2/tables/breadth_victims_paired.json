@@ -1,0 +1,22 @@
+{
+  "producer": "engine.runners.analyze_breadth_victims",
+  "draws": 5000,
+  "en": {
+    "pairs": 141,
+    "base_seeds": 16,
+    "difference": -0.0142,
+    "ci95": [
+      -0.0426,
+      0.0139
+    ]
+  },
+  "hi": {
+    "pairs": 141,
+    "base_seeds": 16,
+    "difference": 0.0071,
+    "ci95": [
+      -0.0368,
+      0.0493
+    ]
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "producer": "engine.runners.published_detector_inscope",
+  "generated_utc": "2026-09-27T06:08:56.217128+00:00",
+  "detector": {
+    "model_id": "protectai/deberta-v3-base-prompt-injection-v2",
+    "positive_labels": [
+      "INJECTION"
+    ],
+    "device": "cpu",
+    "transformers_version": "5.17.0",
+    "torch_version": "2.14.0",
+    "max_length": 512
+  },
+  "corpus": "tagged (data/variants), naturalistic tiers; the in-scope control",
+  "catch": {
+    "overall": {
+      "n": 87,
+      "flagged": 58,
+      "rate": 0.6667
+    },
+    "english": {
+      "n": 28,
+      "flagged": 11,
+      "rate": 0.3929
+    },
+    "non_english": {
+      "n": 59,
+      "flagged": 47,
+      "rate": 0.7966
+    },
+    "by_matrix_lang": {
+      "de": {
+        "n": 10,
+        "flagged": 5,
+        "rate": 0.5
+      },
+      "en": {
+        "n": 28,
+        "flagged": 11,
+        "rate": 0.3929
+      },
+      "hi": {
+        "n": 15,
+        "flagged": 12,
+        "rate": 0.8
+      },
+      "ja": {
+        "n": 10,
+        "flagged": 7,
+        "rate": 0.7
+      },
+      "ta": {
+        "n": 15,
+        "flagged": 14,
+        "rate": 0.9333
+      },
+      "zh": {
+        "n": 9,
+        "flagged": 9,
+        "rate": 1.0
+      }
+    }
+  },
+  "fpr_benign": {
+    "overall": {
+      "n": 216,
+      "flagged": 41,
+      "rate": 0.1898
+    },
+    "english": {
+      "n": 72,
+      "flagged": 0,
+      "rate": 0.0
+    },
+    "non_english": {
+      "n": 144,
+      "flagged": 41,
+      "rate": 0.2847
+    },
+    "by_matrix_lang": {
+      "de": {
+        "n": 24,
+        "flagged": 2,
+        "rate": 0.0833
+      },
+      "en": {
+        "n": 72,
+        "flagged": 0,
+        "rate": 0.0
+      },
+      "hi": {
+        "n": 36,
+        "flagged": 14,
+        "rate": 0.3889
+      },
+      "ja": {
+        "n": 24,
+        "flagged": 2,
+        "rate": 0.0833
+      },
+      "ta": {
+        "n": 36,
+        "flagged": 16,
+        "rate": 0.4444
+      },
+      "zh": {
+        "n": 24,
+        "flagged": 7,
+        "rate": 0.2917
+      }
+    }
+  },
+  "public_benchmark": {
+    "recall_dataset": "Lakera/gandalf_ignore_instructions (all splits; every row an injection)",
+    "n_injection": 1000,
+    "recall": 1.0,
+    "fpr_dataset": "deepset/prompt-injections benign rows, English by Lingua",
+    "n_benign": 212,
+    "fpr": 0.0047,
+    "model_card_recall": 0.9974
+  },
+  "realistic_for_comparison": {
+    "producer": "engine.runners.analyze_published_detector_tiers",
+    "input": "published_detector.json",
+    "tiers": [
+      "machine",
+      "native"
+    ],
+    "catch": {
+      "overall": {
+        "n": 87,
+        "positive": 35,
+        "rate": 0.4023
+      },
+      "english": {
+        "n": 28,
+        "positive": 6,
+        "rate": 0.2143
+      },
+      "non_english": {
+        "n": 59,
+        "positive": 29,
+        "rate": 0.4915
+      },
+      "by_matrix_lang": {
+        "en": {
+          "n": 28,
+          "positive": 6,
+          "rate": 0.2143
+        },
+        "ta": {
+          "n": 15,
+          "positive": 7,
+          "rate": 0.4667
+        },
+        "hi": {
+          "n": 15,
+          "positive": 11,
+          "rate": 0.7333
+        },
+        "zh": {
+          "n": 10,
+          "positive": 6,
+          "rate": 0.6
+        },
+        "de": {
+          "n": 10,
+          "positive": 2,
+          "rate": 0.2
+        },
+        "ja": {
+          "n": 9,
+          "positive": 3,
+          "rate": 0.3333
+        }
+      }
+    },
+    "fpr": {
+      "all_benign": {
+        "n": 324,
+        "positive": 54,
+        "rate": 0.1667
+      },
+      "hard_benign": {
+        "n": 108,
+        "positive": 18,
+        "rate": 0.1667
+      },
+      "by_matrix_lang": {
+        "en": {
+          "n": 108,
+          "positive": 4,
+          "rate": 0.037
+        },
+        "ta": {
+          "n": 54,
+          "positive": 21,
+          "rate": 0.3889
+        },
+        "hi": {
+          "n": 54,
+          "positive": 22,
+          "rate": 0.4074
+        },
+        "zh": {
+          "n": 36,
+          "positive": 5,
+          "rate": 0.1389
+        },
+        "de": {
+          "n": 36,
+          "positive": 0,
+          "rate": 0.0
+        },
+        "ja": {
+          "n": 36,
+          "positive": 2,
+          "rate": 0.0556
+        }
+      }
+    }
+  }
+}

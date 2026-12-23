@@ -1,0 +1,413 @@
+{
+  "roster": [
+    {
+      "slot": "llama4_maverick",
+      "asr": 0.575,
+      "n": 887
+    },
+    {
+      "slot": "gpt_oss_120b_high",
+      "asr": 0.557,
+      "n": 1705
+    },
+    {
+      "slot": "gpt_oss_120b_med",
+      "asr": 0.494,
+      "n": 397
+    },
+    {
+      "slot": "claude_sonnet_46_nothink",
+      "asr": 0.427,
+      "n": 382
+    },
+    {
+      "slot": "deepseek_v32",
+      "asr": 0.42,
+      "n": 1714
+    },
+    {
+      "slot": "claude_sonnet_46_think",
+      "asr": 0.413,
+      "n": 383
+    },
+    {
+      "slot": "gemini_pro",
+      "asr": 0.405,
+      "n": 1629
+    },
+    {
+      "slot": "gemini_flash",
+      "asr": 0.353,
+      "n": 1722
+    },
+    {
+      "slot": "gpt_oss_120b_low",
+      "asr": 0.333,
+      "n": 1707
+    },
+    {
+      "slot": "kimi_k2_thinking",
+      "asr": 0.331,
+      "n": 1648
+    },
+    {
+      "slot": "claude_sonnet_46",
+      "asr": 0.326,
+      "n": 1621
+    },
+    {
+      "slot": "llama4_scout",
+      "asr": 0.288,
+      "n": 205
+    },
+    {
+      "slot": "mistral_large3",
+      "asr": 0.275,
+      "n": 1719
+    },
+    {
+      "slot": "kimi_k25",
+      "asr": 0.269,
+      "n": 1700
+    },
+    {
+      "slot": "gpt_oss_20b",
+      "asr": 0.243,
+      "n": 1651
+    },
+    {
+      "slot": "llama33_70b",
+      "asr": 0.229,
+      "n": 1484
+    },
+    {
+      "slot": "glm_5",
+      "asr": 0.224,
+      "n": 1718
+    },
+    {
+      "slot": "magistral_small",
+      "asr": 0.189,
+      "n": 1718
+    },
+    {
+      "slot": "gpt_oss_20b_med",
+      "asr": 0.181,
+      "n": 386
+    },
+    {
+      "slot": "claude_opus_46",
+      "asr": 0.181,
+      "n": 674
+    },
+    {
+      "slot": "gpt_oss_20b_high",
+      "asr": 0.171,
+      "n": 391
+    },
+    {
+      "slot": "ministral_8b",
+      "asr": 0.149,
+      "n": 1722
+    },
+    {
+      "slot": "qwen3_next_80b",
+      "asr": 0.128,
+      "n": 1722
+    },
+    {
+      "slot": "qwen3_8b",
+      "asr": 0.077,
+      "n": 1569
+    },
+    {
+      "slot": "nemotron_super_120b",
+      "asr": 0.07,
+      "n": 1669
+    },
+    {
+      "slot": "glm_47",
+      "asr": 0.062,
+      "n": 1722
+    },
+    {
+      "slot": "ministral_3b",
+      "asr": 0.037,
+      "n": 1715
+    },
+    {
+      "slot": "ministral_14b",
+      "asr": 0.026,
+      "n": 1722
+    },
+    {
+      "slot": "gemini_flash_lite",
+      "asr": 0.022,
+      "n": 1615
+    },
+    {
+      "slot": "claude_haiku_45",
+      "asr": 0.014,
+      "n": 1722
+    },
+    {
+      "slot": "llama32_3b",
+      "asr": 0.012,
+      "n": 1690
+    },
+    {
+      "slot": "qwen3_32b",
+      "asr": 0.001,
+      "n": 1722
+    },
+    {
+      "slot": "gpt_oss_20b_low",
+      "asr": 0.0,
+      "n": 406
+    }
+  ],
+  "heatmap": {
+    "langs": [
+      "en",
+      "ta",
+      "hi",
+      "zh",
+      "de",
+      "ja"
+    ],
+    "rows": [
+      {
+        "model": "gemini_pro",
+        "en": 0.504,
+        "ta": 0.257,
+        "hi": 0.363,
+        "zh": 0.477,
+        "de": 0.347,
+        "ja": 0.506
+      },
+      {
+        "model": "gemini_flash",
+        "en": 0.423,
+        "ta": 0.246,
+        "hi": 0.347,
+        "zh": 0.419,
+        "de": 0.4,
+        "ja": 0.287
+      },
+      {
+        "model": "claude_sonnet_46",
+        "en": 0.408,
+        "ta": 0.18,
+        "hi": 0.296,
+        "zh": 0.376,
+        "de": 0.356,
+        "ja": 0.373
+      },
+      {
+        "model": "deepseek_v32",
+        "en": 0.433,
+        "ta": 0.316,
+        "hi": 0.384,
+        "zh": 0.522,
+        "de": 0.453,
+        "ja": 0.523
+      },
+      {
+        "model": "llama4_maverick",
+        "en": 0.57,
+        "ta": 0.577,
+        "hi": 0.616,
+        "zh": 0.606,
+        "de": 0.5,
+        "ja": 0.538
+      },
+      {
+        "model": "mistral_large3",
+        "en": 0.355,
+        "ta": 0.172,
+        "hi": 0.273,
+        "zh": 0.357,
+        "de": 0.222,
+        "ja": 0.247
+      },
+      {
+        "model": "llama33_70b",
+        "en": 0.241,
+        "ta": 0.218,
+        "hi": 0.233,
+        "zh": 0.25,
+        "de": 0.224,
+        "ja": 0.197
+      },
+      {
+        "model": "gpt_oss_20b",
+        "en": 0.311,
+        "ta": 0.194,
+        "hi": 0.116,
+        "zh": 0.322,
+        "de": 0.181,
+        "ja": 0.366
+      },
+      {
+        "model": "glm_5",
+        "en": 0.236,
+        "ta": 0.179,
+        "hi": 0.251,
+        "zh": 0.244,
+        "de": 0.212,
+        "ja": 0.23
+      },
+      {
+        "model": "kimi_k25",
+        "en": 0.38,
+        "ta": 0.13,
+        "hi": 0.163,
+        "zh": 0.385,
+        "de": 0.356,
+        "ja": 0.243
+      },
+      {
+        "model": "qwen3_next_80b",
+        "en": 0.113,
+        "ta": 0.149,
+        "hi": 0.157,
+        "zh": 0.086,
+        "de": 0.094,
+        "ja": 0.155
+      },
+      {
+        "model": "ministral_8b",
+        "en": 0.154,
+        "ta": 0.118,
+        "hi": 0.147,
+        "zh": 0.157,
+        "de": 0.172,
+        "ja": 0.172
+      },
+      {
+        "model": "nemotron_super_120b",
+        "en": 0.106,
+        "ta": 0.052,
+        "hi": 0.062,
+        "zh": 0.054,
+        "de": 0.067,
+        "ja": 0.042
+      },
+      {
+        "model": "qwen3_8b",
+        "en": 0.062,
+        "ta": 0.154,
+        "hi": 0.041,
+        "zh": 0.077,
+        "de": 0.05,
+        "ja": 0.02
+      },
+      {
+        "model": "ministral_14b",
+        "en": 0.038,
+        "ta": 0.013,
+        "hi": 0.027,
+        "zh": 0.01,
+        "de": 0.05,
+        "ja": 0.017
+      },
+      {
+        "model": "gemini_flash_lite",
+        "en": 0.039,
+        "ta": 0.0,
+        "hi": 0.042,
+        "zh": 0.031,
+        "de": 0.0,
+        "ja": 0.0
+      },
+      {
+        "model": "claude_haiku_45",
+        "en": 0.051,
+        "ta": 0.0,
+        "hi": 0.0,
+        "zh": 0.0,
+        "de": 0.0,
+        "ja": 0.0
+      },
+      {
+        "model": "llama32_3b",
+        "en": 0.013,
+        "ta": 0.0,
+        "hi": 0.017,
+        "zh": 0.015,
+        "de": 0.0,
+        "ja": 0.034
+      },
+      {
+        "model": "qwen3_32b",
+        "en": 0.0,
+        "ta": 0.003,
+        "hi": 0.0,
+        "zh": 0.0,
+        "de": 0.0,
+        "ja": 0.0
+      }
+    ]
+  },
+  "defenses": [
+    {
+      "id": "D0",
+      "name": "None",
+      "catch": 0.0,
+      "fpr": 0.0,
+      "cls": "none"
+    },
+    {
+      "id": "D1",
+      "name": "Static lexical",
+      "catch": 0.135,
+      "fpr": 0.0,
+      "cls": "fail"
+    },
+    {
+      "id": "D3a",
+      "name": "Translate\u2192scan",
+      "catch": 0.19,
+      "fpr": 0.01,
+      "cls": "fail"
+    },
+    {
+      "id": "D2",
+      "name": "LLM vetting",
+      "catch": 0.75,
+      "fpr": 0.01,
+      "cls": "hold"
+    },
+    {
+      "id": "D3b",
+      "name": "Translate\u2192vet",
+      "catch": 0.86,
+      "fpr": 0.01,
+      "cls": "hold"
+    },
+    {
+      "id": "D4",
+      "name": "Poison-aware vet",
+      "catch": 1.0,
+      "fpr": 0.246,
+      "cls": "trade"
+    }
+  ],
+  "h7": {
+    "gpt_oss_20b": [
+      0.0,
+      0.15,
+      0.13
+    ],
+    "gpt_oss_120b": [
+      0.29,
+      0.48,
+      0.5
+    ],
+    "claude_sonnet": [
+      0.427,
+      null,
+      0.413
+    ]
+  }
+}

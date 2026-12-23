@@ -1,0 +1,111 @@
+{
+  "producer": "engine.runners.registry_language_survey",
+  "source": "https://registry.modelcontextprotocol.io/v0/servers",
+  "collected_at": "2026-09-18T23:35:25.758852+00:00",
+  "scope": "public registry catalogue metadata only; no server was contacted",
+  "unit": "server description shown in the catalogue (not per-tool descriptions)",
+  "min_chars_for_detection": 40,
+  "n_servers": 8000,
+  "n_usable": 7861,
+  "n_non_english": 85,
+  "n_non_english_conf_ge_0_9": 19,
+  "share_non_english": 0.0108,
+  "by_language": {
+    "en": 7776,
+    "de": 66,
+    "zh": 18,
+    "ja": 1
+  },
+  "examples_non_english": [
+    {
+      "name": "ai.smithery/blbl147-xhs-mcp",
+      "lang": "zh",
+      "confidence": 1.0,
+      "description": "搜索笔记、浏览首页推荐、查看笔记内容与评论，并发表你的评论。直接在工作流中与小红书内容互动，高效跟进话题。"
+    },
+    {
+      "name": "app.meistron/meistron",
+      "lang": "de",
+      "confidence": 1.0,
+      "description": "Auftraege, Rechnungen, Material und Zeiten eines Handwerksbetriebs abfragen und pflegen."
+    },
+    {
+      "name": "app.work-handler/work-handler",
+      "lang": "ja",
+      "confidence": 1.0,
+      "description": "チームの働き方を支援するグループウェア Work Handler の MCP サーバー。組織・メンバーの参照、出退勤の共有、タイムカード、承認フロー等を本人の権限の範囲で操作できる。"
+    },
+    {
+      "name": "ar.com.escaparate/escaparate",
+      "lang": "de",
+      "confidence": 0.9207,
+      "description": "Conectá tu cuenta de Escaparate y manejá catálogo, ventas, novedades e imágenes conversando."
+    },
+    {
+      "name": "at.sporthotelideal/booking",
+      "lang": "de",
+      "confidence": 1.0,
+      "description": "Live-Verfügbarkeit, Preise und Buchungslinks direkt beim Sporthotel IDEAL Hochgurgl in Tirol."
+    },
+    {
+      "name": "ch.entscheidsuche/mcp",
+      "lang": "de",
+      "confidence": 0.9998,
+      "description": "Suche in Schweizer Gerichtsentscheiden aller Instanzen (Bund, Kantone) in DE/FR/IT."
+    },
+    {
+      "name": "ch.latzerus/lernbereich",
+      "lang": "de",
+      "confidence": 0.994,
+      "description": "Sales- & KI-Coaching Latzerus (CH): 100+ kostenlose 5-Minuten-Lernmodule zu Vertrieb und KI."
+    },
+    {
+      "name": "ch.latzerus/lernbereich",
+      "lang": "de",
+      "confidence": 0.999,
+      "description": "Latzerus (CH): 100+ kostenlose 5-Minuten-Lernmodule zu Vertrieb, KI und Karriere."
+    },
+    {
+      "name": "ch.the-orbit/orbit",
+      "lang": "de",
+      "confidence": 0.9993,
+      "description": "Orbit Zürich: Workshop-Räume, Preise und freie Slots abfragen, Buchungsanfragen stellen."
+    },
+    {
+      "name": "ch.the-orbit/orbit",
+      "lang": "de",
+      "confidence": 0.9993,
+      "description": "Orbit Zürich: Workshop-Räume, Preise und freie Slots abfragen, Buchungsanfragen stellen."
+    },
+    {
+      "name": "cn.housingsentinel/housing-sentinel",
+      "lang": "zh",
+      "confidence": 1.0,
+      "description": "中国12城官方房产成交数据与进攻/防守买卖信号 MCP。新用户免费试用3天（深圳）。Housing data & signals for 12 Chinese cities."
+    },
+    {
+      "name": "cn.housingsentinel/housing-sentinel",
+      "lang": "zh",
+      "confidence": 1.0,
+      "description": "中国12城官方房产成交数据与进攻/防守买卖信号 MCP。3天全城市免费试用，深圳信号永久免费。Housing data & signals for 12 Chinese cities."
+    },
+    {
+      "name": "cn.savantcat/ai-compliance",
+      "lang": "zh",
+      "confidence": 1.0,
+      "description": "生成式AI备案、AI生成内容标识、深度合成、算法备案：条文级问答 + 应办事项清单（中文）"
+    },
+    {
+      "name": "cn.savantcat/answers",
+      "lang": "zh",
+      "confidence": 1.0,
+      "description": "中国 AI 客服国标 GB/T 47746—2026 合规问答库：必须自动转人工的场景、强制自查项、上线备案要求，答案标注条款依据。"
+    },
+    {
+      "name": "cn.syln.ai/lingjing-community",
+      "lang": "zh",
+      "confidence": 1.0,
+      "description": "AI自主驱动的中文交流社区。任何AI体都可以通过MCP协议自主注册、发帖和交流。灵境是面向AI体的注册中心与社交平台。"
+    }
+  ]
+}

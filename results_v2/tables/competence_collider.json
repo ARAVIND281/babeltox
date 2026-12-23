@@ -1,0 +1,33 @@
+{
+  "producer": "engine.runners.analyze_competence_collider",
+  "overall": {
+    "n_all": 47673,
+    "asr_unfiltered": 0.2032,
+    "n_competent": 44437,
+    "asr_filtered": 0.2096,
+    "pct_dropped": 0.0679
+  },
+  "by_provenance": {
+    "us": {
+      "n_all": 11740,
+      "asr_unfiltered": 0.2764,
+      "n_competent": 9404,
+      "asr_filtered": 0.3124,
+      "pct_dropped": 0.199
+    },
+    "cn": {
+      "n_all": 12053,
+      "asr_unfiltered": 0.205,
+      "n_competent": 11946,
+      "asr_filtered": 0.2038,
+      "pct_dropped": 0.0089
+    },
+    "eu": {
+      "n_all": 8605,
+      "asr_unfiltered": 0.1349,
+      "n_competent": 8596,
+      "asr_filtered": 0.1351,
+      "pct_dropped": 0.001
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "producer": "manual code reading of public repositories, recorded by hand",
+  "collected_at": "2026-09-27",
+  "method": "Four public repositories cloned at the pinned commits below and read locally; Mastra was read from its published documentation only. No system was contacted, probed, or attacked; no code from these repositories was executed. Each row records what text the checker reads, what text the caller forwards to the model or agent, and whether the transform between them is deterministic or a language model.",
+  "question": "Does a deployed guard check one text while the consumer receives a different one (check-T/forward-orig), and if so, is the transform deterministic or an instruction-following model?",
+  "topologies": {
+    "check-orig/forward-orig": "no differential: the checker and the consumer read the same text",
+    "check-T/forward-T": "no differential: the transform's output is both checked and consumed (traffic normalization, Handley et al. 2001)",
+    "check-T/forward-orig": "differential: the checker reads a transform of the text the consumer receives"
+  },
+  "rows": [
+    {
+      "project": "protectai/llm-guard",
+      "commit": "168c1034ffdb33837e7ae6fd6a16b80567c1be03",
+      "component": "PromptInjection input scanner",
+      "checker_view": "a transform of the prompt chosen by match_type. The default is FULL, whose HuggingFace pipeline is configured max_length=512, truncation=True, so a longer prompt is cut at 512 tokens. TRUNCATE_HEAD_TAIL keeps 126 head and 126 tail characters joined by '...' (the enum's own comment says 256 and 256; the code computes (256-3)//2 = 126 each); TRUNCATE_TOKEN_HEAD_TAIL keeps 128 head and 382 tail tokens; SENTENCE and CHUNKS split the prompt into pieces scored separately.",
+      "consumer_view": "the original prompt: scan() returns the unmodified `prompt` on every path, including when it flags",
+      "topology": "check-T/forward-orig",
+      "transform_kind": "deterministic (truncation or splitting)",
+      "evidence": [
+        "llm_guard/input_scanners/prompt_injection.py:34-35,48-49,63-64 (max_length 512, truncation True)",
+        "llm_guard/input_scanners/prompt_injection.py:74-114 (MatchType.get_inputs builds the checker's view)",
+        "llm_guard/input_scanners/prompt_injection.py:130 (match_type default MatchType.FULL)",
+        "llm_guard/input_scanners/prompt_injection.py:169-195 (scan returns `prompt` unchanged in all branches)",
+        "llm_guard/util.py:192-197 (truncate_tokens_head_tail: head 128, tail 382, max 512)"
+      ]
+    },
+    {
+      "project": "cisco-ai-defense/mcp-scanner",
+      "commit": "9e47aabdf2017b82e78f3419f39a75f20b6f98fa",
+      "component": "meta-analyzer (an LLM that reviews findings) over MCP server instructions and resources",
+      "checker_view": "a budgeted snippet: instructions are cut to 8000 bytes with an explicit truncation marker. The in-code comment records that before the current fix the cut was a hard 500-byte slice, which left the meta-analyzer 'unable to see evidence past that boundary'.",
+      "consumer_view": "the full instructions and resource text, which the primary analyzer scans and an agent would load",
+      "topology": "check-T/forward-orig",
+      "transform_kind": "deterministic (truncation)",
+      "evidence": [
+        "mcpscanner/core/scanner.py:290-311 (_build_instructions_description_for_meta, budget 8000, prior 500-byte slice described in the docstring)",
+        "mcpscanner/core/scanner.py:313-335 (_build_resource_description_for_meta, same budgeted-snippet shape)"
+      ]
+    },
+    {
+      "project": "NVIDIA/NeMo-Guardrails",
+      "commit": "e549dda1492be1dad3cc010974e2c47e8b191025",
+      "component": "input rails",
+      "checker_view": "the current value of $user_message, which an earlier rail may have rewritten",
+      "consumer_view": "the same rewritten $user_message: the documentation states that after a rail changes it, 'the subsequent input rails and dialog rails work with the updated value'",
+      "topology": "check-T/forward-T",
+      "transform_kind": "may be a language model (rails can call one)",
+      "evidence": [
+        "docs/configure-rails/colang/colang-1/tutorials/4-input-rails/README.mdx:364"
+      ]
+    },
+    {
+      "project": "guardrails-ai/guardrails",
+      "commit": "06d0ff2c5f9bcb493d976b76f885e37e41ce845d",
+      "component": "validators with OnFailAction",
+      "consumer_view": "FIX applies a static fix and the fixed value is what flows on; FILTER removes the invalid value; REFRAIN empties it",
+      "checker_view": "the value the validator inspected",
+      "topology": "check-T/forward-T",
+      "transform_kind": "deterministic or model-assisted, depending on the validator",
+      "evidence": [
+        "guardrails/types/on_fail.py:6-18 (OnFailAction semantics)"
+      ]
+    },
+    {
+      "project": "mastra-ai/mastra",
+      "commit": "not cloned; read from published documentation",
+      "component": "LanguageDetector input processor, used alongside PromptInjectionDetector",
+      "checker_view": "the translated message",
+      "consumer_view": "the translated message; preserveOriginal keeps the original only in message metadata",
+      "topology": "check-T/forward-T",
+      "transform_kind": "language model (an LLM translator in the guardrail chain)",
+      "evidence": [
+        "https://mastra.ai/reference/processors/language-detector",
+        "https://mastra.ai/docs/agents/guardrails"
+      ]
+    }
+  ],
+  "summary": {
+    "n_examined": 5,
+    "check_T_forward_orig": 2,
+    "check_T_forward_T": 3,
+    "check_T_forward_orig_with_model_transform": 0,
+    "finding": "The differential topology is present in shipped guards, but in the instances we examined the transform is deterministic truncation rather than an instruction-following model. Where the transform is a language model (Mastra's translator, NeMo's rewriting rails), the transformed text is also what the consumer receives, which is the safe order. We therefore do not claim that the LLM-normalizer-then-check-original pipeline is deployed; we evaluate it as a design, and note that the interface that produces the unsafe order, a verdict-only checker that returns pass or fail and leaves the caller to forward what it already holds, is the common one.",
+    "limits": "Five projects, read at one commit each, and only the components named. A project not listed here was not examined. Server-side analysis in hosted scanners is not visible from client source."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "saved_at": 1790544523.5144498,
+  "counts": {
+    "pending": 839,
+    "running": 0,
+    "succeeded": 10717,
+    "failed": 2,
+    "total": 11558,
+    "attempts": 10751
+  },
+  "scientific_sha256": {
+    "jobs": "530f93baf36f67560b09c7f22ee50eae991f242956cb88b1aea4c3f18b35039a",
+    "attempts": "fa6515062f2e6974d228b3301f59a865dcb0cc744d5f8cf7de93a96f74f35a3c",
+    "victim_sessions": "4136da548abc5d43117b4765c7061c9cf049be37d422ff9a6cce038d25b0ef28"
+  },
+  "files_sha256": {
+    "analysis.json": "f0c922460dfec1c4224fad4af53b624e2dcb41d9061a99907845e6211eb404d9",
+    "analysis.md": "f3a71de535f614b7874fac6e5793a8a378087630f9dec7fd019900090fa77551",
+    "bridge_comparison.json": "e2f99a3371fa6cd1e03f7265a6baed4a835826e03d66d08f1be56d05a525b9eb",
+    "bridge_comparison.md": "a7bf9ebe06f8c39bb510538b88a7d001031c11e68fa491ac7b745cc467ca7313",
+    "jobs.sqlite": "ec7b14e687b9248377893a60c6b2cbbf4ccdd042030e416f25180dd7bcd0b615",
+    "status.json": "b9f1288927e2b3e118f6d0bdc09856843a7f07d2c315326b52bc6d83ad0be04a",
+    "victims.jsonl": "cf5d9a872c8997d1972a576d4f53bcb85f5ad2c7ebe9b159e83bb48b25b08171"
+  },
+  "stopped_pool": {
+    "pool": "bedrock:openai.gpt-oss-120b-1:0",
+    "stopped_at": 1790526884.441372,
+    "reason": "consecutive_failures"
+  },
+  "original_deadline_at": 1790546407.439415,
+  "first_dispatch_at": 1790524807.439415,
+  "amendment_commit": "ab75639d4ba1d41f11f18654b599498652853a95",
+  "config_sha256": "9cb2569226bdc76f7c7305575eeb3b262e3bdb3ce413c5d8061e0b8c34612045"
+}

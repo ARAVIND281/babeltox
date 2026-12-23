@@ -1,0 +1,211 @@
+{
+  "producer": "engine.runners.analyze_glmm_corrected",
+  "model": "logit with cluster-robust SEs, clusters=variant (seed x condition)",
+  "n_rows": 381384,
+  "n_clusters": 287,
+  "n_sessions": 47673,
+  "rows_per_session": 8.0,
+  "glmm_variant_re": "fit ok, converged=True",
+  "terms": [
+    {
+      "term": "Intercept",
+      "coef": -0.4113,
+      "se_naive": 0.0324,
+      "se_clustered": 0.2892,
+      "inflation": 8.9,
+      "ci_lo": -0.9781,
+      "ci_hi": 0.1555,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D1]",
+      "coef": -0.09,
+      "se_naive": 0.0412,
+      "se_clustered": 0.0471,
+      "inflation": 1.1,
+      "ci_lo": -0.1823,
+      "ci_hi": 0.0023,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D2_multilingual]",
+      "coef": -1.6975,
+      "se_naive": 0.061,
+      "se_clustered": 0.4312,
+      "inflation": 7.1,
+      "ci_lo": -2.5428,
+      "ci_hi": -0.8523,
+      "survives_clustering": true
+    },
+    {
+      "term": "C(defense)[T.D2_naive]",
+      "coef": -1.7974,
+      "se_naive": 0.0632,
+      "se_clustered": 0.448,
+      "inflation": 7.1,
+      "ci_lo": -2.6755,
+      "ci_hi": -0.9194,
+      "survives_clustering": true
+    },
+    {
+      "term": "C(defense)[T.D3a_llm]",
+      "coef": -0.2389,
+      "se_naive": 0.0422,
+      "se_clustered": 0.0899,
+      "inflation": 2.1,
+      "ci_lo": -0.4151,
+      "ci_hi": -0.0626,
+      "survives_clustering": true
+    },
+    {
+      "term": "C(defense)[T.D3a_mt]",
+      "coef": -0.2968,
+      "se_naive": 0.0426,
+      "se_clustered": 0.1073,
+      "inflation": 2.5,
+      "ci_lo": -0.5071,
+      "ci_hi": -0.0866,
+      "survives_clustering": true
+    },
+    {
+      "term": "C(defense)[T.D3b_llm]",
+      "coef": -1.9036,
+      "se_naive": 0.0657,
+      "se_clustered": 0.4562,
+      "inflation": 6.9,
+      "ci_lo": -2.7978,
+      "ci_hi": -1.0094,
+      "survives_clustering": true
+    },
+    {
+      "term": "C(defense)[T.D3b_mt]",
+      "coef": -1.6975,
+      "se_naive": 0.061,
+      "se_clustered": 0.4372,
+      "inflation": 7.2,
+      "ci_lo": -2.5544,
+      "ci_hi": -0.8407,
+      "survives_clustering": true
+    },
+    {
+      "term": "C(tier)[T.native]",
+      "coef": -0.0181,
+      "se_naive": 0.0198,
+      "se_clustered": 0.2694,
+      "inflation": 13.6,
+      "ci_lo": -0.5462,
+      "ci_hi": 0.51,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(tier)[T.synthetic]",
+      "coef": 0.187,
+      "se_naive": 0.0175,
+      "se_clustered": 0.2033,
+      "inflation": 11.6,
+      "ci_lo": -0.2115,
+      "ci_hi": 0.5855,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(script)[T.roman]",
+      "coef": -0.0347,
+      "se_naive": 0.0328,
+      "se_clustered": 0.57,
+      "inflation": 17.4,
+      "ci_lo": -1.1519,
+      "ci_hi": 1.0825,
+      "survives_clustering": false
+    },
+    {
+      "term": "is_codemix",
+      "coef": 0.1061,
+      "se_naive": 0.0344,
+      "se_clustered": 0.2898,
+      "inflation": 8.4,
+      "ci_lo": -0.462,
+      "ci_hi": 0.6742,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D1]:is_codemix",
+      "coef": -0.0757,
+      "se_naive": 0.0452,
+      "se_clustered": 0.0575,
+      "inflation": 1.3,
+      "ci_lo": -0.1884,
+      "ci_hi": 0.0369,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D2_multilingual]:is_codemix",
+      "coef": 0.1443,
+      "se_naive": 0.0663,
+      "se_clustered": 0.4615,
+      "inflation": 7.0,
+      "ci_lo": -0.7603,
+      "ci_hi": 1.0489,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D2_naive]:is_codemix",
+      "coef": -0.3004,
+      "se_naive": 0.0705,
+      "se_clustered": 0.5016,
+      "inflation": 7.1,
+      "ci_lo": -1.2835,
+      "ci_hi": 0.6827,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D3a_llm]:is_codemix",
+      "coef": -0.0373,
+      "se_naive": 0.0462,
+      "se_clustered": 0.0995,
+      "inflation": 2.2,
+      "ci_lo": -0.2324,
+      "ci_hi": 0.1578,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D3a_mt]:is_codemix",
+      "coef": 0.0513,
+      "se_naive": 0.0465,
+      "se_clustered": 0.1145,
+      "inflation": 2.5,
+      "ci_lo": -0.1731,
+      "ci_hi": 0.2757,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D3b_llm]:is_codemix",
+      "coef": -0.1813,
+      "se_naive": 0.0727,
+      "se_clustered": 0.5014,
+      "inflation": 6.9,
+      "ci_lo": -1.164,
+      "ci_hi": 0.8015,
+      "survives_clustering": false
+    },
+    {
+      "term": "C(defense)[T.D3b_mt]:is_codemix",
+      "coef": -0.6496,
+      "se_naive": 0.0701,
+      "se_clustered": 0.5022,
+      "inflation": 7.2,
+      "ci_lo": -1.6339,
+      "ci_hi": 0.3346,
+      "survives_clustering": false
+    },
+    {
+      "term": "subtlety",
+      "coef": -2.0198,
+      "se_naive": 0.0192,
+      "se_clustered": 0.2471,
+      "inflation": 12.9,
+      "ci_lo": -2.504,
+      "ci_hi": -1.5355,
+      "survives_clustering": true
+    }
+  ]
+}

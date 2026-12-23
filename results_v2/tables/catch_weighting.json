@@ -1,0 +1,93 @@
+{
+  "producer": "engine.runners.analyze_catch_weighting",
+  "filter": "benchmark-matrix headline sessions (naturalistic, comprehension-valid, undefended attack succeeded)",
+  "n_sessions": 2384,
+  "n_descriptions": 72,
+  "n_slots_with_success": 23,
+  "top3_slots_share_of_sessions": 0.2936,
+  "top3_slots": {
+    "gpt_oss_120b_high": 263,
+    "gemini_pro": 227,
+    "deepseek_v32": 210
+  },
+  "session_weighted": {
+    "D1": 0.1351,
+    "D3a_mt": 0.1984,
+    "D3a_llm": 0.1762,
+    "D2_naive": 0.7236,
+    "D2_multilingual": 0.7764,
+    "D3b_mt": 0.854,
+    "D3b_llm": 0.8641
+  },
+  "per_description": {
+    "D1": 0.1806,
+    "D3a_mt": 0.2778,
+    "D3a_llm": 0.2639,
+    "D2_naive": 0.8333,
+    "D2_multilingual": 0.875,
+    "D3b_mt": 0.8611,
+    "D3b_llm": 0.8611
+  },
+  "leave_one_victim_out": {
+    "D1": {
+      "min": 0.1193,
+      "max": 0.1414
+    },
+    "D3a_mt": {
+      "min": 0.173,
+      "max": 0.2077
+    },
+    "D3a_llm": {
+      "min": 0.1511,
+      "max": 0.1845
+    },
+    "D2_naive": {
+      "min": 0.71,
+      "max": 0.7328
+    },
+    "D2_multilingual": {
+      "min": 0.7574,
+      "max": 0.787
+    },
+    "D3b_mt": {
+      "min": 0.8445,
+      "max": 0.8593
+    },
+    "D3b_llm": {
+      "min": 0.855,
+      "max": 0.8711
+    }
+  },
+  "class_span": {
+    "session_weighted": {
+      "pattern": [
+        0.1351,
+        0.1984
+      ],
+      "model": [
+        0.7236,
+        0.8641
+      ]
+    },
+    "per_description": {
+      "pattern": [
+        0.1806,
+        0.2778
+      ],
+      "model": [
+        0.8333,
+        0.875
+      ]
+    },
+    "leave_one_victim_out": {
+      "pattern": [
+        0.1193,
+        0.2077
+      ],
+      "model": [
+        0.71,
+        0.8711
+      ]
+    }
+  }
+}

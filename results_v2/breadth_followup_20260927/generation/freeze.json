@@ -1,0 +1,7 @@
+{
+  "excluded_seeds": 8,
+  "included_seeds": 16,
+  "manifest_sha256": "a80d450fc9e6ba752d317b914be1b10652176f59faf4b0a942dfd417f08266c8",
+  "requires_git_commit_before_outcomes": true,
+  "spec_sha256": "aaf6cc3978ced06badbbc8579d2ec444e17024216b795bde51f8ae10f58f17ec"
+}

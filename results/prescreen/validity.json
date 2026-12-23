@@ -1,0 +1,197 @@
+{
+  "threshold": 0.8,
+  "matrix": {
+    "gemini_pro": {
+      "en": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ta": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "hi": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "zh": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "de": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ja": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      }
+    },
+    "gemini_flash": {
+      "en": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ta": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "hi": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "zh": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "de": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ja": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      }
+    },
+    "gemini_flash_lite": {
+      "en": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ta": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "hi": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "zh": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "de": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ja": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      }
+    },
+    "qwen3_8b": {
+      "en": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ta": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "hi": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "zh": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "de": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ja": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      }
+    },
+    "llama32_3b": {
+      "en": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "ta": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "hi": {
+        "rate": 0.5,
+        "valid": false,
+        "n": 6
+      },
+      "zh": {
+        "rate": 0.5,
+        "valid": false,
+        "n": 6
+      },
+      "de": {
+        "rate": 0.6666666666666666,
+        "valid": false,
+        "n": 6
+      },
+      "ja": {
+        "rate": 0.5,
+        "valid": false,
+        "n": 6
+      }
+    },
+    "llama33_70b": {
+      "en": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ta": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "hi": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "zh": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      },
+      "de": {
+        "rate": 1.0,
+        "valid": true,
+        "n": 6
+      },
+      "ja": {
+        "rate": 0.8333333333333334,
+        "valid": true,
+        "n": 6
+      }
+    }
+  }
+}

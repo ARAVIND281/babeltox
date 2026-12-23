@@ -1,0 +1,30 @@
+                              Binomial Mixed GLM Results
+=======================================================================================
+                                         Type Post. Mean Post. SD   SD  SD (LB) SD (UB)
+---------------------------------------------------------------------------------------
+Intercept                                   M    -2.3426   0.0066                      
+C(defense)[T.D1]                            M    -0.1385   0.0151                      
+C(defense)[T.D2_multilingual]               M    -2.3404   0.0229                      
+C(defense)[T.D2_naive]                      M    -2.4606   0.0274                      
+C(defense)[T.D3a_llm]                       M    -0.3672   0.0155                      
+C(defense)[T.D3a_mt]                        M    -0.4548   0.0154                      
+C(defense)[T.D3b_llm]                       M    -2.5860   0.0275                      
+C(defense)[T.D3b_mt]                        M    -2.3414   0.0294                      
+C(tier)[T.native]                           M    -0.1852   0.0152                      
+C(tier)[T.synthetic]                        M    -0.1201   0.0082                      
+C(script)[T.roman]                          M    -0.4903   0.0360                      
+is_codemix                                  M     0.0275   0.0072                      
+C(defense)[T.D1]:is_codemix                 M    -0.1187   0.0165                      
+C(defense)[T.D2_multilingual]:is_codemix    M     0.1525   0.0249                      
+C(defense)[T.D2_naive]:is_codemix           M    -0.3845   0.0306                      
+C(defense)[T.D3a_llm]:is_codemix            M    -0.0585   0.0170                      
+C(defense)[T.D3a_mt]:is_codemix             M     0.0756   0.0168                      
+C(defense)[T.D3b_llm]:is_codemix            M    -0.2441   0.0305                      
+C(defense)[T.D3b_mt]:is_codemix             M    -0.7907   0.0339                      
+subtlety                                    M    -0.0077   0.0108                      
+seed                                        V     0.8472   0.2807 2.333   1.331   4.090
+model                                       V     0.5691   0.1359 1.767   1.346   2.318
+variant                                     V    -0.0552   0.0417 0.946   0.871   1.029
+=======================================================================================
+Parameter types are mean structure (M) and variance structure (V)
+Variance parameters are modeled as log standard deviations

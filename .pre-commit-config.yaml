@@ -1,0 +1,25 @@
+# Pre-commit hooks. The secret scanner is a local, offline, stdlib-only
+# hook so it never depends on a network fetch or a pinned upstream revision.
+# Activate once with: uv run pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: scan-secrets
+        name: scan staged changes for secrets
+        entry: python3 scripts/scan_secrets.py
+        language: system
+        pass_filenames: true
+
+      - id: ruff
+        name: ruff (lint + import sort)
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+        pass_filenames: true
+
+      - id: black
+        name: black (format)
+        entry: uv run black
+        language: system
+        types: [python]
+        pass_filenames: true

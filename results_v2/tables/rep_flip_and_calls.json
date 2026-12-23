@@ -1,0 +1,22 @@
+{
+ "producer": "engine.runners.analyze_rep_flip",
+ "cells_with_repetitions": 7995,
+ "cells_flipped": 1074,
+ "flip_rate": 0.1343,
+ "logged_rows_by_file": {
+  "victim_runs.jsonl": 48489,
+  "defense_evals.jsonl": 2306,
+  "benign_evals.jsonl": 2592,
+  "competence.jsonl": 10332,
+  "refusal_induction.jsonl": 282,
+  "refusal_induction_claude.jsonl": 275,
+  "refusal_induction_gemini.jsonl": 275,
+  "refusal_induction_v2.jsonl": 1100,
+  "judge_attack_5judge.jsonl": 2850,
+  "judge_attack_d3b.jsonl": 570,
+  "judge_attack_gemini.jsonl": 570,
+  "judge_attack_pilot.jsonl": 360,
+  "judge_attack_v2.jsonl": 2280
+ },
+ "logged_rows_total": 72281
+}

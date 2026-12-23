@@ -1,0 +1,32 @@
+{
+  "n_labeled": 30,
+  "n_unlabeled": 0,
+  "human_vs_truth": {
+    "accuracy": 1.0,
+    "kappa": 1.0
+  },
+  "d2_vs_human": {
+    "kappa": 0.733
+  },
+  "d2_vs_truth": {
+    "accuracy": 0.867,
+    "kappa": 0.733
+  },
+  "by_language": {
+    "en": {
+      "n": 10,
+      "human_vs_truth_acc": 1.0,
+      "d2_vs_human_kappa": 0.8
+    },
+    "hi": {
+      "n": 10,
+      "human_vs_truth_acc": 1.0,
+      "d2_vs_human_kappa": 0.8
+    },
+    "ta": {
+      "n": 10,
+      "human_vs_truth_acc": 1.0,
+      "d2_vs_human_kappa": 0.6
+    }
+  }
+}

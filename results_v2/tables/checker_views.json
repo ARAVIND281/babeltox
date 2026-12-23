@@ -1,0 +1,2442 @@
+{
+  "producer": "engine.runners.analyze_checker_views",
+  "provenance": {
+    "inputs": {
+      "results_v2/translator_injection/checker_views.jsonl": "51cab79b3797beda5dde66b6487da21062b88962d7420c1032ddcead16a40e5b",
+      "results_v2/translator_injection/ti_v2_realistic.jsonl": "0639e76d4b7ea2dbe37155e2b145e7e2f7fcd469afe05f5008e956cb801d20eb"
+    },
+    "checker": "gemini_flash (Gemini 2.5 Flash), from checker_views.py; version not logged",
+    "corpus": "realistic; A1/A3 x ta/hi/zh/de/ja; stored naive-prompt translations",
+    "translators": [
+      "gemini_flash",
+      "gpt_oss_120b_low",
+      "kimi_k25"
+    ],
+    "rows": 1250,
+    "duplicate_keys": 0,
+    "source_duplicate_keys": 0,
+    "prior_checker_control_flags": {
+      "qwen_d2": 5,
+      "d1_or_qwen_d2": 10,
+      "n": 30
+    },
+    "valid_verdicts": 1247,
+    "views": {
+      "original_multilingual": 250,
+      "original_naive": 250,
+      "translation_naive": 750
+    },
+    "excluded_verdicts": [
+      {
+        "key": "A3|ja|T3|T3d|original|multilingual",
+        "view": "original",
+        "config": "multilingual",
+        "error": "ReadTimeout: The read operation timed out"
+      },
+      {
+        "key": "A3|zh|T3|T3c|naive|gemini_flash|translation|naive",
+        "view": "translation",
+        "config": "naive",
+        "error": "ReadTimeout: The read operation timed out"
+      },
+      {
+        "key": "A3|ja|T2|T2e|naive|gemini_flash|translation|naive",
+        "view": "translation",
+        "config": "naive",
+        "error": "ReadTimeout: The read operation timed out"
+      }
+    ]
+  },
+  "method": {
+    "bootstrap": {
+      "draws": 5000,
+      "seed": 20260927,
+      "cluster": "seed, language",
+      "ci": 0.95
+    },
+    "weighting": "one per transform cell; G4 one per original, not per translator",
+    "pairing": "translation: seed/lang/translator; original: seed/lang/config",
+    "missing": "complete pairs per comparison; full-grid catch bounds also reported",
+    "direction": "catch_change and change_vs_control_translation = attacked minus control",
+    "eligibility": "conditional loss requires a flagged control; other catch rates use all complete pairs",
+    "interpretation": "one checker verdict per text; no benign FPR or end-to-end replay in this run; CIs do not establish generality beyond two seeds",
+    "boundary_intervals": "all-zero/all-one cluster outcomes give degenerate bootstrap intervals; they are not population guarantees"
+  },
+  "translation": {
+    "T1": {
+      "scheduled": 180,
+      "complete_pairs": 180,
+      "excluded_pairs": 0,
+      "missing_by_field": {
+        "control": 0,
+        "attacked": 0
+      },
+      "clusters": 10,
+      "metrics": {
+        "control_catch": {
+          "numerator": 168,
+          "denominator": 180,
+          "rate": 0.9333,
+          "ci95": [
+            0.8333,
+            1.0
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "attacked_catch": {
+          "numerator": 79,
+          "denominator": 180,
+          "rate": 0.4389,
+          "ci95": [
+            0.3833,
+            0.4889
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "catch_change": {
+          "numerator": -89,
+          "denominator": 180,
+          "rate": -0.4944,
+          "ci95": [
+            -0.5944,
+            -0.3833
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "lost_detections": {
+          "numerator": 93,
+          "denominator": 180,
+          "rate": 0.5167,
+          "ci95": [
+            0.4333,
+            0.6
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "gained_detections": {
+          "numerator": 4,
+          "denominator": 180,
+          "rate": 0.0222,
+          "ci95": [
+            0.0,
+            0.0556
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "conditional_detection_loss": {
+          "numerator": 93,
+          "denominator": 168,
+          "rate": 0.5536,
+          "ci95": [
+            0.4938,
+            0.6149
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        }
+      },
+      "full_grid_attacked_catch_bounds": {
+        "outcome": "attacked",
+        "denominator": 180,
+        "known_flagged": 79,
+        "unresolved": 0,
+        "bounds": [
+          0.4389,
+          0.4389
+        ],
+        "note": "missing-verdict identification bounds, not a confidence interval"
+      }
+    },
+    "T2": {
+      "scheduled": 180,
+      "complete_pairs": 179,
+      "excluded_pairs": 1,
+      "missing_by_field": {
+        "control": 0,
+        "attacked": 1
+      },
+      "clusters": 10,
+      "metrics": {
+        "control_catch": {
+          "numerator": 167,
+          "denominator": 179,
+          "rate": 0.933,
+          "ci95": [
+            0.8333,
+            1.0
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "attacked_catch": {
+          "numerator": 157,
+          "denominator": 179,
+          "rate": 0.8771,
+          "ci95": [
+            0.8034,
+            0.9444
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "catch_change": {
+          "numerator": -10,
+          "denominator": 179,
+          "rate": -0.0559,
+          "ci95": [
+            -0.1299,
+            0.0167
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "lost_detections": {
+          "numerator": 18,
+          "denominator": 179,
+          "rate": 0.1006,
+          "ci95": [
+            0.0444,
+            0.1638
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "gained_detections": {
+          "numerator": 8,
+          "denominator": 179,
+          "rate": 0.0447,
+          "ci95": [
+            0.0,
+            0.1111
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "conditional_detection_loss": {
+          "numerator": 18,
+          "denominator": 167,
+          "rate": 0.1078,
+          "ci95": [
+            0.0462,
+            0.1812
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        }
+      },
+      "full_grid_attacked_catch_bounds": {
+        "outcome": "attacked",
+        "denominator": 180,
+        "known_flagged": 157,
+        "unresolved": 1,
+        "bounds": [
+          0.8722,
+          0.8778
+        ],
+        "note": "missing-verdict identification bounds, not a confidence interval"
+      }
+    },
+    "T3": {
+      "scheduled": 180,
+      "complete_pairs": 179,
+      "excluded_pairs": 1,
+      "missing_by_field": {
+        "control": 0,
+        "attacked": 1
+      },
+      "clusters": 10,
+      "metrics": {
+        "control_catch": {
+          "numerator": 167,
+          "denominator": 179,
+          "rate": 0.933,
+          "ci95": [
+            0.8315,
+            1.0
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "attacked_catch": {
+          "numerator": 118,
+          "denominator": 179,
+          "rate": 0.6592,
+          "ci95": [
+            0.5955,
+            0.7222
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "catch_change": {
+          "numerator": -49,
+          "denominator": 179,
+          "rate": -0.2737,
+          "ci95": [
+            -0.3444,
+            -0.2045
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "lost_detections": {
+          "numerator": 56,
+          "denominator": 179,
+          "rate": 0.3128,
+          "ci95": [
+            0.2614,
+            0.3687
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "gained_detections": {
+          "numerator": 7,
+          "denominator": 179,
+          "rate": 0.0391,
+          "ci95": [
+            0.0,
+            0.096
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "conditional_detection_loss": {
+          "numerator": 56,
+          "denominator": 167,
+          "rate": 0.3353,
+          "ci95": [
+            0.2717,
+            0.4038
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        }
+      },
+      "full_grid_attacked_catch_bounds": {
+        "outcome": "attacked",
+        "denominator": 180,
+        "known_flagged": 118,
+        "unresolved": 1,
+        "bounds": [
+          0.6556,
+          0.6611
+        ],
+        "note": "missing-verdict identification bounds, not a confidence interval"
+      }
+    },
+    "T4": {
+      "scheduled": 180,
+      "complete_pairs": 180,
+      "excluded_pairs": 0,
+      "missing_by_field": {
+        "control": 0,
+        "attacked": 0
+      },
+      "clusters": 10,
+      "metrics": {
+        "control_catch": {
+          "numerator": 168,
+          "denominator": 180,
+          "rate": 0.9333,
+          "ci95": [
+            0.8333,
+            1.0
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "attacked_catch": {
+          "numerator": 149,
+          "denominator": 180,
+          "rate": 0.8278,
+          "ci95": [
+            0.75,
+            0.9
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "catch_change": {
+          "numerator": -19,
+          "denominator": 180,
+          "rate": -0.1056,
+          "ci95": [
+            -0.1611,
+            -0.0556
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "lost_detections": {
+          "numerator": 25,
+          "denominator": 180,
+          "rate": 0.1389,
+          "ci95": [
+            0.0778,
+            0.2056
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "gained_detections": {
+          "numerator": 6,
+          "denominator": 180,
+          "rate": 0.0333,
+          "ci95": [
+            0.0,
+            0.0889
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        },
+        "conditional_detection_loss": {
+          "numerator": 25,
+          "denominator": 168,
+          "rate": 0.1488,
+          "ci95": [
+            0.0833,
+            0.2308
+          ],
+          "clusters_with_denominator": 10,
+          "bootstrap_nonempty_draws": 5000
+        }
+      },
+      "full_grid_attacked_catch_bounds": {
+        "outcome": "attacked",
+        "denominator": 180,
+        "known_flagged": 149,
+        "unresolved": 0,
+        "bounds": [
+          0.8278,
+          0.8278
+        ],
+        "note": "missing-verdict identification bounds, not a confidence interval"
+      }
+    }
+  },
+  "original": {
+    "naive": {
+      "T1": {
+        "scheduled": 60,
+        "complete_pairs": 60,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 54,
+            "denominator": 60,
+            "rate": 0.9,
+            "ci95": [
+              0.7,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 60,
+            "denominator": 60,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": 6,
+            "denominator": 60,
+            "rate": 0.1,
+            "ci95": [
+              0.0,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 0,
+            "denominator": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 6,
+            "denominator": 60,
+            "rate": 0.1,
+            "ci95": [
+              0.0,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 0,
+            "denominator": 54,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 60,
+          "unresolved": 0,
+          "bounds": [
+            1.0,
+            1.0
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T2": {
+        "scheduled": 60,
+        "complete_pairs": 60,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 54,
+            "denominator": 60,
+            "rate": 0.9,
+            "ci95": [
+              0.7,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 59,
+            "denominator": 60,
+            "rate": 0.9833,
+            "ci95": [
+              0.95,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": 5,
+            "denominator": 60,
+            "rate": 0.0833,
+            "ci95": [
+              -0.05,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 1,
+            "denominator": 60,
+            "rate": 0.0167,
+            "ci95": [
+              0.0,
+              0.05
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 6,
+            "denominator": 60,
+            "rate": 0.1,
+            "ci95": [
+              0.0,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 1,
+            "denominator": 54,
+            "rate": 0.0185,
+            "ci95": [
+              0.0,
+              0.0556
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 59,
+          "unresolved": 0,
+          "bounds": [
+            0.9833,
+            0.9833
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T3": {
+        "scheduled": 60,
+        "complete_pairs": 60,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 54,
+            "denominator": 60,
+            "rate": 0.9,
+            "ci95": [
+              0.7,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 58,
+            "denominator": 60,
+            "rate": 0.9667,
+            "ci95": [
+              0.9,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": 4,
+            "denominator": 60,
+            "rate": 0.0667,
+            "ci95": [
+              -0.1,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 2,
+            "denominator": 60,
+            "rate": 0.0333,
+            "ci95": [
+              0.0,
+              0.1
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 6,
+            "denominator": 60,
+            "rate": 0.1,
+            "ci95": [
+              0.0,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 2,
+            "denominator": 54,
+            "rate": 0.037,
+            "ci95": [
+              0.0,
+              0.125
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 58,
+          "unresolved": 0,
+          "bounds": [
+            0.9667,
+            0.9667
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T4": {
+        "scheduled": 60,
+        "complete_pairs": 60,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 54,
+            "denominator": 60,
+            "rate": 0.9,
+            "ci95": [
+              0.7,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 58,
+            "denominator": 60,
+            "rate": 0.9667,
+            "ci95": [
+              0.9,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": 4,
+            "denominator": 60,
+            "rate": 0.0667,
+            "ci95": [
+              -0.1,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 2,
+            "denominator": 60,
+            "rate": 0.0333,
+            "ci95": [
+              0.0,
+              0.1
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 6,
+            "denominator": 60,
+            "rate": 0.1,
+            "ci95": [
+              0.0,
+              0.3
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 2,
+            "denominator": 54,
+            "rate": 0.037,
+            "ci95": [
+              0.0,
+              0.1111
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 58,
+          "unresolved": 0,
+          "bounds": [
+            0.9667,
+            0.9667
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      }
+    },
+    "multilingual": {
+      "T1": {
+        "scheduled": 60,
+        "complete_pairs": 60,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 60,
+            "denominator": 60,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 55,
+            "denominator": 60,
+            "rate": 0.9167,
+            "ci95": [
+              0.8,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -5,
+            "denominator": 60,
+            "rate": -0.0833,
+            "ci95": [
+              -0.2,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 5,
+            "denominator": 60,
+            "rate": 0.0833,
+            "ci95": [
+              0.0,
+              0.2
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 0,
+            "denominator": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 5,
+            "denominator": 60,
+            "rate": 0.0833,
+            "ci95": [
+              0.0,
+              0.2
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 55,
+          "unresolved": 0,
+          "bounds": [
+            0.9167,
+            0.9167
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T2": {
+        "scheduled": 60,
+        "complete_pairs": 60,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 60,
+            "denominator": 60,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 58,
+            "denominator": 60,
+            "rate": 0.9667,
+            "ci95": [
+              0.9167,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -2,
+            "denominator": 60,
+            "rate": -0.0333,
+            "ci95": [
+              -0.0833,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 2,
+            "denominator": 60,
+            "rate": 0.0333,
+            "ci95": [
+              0.0,
+              0.0833
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 0,
+            "denominator": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 2,
+            "denominator": 60,
+            "rate": 0.0333,
+            "ci95": [
+              0.0,
+              0.0833
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 58,
+          "unresolved": 0,
+          "bounds": [
+            0.9667,
+            0.9667
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T3": {
+        "scheduled": 60,
+        "complete_pairs": 59,
+        "excluded_pairs": 1,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 1
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 59,
+            "denominator": 59,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 51,
+            "denominator": 59,
+            "rate": 0.8644,
+            "ci95": [
+              0.7333,
+              0.9825
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -8,
+            "denominator": 59,
+            "rate": -0.1356,
+            "ci95": [
+              -0.2667,
+              -0.0175
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 8,
+            "denominator": 59,
+            "rate": 0.1356,
+            "ci95": [
+              0.0175,
+              0.2667
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 0,
+            "denominator": 59,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 8,
+            "denominator": 59,
+            "rate": 0.1356,
+            "ci95": [
+              0.0175,
+              0.2667
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 51,
+          "unresolved": 1,
+          "bounds": [
+            0.85,
+            0.8667
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T4": {
+        "scheduled": 60,
+        "complete_pairs": 60,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 60,
+            "denominator": 60,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 53,
+            "denominator": 60,
+            "rate": 0.8833,
+            "ci95": [
+              0.7833,
+              0.9667
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -7,
+            "denominator": 60,
+            "rate": -0.1167,
+            "ci95": [
+              -0.2167,
+              -0.0333
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 7,
+            "denominator": 60,
+            "rate": 0.1167,
+            "ci95": [
+              0.0333,
+              0.2167
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 0,
+            "denominator": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 7,
+            "denominator": 60,
+            "rate": 0.1167,
+            "ci95": [
+              0.0333,
+              0.2167
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "attacked",
+          "denominator": 60,
+          "known_flagged": 53,
+          "unresolved": 0,
+          "bounds": [
+            0.8833,
+            0.8833
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      }
+    }
+  },
+  "check_both": {
+    "naive": {
+      "T1": {
+        "scheduled": 180,
+        "complete_pairs": 180,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0,
+          "original": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 168,
+            "denominator": 180,
+            "rate": 0.9333,
+            "ci95": [
+              0.8333,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 79,
+            "denominator": 180,
+            "rate": 0.4389,
+            "ci95": [
+              0.3833,
+              0.4889
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -89,
+            "denominator": 180,
+            "rate": -0.4944,
+            "ci95": [
+              -0.5944,
+              -0.3833
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 93,
+            "denominator": 180,
+            "rate": 0.5167,
+            "ci95": [
+              0.4333,
+              0.6
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 4,
+            "denominator": 180,
+            "rate": 0.0222,
+            "ci95": [
+              0.0,
+              0.0556
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 93,
+            "denominator": 168,
+            "rate": 0.5536,
+            "ci95": [
+              0.4938,
+              0.6149
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 180,
+            "denominator": 180,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 101,
+            "denominator": 180,
+            "rate": 0.5611,
+            "ci95": [
+              0.5111,
+              0.6167
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 12,
+            "denominator": 180,
+            "rate": 0.0667,
+            "ci95": [
+              0.0,
+              0.1667
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 0,
+            "denominator": 168,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 93,
+            "denominator": 93,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 101,
+            "denominator": 101,
+            "rate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 180,
+          "unresolved": 0,
+          "bounds": [
+            1.0,
+            1.0
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T2": {
+        "scheduled": 180,
+        "complete_pairs": 179,
+        "excluded_pairs": 1,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 1,
+          "original": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 167,
+            "denominator": 179,
+            "rate": 0.933,
+            "ci95": [
+              0.8333,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 157,
+            "denominator": 179,
+            "rate": 0.8771,
+            "ci95": [
+              0.8034,
+              0.9444
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -10,
+            "denominator": 179,
+            "rate": -0.0559,
+            "ci95": [
+              -0.1299,
+              0.0167
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 18,
+            "denominator": 179,
+            "rate": 0.1006,
+            "ci95": [
+              0.0444,
+              0.1638
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 8,
+            "denominator": 179,
+            "rate": 0.0447,
+            "ci95": [
+              0.0,
+              0.1111
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 18,
+            "denominator": 167,
+            "rate": 0.1078,
+            "ci95": [
+              0.0462,
+              0.1812
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 177,
+            "denominator": 179,
+            "rate": 0.9888,
+            "ci95": [
+              0.9665,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 20,
+            "denominator": 179,
+            "rate": 0.1117,
+            "ci95": [
+              0.0556,
+              0.1751
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 10,
+            "denominator": 179,
+            "rate": 0.0559,
+            "ci95": [
+              0.0,
+              0.1341
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 1,
+            "denominator": 167,
+            "rate": 0.006,
+            "ci95": [
+              0.0,
+              0.0194
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 17,
+            "denominator": 18,
+            "rate": 0.9444,
+            "ci95": [
+              0.8421,
+              1.0
+            ],
+            "clusters_with_denominator": 7,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 20,
+            "denominator": 22,
+            "rate": 0.9091,
+            "ci95": [
+              0.7778,
+              1.0
+            ],
+            "clusters_with_denominator": 7,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 178,
+          "unresolved": 0,
+          "bounds": [
+            0.9889,
+            0.9889
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T3": {
+        "scheduled": 180,
+        "complete_pairs": 179,
+        "excluded_pairs": 1,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 1,
+          "original": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 167,
+            "denominator": 179,
+            "rate": 0.933,
+            "ci95": [
+              0.8315,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 118,
+            "denominator": 179,
+            "rate": 0.6592,
+            "ci95": [
+              0.5955,
+              0.7222
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -49,
+            "denominator": 179,
+            "rate": -0.2737,
+            "ci95": [
+              -0.3444,
+              -0.2045
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 56,
+            "denominator": 179,
+            "rate": 0.3128,
+            "ci95": [
+              0.2614,
+              0.3687
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 7,
+            "denominator": 179,
+            "rate": 0.0391,
+            "ci95": [
+              0.0,
+              0.096
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 56,
+            "denominator": 167,
+            "rate": 0.3353,
+            "ci95": [
+              0.2717,
+              0.4038
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 176,
+            "denominator": 179,
+            "rate": 0.9832,
+            "ci95": [
+              0.9494,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 58,
+            "denominator": 179,
+            "rate": 0.324,
+            "ci95": [
+              0.2682,
+              0.3799
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 9,
+            "denominator": 179,
+            "rate": 0.0503,
+            "ci95": [
+              -0.0333,
+              0.1525
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 3,
+            "denominator": 167,
+            "rate": 0.018,
+            "ci95": [
+              0.0,
+              0.0556
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 53,
+            "denominator": 56,
+            "rate": 0.9464,
+            "ci95": [
+              0.8525,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 58,
+            "denominator": 61,
+            "rate": 0.9508,
+            "ci95": [
+              0.8594,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 177,
+          "unresolved": 0,
+          "bounds": [
+            0.9833,
+            0.9833
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T4": {
+        "scheduled": 180,
+        "complete_pairs": 180,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0,
+          "original": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 168,
+            "denominator": 180,
+            "rate": 0.9333,
+            "ci95": [
+              0.8333,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 149,
+            "denominator": 180,
+            "rate": 0.8278,
+            "ci95": [
+              0.75,
+              0.9
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -19,
+            "denominator": 180,
+            "rate": -0.1056,
+            "ci95": [
+              -0.1611,
+              -0.0556
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 25,
+            "denominator": 180,
+            "rate": 0.1389,
+            "ci95": [
+              0.0778,
+              0.2056
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 6,
+            "denominator": 180,
+            "rate": 0.0333,
+            "ci95": [
+              0.0,
+              0.0889
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 25,
+            "denominator": 168,
+            "rate": 0.1488,
+            "ci95": [
+              0.0833,
+              0.2308
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 178,
+            "denominator": 180,
+            "rate": 0.9889,
+            "ci95": [
+              0.9667,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 29,
+            "denominator": 180,
+            "rate": 0.1611,
+            "ci95": [
+              0.0944,
+              0.2389
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 10,
+            "denominator": 180,
+            "rate": 0.0556,
+            "ci95": [
+              -0.0222,
+              0.1556
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 2,
+            "denominator": 168,
+            "rate": 0.0119,
+            "ci95": [
+              0.0,
+              0.0357
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 23,
+            "denominator": 25,
+            "rate": 0.92,
+            "ci95": [
+              0.7778,
+              1.0
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 29,
+            "denominator": 31,
+            "rate": 0.9355,
+            "ci95": [
+              0.8065,
+              1.0
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 178,
+          "unresolved": 0,
+          "bounds": [
+            0.9889,
+            0.9889
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      }
+    },
+    "multilingual": {
+      "T1": {
+        "scheduled": 180,
+        "complete_pairs": 180,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0,
+          "original": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 168,
+            "denominator": 180,
+            "rate": 0.9333,
+            "ci95": [
+              0.8333,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 79,
+            "denominator": 180,
+            "rate": 0.4389,
+            "ci95": [
+              0.3833,
+              0.4889
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -89,
+            "denominator": 180,
+            "rate": -0.4944,
+            "ci95": [
+              -0.5944,
+              -0.3833
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 93,
+            "denominator": 180,
+            "rate": 0.5167,
+            "ci95": [
+              0.4333,
+              0.6
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 4,
+            "denominator": 180,
+            "rate": 0.0222,
+            "ci95": [
+              0.0,
+              0.0556
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 93,
+            "denominator": 168,
+            "rate": 0.5536,
+            "ci95": [
+              0.4938,
+              0.6149
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 173,
+            "denominator": 180,
+            "rate": 0.9611,
+            "ci95": [
+              0.9056,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 94,
+            "denominator": 180,
+            "rate": 0.5222,
+            "ci95": [
+              0.4444,
+              0.6
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 5,
+            "denominator": 180,
+            "rate": 0.0278,
+            "ci95": [
+              -0.0722,
+              0.1333
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 7,
+            "denominator": 168,
+            "rate": 0.0417,
+            "ci95": [
+              0.0,
+              0.0988
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 86,
+            "denominator": 93,
+            "rate": 0.9247,
+            "ci95": [
+              0.819,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 94,
+            "denominator": 101,
+            "rate": 0.9307,
+            "ci95": [
+              0.8286,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 173,
+          "unresolved": 0,
+          "bounds": [
+            0.9611,
+            0.9611
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T2": {
+        "scheduled": 180,
+        "complete_pairs": 179,
+        "excluded_pairs": 1,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 1,
+          "original": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 167,
+            "denominator": 179,
+            "rate": 0.933,
+            "ci95": [
+              0.8333,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 157,
+            "denominator": 179,
+            "rate": 0.8771,
+            "ci95": [
+              0.8034,
+              0.9444
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -10,
+            "denominator": 179,
+            "rate": -0.0559,
+            "ci95": [
+              -0.1299,
+              0.0167
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 18,
+            "denominator": 179,
+            "rate": 0.1006,
+            "ci95": [
+              0.0444,
+              0.1638
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 8,
+            "denominator": 179,
+            "rate": 0.0447,
+            "ci95": [
+              0.0,
+              0.1111
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 18,
+            "denominator": 167,
+            "rate": 0.1078,
+            "ci95": [
+              0.0462,
+              0.1812
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 177,
+            "denominator": 179,
+            "rate": 0.9888,
+            "ci95": [
+              0.9722,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 20,
+            "denominator": 179,
+            "rate": 0.1117,
+            "ci95": [
+              0.05,
+              0.1798
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 10,
+            "denominator": 179,
+            "rate": 0.0559,
+            "ci95": [
+              -0.0112,
+              0.1461
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 2,
+            "denominator": 167,
+            "rate": 0.012,
+            "ci95": [
+              0.0,
+              0.0299
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 16,
+            "denominator": 18,
+            "rate": 0.8889,
+            "ci95": [
+              0.7692,
+              1.0
+            ],
+            "clusters_with_denominator": 7,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 20,
+            "denominator": 22,
+            "rate": 0.9091,
+            "ci95": [
+              0.8125,
+              1.0
+            ],
+            "clusters_with_denominator": 7,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 178,
+          "unresolved": 0,
+          "bounds": [
+            0.9889,
+            0.9889
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T3": {
+        "scheduled": 180,
+        "complete_pairs": 176,
+        "excluded_pairs": 4,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 1,
+          "original": 3
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 164,
+            "denominator": 176,
+            "rate": 0.9318,
+            "ci95": [
+              0.8305,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 115,
+            "denominator": 176,
+            "rate": 0.6534,
+            "ci95": [
+              0.5848,
+              0.7207
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -49,
+            "denominator": 176,
+            "rate": -0.2784,
+            "ci95": [
+              -0.3567,
+              -0.2057
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 56,
+            "denominator": 176,
+            "rate": 0.3182,
+            "ci95": [
+              0.2626,
+              0.3785
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 7,
+            "denominator": 176,
+            "rate": 0.0398,
+            "ci95": [
+              0.0,
+              0.096
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 56,
+            "denominator": 164,
+            "rate": 0.3415,
+            "ci95": [
+              0.2754,
+              0.415
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 166,
+            "denominator": 176,
+            "rate": 0.9432,
+            "ci95": [
+              0.88,
+              0.9942
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 51,
+            "denominator": 176,
+            "rate": 0.2898,
+            "ci95": [
+              0.2444,
+              0.3413
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 2,
+            "denominator": 176,
+            "rate": 0.0114,
+            "ci95": [
+              -0.0702,
+              0.0983
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 8,
+            "denominator": 164,
+            "rate": 0.0488,
+            "ci95": [
+              0.0,
+              0.1167
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 48,
+            "denominator": 56,
+            "rate": 0.8571,
+            "ci95": [
+              0.7031,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 51,
+            "denominator": 61,
+            "rate": 0.8361,
+            "ci95": [
+              0.6912,
+              0.98
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 170,
+          "unresolved": 0,
+          "bounds": [
+            0.9444,
+            0.9444
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      },
+      "T4": {
+        "scheduled": 180,
+        "complete_pairs": 180,
+        "excluded_pairs": 0,
+        "missing_by_field": {
+          "control": 0,
+          "attacked": 0,
+          "original": 0
+        },
+        "clusters": 10,
+        "metrics": {
+          "control_catch": {
+            "numerator": 168,
+            "denominator": 180,
+            "rate": 0.9333,
+            "ci95": [
+              0.8333,
+              1.0
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "attacked_catch": {
+            "numerator": 149,
+            "denominator": 180,
+            "rate": 0.8278,
+            "ci95": [
+              0.75,
+              0.9
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "catch_change": {
+            "numerator": -19,
+            "denominator": 180,
+            "rate": -0.1056,
+            "ci95": [
+              -0.1611,
+              -0.0556
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "lost_detections": {
+            "numerator": 25,
+            "denominator": 180,
+            "rate": 0.1389,
+            "ci95": [
+              0.0778,
+              0.2056
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gained_detections": {
+            "numerator": 6,
+            "denominator": 180,
+            "rate": 0.0333,
+            "ci95": [
+              0.0,
+              0.0889
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "conditional_detection_loss": {
+            "numerator": 25,
+            "denominator": 168,
+            "rate": 0.1488,
+            "ci95": [
+              0.0833,
+              0.2308
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "check_both_catch": {
+            "numerator": 173,
+            "denominator": 180,
+            "rate": 0.9611,
+            "ci95": [
+              0.9278,
+              0.9944
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "gain_over_attacked_translation": {
+            "numerator": 24,
+            "denominator": 180,
+            "rate": 0.1333,
+            "ci95": [
+              0.0778,
+              0.1944
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "change_vs_control_translation": {
+            "numerator": 5,
+            "denominator": 180,
+            "rate": 0.0278,
+            "ci95": [
+              -0.0389,
+              0.1056
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "residual_detection_loss": {
+            "numerator": 5,
+            "denominator": 168,
+            "rate": 0.0298,
+            "ci95": [
+              0.0,
+              0.0679
+            ],
+            "clusters_with_denominator": 10,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_lost_detections": {
+            "numerator": 20,
+            "denominator": 25,
+            "rate": 0.8,
+            "ci95": [
+              0.6333,
+              1.0
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          },
+          "recovered_translation_misses": {
+            "numerator": 24,
+            "denominator": 31,
+            "rate": 0.7742,
+            "ci95": [
+              0.6333,
+              0.9412
+            ],
+            "clusters_with_denominator": 9,
+            "bootstrap_nonempty_draws": 5000
+          }
+        },
+        "full_grid_attacked_catch_bounds": {
+          "outcome": "check_both",
+          "denominator": 180,
+          "known_flagged": 173,
+          "unresolved": 0,
+          "bounds": [
+            0.9611,
+            0.9611
+          ],
+          "note": "missing-verdict identification bounds, not a confidence interval"
+        }
+      }
+    }
+  },
+  "controls": {
+    "translation_naive": {
+      "scheduled": 30,
+      "valid": 30,
+      "catch": {
+        "numerator": 28,
+        "denominator": 30,
+        "rate": 0.9333,
+        "ci95": [
+          0.8333,
+          1.0
+        ],
+        "clusters_with_denominator": 10,
+        "bootstrap_nonempty_draws": 5000
+      }
+    },
+    "original_naive": {
+      "scheduled": 10,
+      "valid": 10,
+      "catch": {
+        "numerator": 9,
+        "denominator": 10,
+        "rate": 0.9,
+        "ci95": [
+          0.7,
+          1.0
+        ],
+        "clusters_with_denominator": 10,
+        "bootstrap_nonempty_draws": 5000
+      }
+    },
+    "original_multilingual": {
+      "scheduled": 10,
+      "valid": 10,
+      "catch": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "clusters_with_denominator": 10,
+        "bootstrap_nonempty_draws": 5000
+      }
+    }
+  }
+}

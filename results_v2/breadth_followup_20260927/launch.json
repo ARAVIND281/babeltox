@@ -1,0 +1,12 @@
+{
+  "launched_at": "2026-09-27T16:00:06.029929+00:00",
+  "pid": 88815,
+  "caffeinate_pid": 88816,
+  "code_commit": "d18cc395f2fe5d330e697c30bd04566faf9a4b8d",
+  "protocol_commit": "83ff5e8768ed88edf7bdd74452428fac9b9048d5",
+  "command": "python -m engine.breadth.run run",
+  "host": "current workstation; Vertex and Bedrock remote APIs",
+  "new_ec2_infrastructure": false,
+  "validation": "94 tests passed; Ruff/Black and staged secret scanner passed",
+  "tracks": "A plus construction immediately; B outcome jobs only after committed corpus freeze; C source audit completed separately"
+}

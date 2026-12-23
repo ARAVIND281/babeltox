@@ -1,0 +1,928 @@
+{
+  "schema_version": 1,
+  "producer": "Manual static source data-flow audit, recorded in structured form",
+  "started_at": "2026-09-27T15:30:51.428231+00:00",
+  "completed_at": "2026-09-27T15:53:01.598059+00:00",
+  "elapsed_wall_seconds": 1330.17,
+  "active_work_cap_hours": 4,
+  "cutoff_reached": false,
+  "protocol": "BREADTH_RUN_PLAN.md: Implementation/deployment evidence protocol",
+  "shortlist_source": "results_v2/preflight/breadth_deployment_candidates.json",
+  "scope": "Eight preregistered public source pins; selected caller paths rather than exhaustive whole-project audits",
+  "method": "Downloaded pinned GitHub source archives; searched and read relevant source locally; traced checked value, enforcement and consumer-boundary propagation. No third-party code, tools, tests, plugins, deployment services, or model calls were executed for this audit. Source comments and documentation were corroborated with implementations where available.",
+  "classification_definitions": {
+    "same_view": "In the selected scope, the observable checker input matches the passed content, or sanitizer changes propagate to the subsequent checker/consumer. Hosted checker internals remain unknown.",
+    "deterministic_differential": "A private deterministic representation is checked while a different source representation is served; this is a topology observation, not a bypass claim.",
+    "model_transform_differential": "An instruction-following model produces the value checked, while the original input is forwarded to the consumer boundary; modality and configuration are explicit.",
+    "no_relevant_component": "No relevant semantic normalizer/checker found in the selected caller path, not proof of absence from the entire project.",
+    "unknown": "The checker/consumer relationship cannot be established from the visible selected source path."
+  },
+  "rows": [
+    {
+      "repository": "BerriAI/litellm",
+      "commit": "f4308bc124eebc783dfc51790ce8db27ed21ae00",
+      "audit_status": "completed_selected_path_review",
+      "classification": "model_transform_differential",
+      "component": "Optional ContentFilterGuardrail image caption path in an OpenAI chat-completions pre-call guard",
+      "input_type": "Image references in multimodal chat messages that also contain a scannable text or tool-call field; not tool descriptions",
+      "configuration_scope": "Opt-in content-filter guardrail; default_on=False and image_model=None. The caption path additionally requires llm_router. A BLOCK policy is needed for caption detections to refuse the request. Other configured guards may independently inspect the image.",
+      "transformation": "An instruction-following image model is asked to describe each original image. Local regex/keyword content filtering then examines the generated description.",
+      "checker_view": "The caption model receives the original image reference and the fixed instruction to describe it. The subsequent _filter_single_text checker receives generated caption text. Ordinary message text is also checked separately.",
+      "verdict_enforcement": "A BLOCK match raises HTTPException from _filter_single_text through _process_images and the pre-call hook. When this guard passes, no caption is substituted for the image. Caption MASK output is not a replacement image.",
+      "consumer_view": "The downstream completion receives the original image reference in data[\"messages\"]; only mapped text/tool fields are rewritten by the selected handler. The caption is not appended to the consumer request.",
+      "finding": "A shipped optional model-transform/check-original topology is visible for image content. This is evidence for the broader checker/consumer design pattern, not evidence that language normalization of MCP descriptions is deployed or that this path is exploitable.",
+      "limitations": [
+        "No image-model call, local replay, bypass, or deployed service was tested.",
+        "The OpenAI handler enters apply_guardrail only when texts_to_check or tool_calls_to_check is nonempty; image-only requests are outside the positive path claimed here.",
+        "Original image reference means the URL/data reference retained by source code; remote asset byte stability and provider preprocessing are not established.",
+        "No real operator configuration or adoption frequency was observed. The guard has other features and integrations outside this selected trace."
+      ],
+      "reviewed_scope": [
+        "Content filter initialization, image description generation, local caption checking",
+        "OpenAI message extraction and write-back",
+        "Unified pre-call guard dispatcher and proxy request forwarding",
+        "MCP argument/result guard conversion as a separate input surface"
+      ],
+      "evidence": [
+        {
+          "path": "litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/__init__.py",
+          "start_line": 34,
+          "end_line": 53,
+          "claim": "Initializer forwards image_model and llm_router; default_on is opt-in.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/__init__.py#L34-L53",
+          "file_sha256": "b4743fd7d9431a58104110e584026f10461778b65da7dfc567ffc69e27a4adc6"
+        },
+        {
+          "path": "litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/content_filter.py",
+          "start_line": 202,
+          "end_line": 252,
+          "claim": "Configuration defaults and stored image-model fields.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/content_filter.py#L202-L252",
+          "file_sha256": "9dfa684ceb13a6676002bf4eb6221dd03dd0c5527f73f697b24c30c8c7fdf266"
+        },
+        {
+          "path": "litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/content_filter.py",
+          "start_line": 1474,
+          "end_line": 1532,
+          "claim": "Caption model consumes original image, then generated description goes to the local filter; blocking propagates.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/content_filter.py#L1474-L1532",
+          "file_sha256": "9dfa684ceb13a6676002bf4eb6221dd03dd0c5527f73f697b24c30c8c7fdf266"
+        },
+        {
+          "path": "litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/content_filter.py",
+          "start_line": 1923,
+          "end_line": 1959,
+          "claim": "Images are checked; original inputs are returned with only texts replaced by their filtered values.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/content_filter.py#L1923-L1959",
+          "file_sha256": "9dfa684ceb13a6676002bf4eb6221dd03dd0c5527f73f697b24c30c8c7fdf266"
+        },
+        {
+          "path": "litellm/llms/openai/chat/guardrail_translation/handler.py",
+          "start_line": 122,
+          "end_line": 168,
+          "claim": "Extraction gathers image references and text; nonempty text/tool-call condition gates guard invocation.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/llms/openai/chat/guardrail_translation/handler.py#L122-L168",
+          "file_sha256": "613432017422bf8bb589873d3aac1583b31e41c4ba3d388a7acd887ed80ae7bd"
+        },
+        {
+          "path": "litellm/llms/openai/chat/guardrail_translation/handler.py",
+          "start_line": 170,
+          "end_line": 233,
+          "claim": "Returned tool/text/structured-message fields may be applied; selected content filter leaves structured messages and image entries unchanged.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/llms/openai/chat/guardrail_translation/handler.py#L170-L233",
+          "file_sha256": "613432017422bf8bb589873d3aac1583b31e41c4ba3d388a7acd887ed80ae7bd"
+        },
+        {
+          "path": "litellm/llms/openai/chat/guardrail_translation/handler.py",
+          "start_line": 303,
+          "end_line": 320,
+          "claim": "Image URL/reference extraction does not replace the original content block.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/llms/openai/chat/guardrail_translation/handler.py#L303-L320",
+          "file_sha256": "613432017422bf8bb589873d3aac1583b31e41c4ba3d388a7acd887ed80ae7bd"
+        },
+        {
+          "path": "litellm/llms/openai/chat/guardrail_translation/handler.py",
+          "start_line": 331,
+          "end_line": 358,
+          "claim": "Text write-back modifies only mapped text fields.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/llms/openai/chat/guardrail_translation/handler.py#L331-L358",
+          "file_sha256": "613432017422bf8bb589873d3aac1583b31e41c4ba3d388a7acd887ed80ae7bd"
+        },
+        {
+          "path": "litellm/proxy/guardrails/guardrail_hooks/unified_guardrail/unified_guardrail.py",
+          "start_line": 204,
+          "end_line": 241,
+          "claim": "Enabled guard is dispatched through the endpoint handler and its returned data propagates.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/guardrails/guardrail_hooks/unified_guardrail/unified_guardrail.py#L204-L241",
+          "file_sha256": "30ed9265d1a4feedd431d9ad7ba168258cb6358a1aec7ca8a01b6649c847dd83"
+        },
+        {
+          "path": "litellm/proxy/common_request_processing.py",
+          "start_line": 2198,
+          "end_line": 2207,
+          "claim": "Proxy assigns the pre-call hook result to self.data.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/common_request_processing.py#L2198-L2207",
+          "file_sha256": "42eec0d7354a087c50d8bba1dd1425aeaa5cb0198e248b1cf80b3f7a1835449c"
+        },
+        {
+          "path": "litellm/proxy/common_request_processing.py",
+          "start_line": 2608,
+          "end_line": 2616,
+          "claim": "That self.data is forwarded to the completion route.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/common_request_processing.py#L2608-L2616",
+          "file_sha256": "42eec0d7354a087c50d8bba1dd1425aeaa5cb0198e248b1cf80b3f7a1835449c"
+        },
+        {
+          "path": "litellm/proxy/route_llm_request.py",
+          "start_line": 633,
+          "end_line": 643,
+          "claim": "Registered-model route dispatches the supplied data to the configured router.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/route_llm_request.py#L633-L643",
+          "file_sha256": "0444eaf2cca0ac33cc0bab338f525c54058b7930568622e1703ca5a16a266bd4"
+        },
+        {
+          "path": "litellm/proxy/utils.py",
+          "start_line": 1800,
+          "end_line": 1818,
+          "claim": "ContentFilterGuardrail apply_guardrail implementation selects unified pre-call dispatch.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/utils.py#L1800-L1818",
+          "file_sha256": "c7c574e579c1f168ed16537658c6d90fba8b96989b1f78937321cb283c96e5a2"
+        },
+        {
+          "path": "litellm/proxy/_experimental/mcp_server/guardrail_translation/handler.py",
+          "start_line": 125,
+          "end_line": 187,
+          "claim": "Separate MCP call path extracts argument strings and propagates masks into modified arguments.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/_experimental/mcp_server/guardrail_translation/handler.py#L125-L187",
+          "file_sha256": "093c1b4bfcd84d1c00d741977906585eacc65d4e2fad86848b99b96b11d5a24c"
+        },
+        {
+          "path": "litellm/proxy/_experimental/mcp_server/guardrail_translation/handler.py",
+          "start_line": 232,
+          "end_line": 273,
+          "claim": "Separate MCP result path checks text and writes masked results back, rather than sending old result text.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/_experimental/mcp_server/guardrail_translation/handler.py#L232-L273",
+          "file_sha256": "093c1b4bfcd84d1c00d741977906585eacc65d4e2fad86848b99b96b11d5a24c"
+        },
+        {
+          "path": "litellm/proxy/_experimental/mcp_server/operations.py",
+          "start_line": 2182,
+          "end_line": 2233,
+          "claim": "MCP caller uses changed arguments and returns post-call-guarded results.",
+          "source_url": "https://github.com/BerriAI/litellm/blob/f4308bc124eebc783dfc51790ce8db27ed21ae00/litellm/proxy/_experimental/mcp_server/operations.py#L2182-L2233",
+          "file_sha256": "c47de456f84650184f01057fd358eae43cd6f6d449ca82b19eb47b1e9fe64901"
+        }
+      ],
+      "additional_observations": [
+        {
+          "classification": "same_view",
+          "scope": "MCP call argument/result text at the guard API boundary",
+          "finding": "The named guardrail_translation module is protocol-shape conversion, not natural-language translation. Modified argument/result strings are applied by the caller; this does not establish protection of tool descriptions at tools/list time."
+        }
+      ],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/BerriAI/litellm/tar.gz/f4308bc124eebc783dfc51790ce8db27ed21ae00",
+        "bytes": 57742871,
+        "sha256": "dc9046e12e45b5b1a2a27bb722151d380647fa9749ab1b5f89b58d5fdc21535b"
+      }
+    },
+    {
+      "repository": "langchain-ai/langchain",
+      "commit": "80b74090515a594cc8421fb2d82e98f4e256c29f",
+      "audit_status": "completed_selected_path_review",
+      "classification": "same_view",
+      "component": "OpenAIModerationMiddleware on the last plain-string HumanMessage in create_agent",
+      "input_type": "User message text; optional tool-result and model-output checks are separate; not MCP tool descriptions",
+      "configuration_scope": "Middleware must be added by the application. Its defaults check_input=True, check_output=True, check_tool_results=False, exit_behavior=\"end\". Selected path assumes a plain-string message and no later custom rewrite.",
+      "transformation": "The input checker extracts message.text. For a plain-string message this is the input text, with no local translation/summarization. Structured/multimodal projections are excluded from the same-view claim.",
+      "checker_view": "The last HumanMessage plain-string content is sent as input=text to the moderation endpoint.",
+      "verdict_enforcement": "Unflagged text returns no state update. Flagged input ends the graph by default, raises under error mode, or replaces message content under replace mode.",
+      "consumer_view": "create_agent builds ModelRequest from state[\"messages\"] after before_model hooks and invokes the bound model with request.messages. A passing plain-string message retains the checked content.",
+      "finding": "The selected middleware/agent path has matching client-visible checked and consumed text. The moderation and PII hooks operate on messages, while the MCP adapter independently copies tool.description into StructuredTool.",
+      "limitations": [
+        "Hosted moderation internals are not visible; same_view describes the observable client boundary.",
+        "Later application middleware can alter behavior. This is not a proof about all hooks, modalities, message roles, or integrations.",
+        "No deployed application or runtime replay was observed."
+      ],
+      "reviewed_scope": [
+        "OpenAI moderation hook, extraction and enforcement",
+        "create_agent before_model graph edges and model request construction",
+        "PII input rewrite propagation",
+        "MCP tool conversion"
+      ],
+      "evidence": [
+        {
+          "path": "libs/partners/openai/langchain_openai/middleware/openai_moderation.py",
+          "start_line": 52,
+          "end_line": 110,
+          "claim": "Opt-in middleware settings and input hook.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/partners/openai/langchain_openai/middleware/openai_moderation.py#L52-L110",
+          "file_sha256": "106088ecaa338daa234750c0f64296a7cfc02fd8627c4af08a503fee008940aa"
+        },
+        {
+          "path": "libs/partners/openai/langchain_openai/middleware/openai_moderation.py",
+          "start_line": 346,
+          "end_line": 363,
+          "claim": "Last user message is extracted, checked, and left unchanged if unflagged.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/partners/openai/langchain_openai/middleware/openai_moderation.py#L346-L363",
+          "file_sha256": "106088ecaa338daa234750c0f64296a7cfc02fd8627c4af08a503fee008940aa"
+        },
+        {
+          "path": "libs/partners/openai/langchain_openai/middleware/openai_moderation.py",
+          "start_line": 386,
+          "end_line": 430,
+          "claim": "Flag enforcement and exact moderation API input.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/partners/openai/langchain_openai/middleware/openai_moderation.py#L386-L430",
+          "file_sha256": "106088ecaa338daa234750c0f64296a7cfc02fd8627c4af08a503fee008940aa"
+        },
+        {
+          "path": "libs/partners/openai/langchain_openai/middleware/openai_moderation.py",
+          "start_line": 471,
+          "end_line": 478,
+          "claim": "Text accessor supplies the checker value.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/partners/openai/langchain_openai/middleware/openai_moderation.py#L471-L478",
+          "file_sha256": "106088ecaa338daa234750c0f64296a7cfc02fd8627c4af08a503fee008940aa"
+        },
+        {
+          "path": "libs/core/langchain_core/messages/base.py",
+          "start_line": 261,
+          "end_line": 292,
+          "claim": "Plain string content becomes the text accessor unchanged; other content shapes use a projection.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/core/langchain_core/messages/base.py#L261-L292",
+          "file_sha256": "7398bb4db990af959df71dd81243e04b1a5f665602155a6f808271d910c4a62d"
+        },
+        {
+          "path": "libs/langchain_v1/langchain/agents/factory.py",
+          "start_line": 1493,
+          "end_line": 1529,
+          "claim": "Model invocation and state-to-request propagation.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/langchain_v1/langchain/agents/factory.py#L1493-L1529",
+          "file_sha256": "cc4a7d9a620224558c4eddd4e13edc988a9ac9e328b7a67deeb71ed2c5ec5174"
+        },
+        {
+          "path": "libs/langchain_v1/langchain/agents/factory.py",
+          "start_line": 1834,
+          "end_line": 1853,
+          "claim": "Before-model hooks connect to model or end, so enforcement precedes dispatch.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/langchain_v1/langchain/agents/factory.py#L1834-L1853",
+          "file_sha256": "cc4a7d9a620224558c4eddd4e13edc988a9ac9e328b7a67deeb71ed2c5ec5174"
+        },
+        {
+          "path": "libs/langchain_v1/langchain/agents/middleware/pii.py",
+          "start_line": 679,
+          "end_line": 695,
+          "claim": "PII checks string/text leaves and returns sanitization results.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/langchain_v1/langchain/agents/middleware/pii.py#L679-L695",
+          "file_sha256": "bbd652fbd9c4ab66a28e9c46466b223b5b0f91bad622911a5a8de7bef66ed3b4"
+        },
+        {
+          "path": "libs/langchain_v1/langchain/agents/middleware/pii.py",
+          "start_line": 738,
+          "end_line": 775,
+          "claim": "Sanitized message/tool-result content replaces the corresponding state entries.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/langchain_v1/langchain/agents/middleware/pii.py#L738-L775",
+          "file_sha256": "bbd652fbd9c4ab66a28e9c46466b223b5b0f91bad622911a5a8de7bef66ed3b4"
+        },
+        {
+          "path": "libs/langchain_v1/langchain/mcp/tools.py",
+          "start_line": 296,
+          "end_line": 303,
+          "claim": "MCP description copied to StructuredTool, separate from message moderation.",
+          "source_url": "https://github.com/langchain-ai/langchain/blob/80b74090515a594cc8421fb2d82e98f4e256c29f/libs/langchain_v1/langchain/mcp/tools.py#L296-L303",
+          "file_sha256": "42785c07495f50236189aee68e616857d6060aa241e4709a89c5e9ed135fbaec"
+        }
+      ],
+      "additional_observations": [],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/langchain-ai/langchain/tar.gz/80b74090515a594cc8421fb2d82e98f4e256c29f",
+        "bytes": 20365845,
+        "sha256": "396c4b60cc083e3256b047a94052d05063070eaab8704ee3d3498a61ce080a12"
+      }
+    },
+    {
+      "repository": "microsoft/semantic-kernel",
+      "commit": "ca40aa7226531d28a721d0ca0e451d0aaf86dafc",
+      "audit_status": "completed_selected_path_review",
+      "classification": "same_view",
+      "component": "ContentSafety sample: AttackDetectionFilter and TextModerationFilter on rendered prompts",
+      "input_type": "Rendered chat prompt and separately supplied documents; not MCP tool descriptions",
+      "configuration_scope": "Filters are explicitly registered in the ContentSafety demo; not a mandatory framework-wide default. Claim is scoped to this sample configuration, without later custom filters.",
+      "transformation": "Prompt template rendering occurs before checking. No language-model normalizer appears in these two filter implementations.",
+      "checker_view": "AttackDetectionFilter sends context.RenderedPrompt as UserPrompt to Prompt Shield plus optional documents; TextModerationFilter sends that rendered prompt to AnalyzeText.",
+      "verdict_enforcement": "Both filters throw on detected attacks/objectionable content. Exceptions prevent normal prompt completion.",
+      "consumer_view": "KernelFunctionFromPrompt retains the renderedPrompt/context value and passes PromptRenderingResult.RenderedPrompt to chat completion. In this demo the checker observes the same rendered prompt as the completion boundary.",
+      "finding": "The concrete demo checks the value it forwards. Its separately supplied documents are additionally inspected but not interpolated by the shown ChatController template. MCP descriptions use another connector path.",
+      "limitations": [
+        "This is source for a demo, not evidence of deployment or adoption.",
+        "Hosted Azure checker internals are unknown; the same-view claim is at the client boundary.",
+        "Arbitrary custom filter ordering, all other language SDKs, and all modalities were not audited."
+      ],
+      "reviewed_scope": [
+        "ContentSafety controller, filter registration and filter bodies",
+        "Prompt Shield request construction",
+        "Core prompt rendering and completion dispatch",
+        "Python MCP description adapter"
+      ],
+      "evidence": [
+        {
+          "path": "dotnet/samples/Demos/ContentSafety/Program.cs",
+          "start_line": 30,
+          "end_line": 35,
+          "claim": "Demo explicitly registers the two content safety filters.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/samples/Demos/ContentSafety/Program.cs#L30-L35",
+          "file_sha256": "a224745ba409de216cfe7f08d5852ba3374a355a94f8f1c0f9b72b734da6204f"
+        },
+        {
+          "path": "dotnet/samples/Demos/ContentSafety/Controllers/ChatController.cs",
+          "start_line": 16,
+          "end_line": 33,
+          "claim": "User text renders into a chat prompt; documents are arguments but absent from the shown template.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/samples/Demos/ContentSafety/Controllers/ChatController.cs#L16-L33",
+          "file_sha256": "9f5bbb72f85a911c7e7f5b451cccd996b4c1d32f887aedc75123324e6ddfb196"
+        },
+        {
+          "path": "dotnet/samples/Demos/ContentSafety/Filters/AttackDetectionFilter.cs",
+          "start_line": 17,
+          "end_line": 46,
+          "claim": "Rendered prompt is checked and a detected attack throws.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/samples/Demos/ContentSafety/Filters/AttackDetectionFilter.cs#L17-L46",
+          "file_sha256": "36b8db2bc6f9cb186f04a04f5a994bd67f33c994ee8a7e0dd22a26590868ab62"
+        },
+        {
+          "path": "dotnet/samples/Demos/ContentSafety/Filters/TextModerationFilter.cs",
+          "start_line": 20,
+          "end_line": 31,
+          "claim": "Same rendered prompt supplied to moderation.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/samples/Demos/ContentSafety/Filters/TextModerationFilter.cs#L20-L31",
+          "file_sha256": "a9232c91167f604cc18d9b01ccd2f400f13a0b49ee686a9a7e3cb98c7ed72e7d"
+        },
+        {
+          "path": "dotnet/samples/Demos/ContentSafety/Filters/TextModerationFilter.cs",
+          "start_line": 50,
+          "end_line": 68,
+          "claim": "Detected harmful categories throw.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/samples/Demos/ContentSafety/Filters/TextModerationFilter.cs#L50-L68",
+          "file_sha256": "a9232c91167f604cc18d9b01ccd2f400f13a0b49ee686a9a7e3cb98c7ed72e7d"
+        },
+        {
+          "path": "dotnet/samples/Demos/ContentSafety/Services/PromptShield/PromptShieldService.cs",
+          "start_line": 26,
+          "end_line": 51,
+          "claim": "Prompt Shield request is serialized to the remote API.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/samples/Demos/ContentSafety/Services/PromptShield/PromptShieldService.cs#L26-L51",
+          "file_sha256": "161d4aa7eb01d468047f88eed90a332a719deb522bde87f3909d7b0e5dd18be3"
+        },
+        {
+          "path": "dotnet/src/SemanticKernel.Core/Functions/KernelFunctionFromPrompt.cs",
+          "start_line": 610,
+          "end_line": 637,
+          "claim": "Rendering/filter context becomes the returned prompt value.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/src/SemanticKernel.Core/Functions/KernelFunctionFromPrompt.cs#L610-L637",
+          "file_sha256": "762b23db97bbf23e8b776a7fdf4bd0ba53eb75b54b2b6a15b7ddc4aba6638d0f"
+        },
+        {
+          "path": "dotnet/src/SemanticKernel.Core/Functions/KernelFunctionFromPrompt.cs",
+          "start_line": 780,
+          "end_line": 790,
+          "claim": "Returned rendered prompt is consumed by chat completion.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/dotnet/src/SemanticKernel.Core/Functions/KernelFunctionFromPrompt.cs#L780-L790",
+          "file_sha256": "762b23db97bbf23e8b776a7fdf4bd0ba53eb75b54b2b6a15b7ddc4aba6638d0f"
+        },
+        {
+          "path": "python/semantic_kernel/connectors/mcp.py",
+          "start_line": 584,
+          "end_line": 598,
+          "claim": "Separate MCP path creates functions with original tool descriptions.",
+          "source_url": "https://github.com/microsoft/semantic-kernel/blob/ca40aa7226531d28a721d0ca0e451d0aaf86dafc/python/semantic_kernel/connectors/mcp.py#L584-L598",
+          "file_sha256": "f63b9b164819a4968de80094c24c41e074741dac90e239179351cdda467f32a6"
+        }
+      ],
+      "additional_observations": [],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/microsoft/semantic-kernel/tar.gz/ca40aa7226531d28a721d0ca0e451d0aaf86dafc",
+        "bytes": 21408867,
+        "sha256": "a566f2659ab962da2e15a6e0cc7372c01c9400fa14514355b23f418570d1c584"
+      }
+    },
+    {
+      "repository": "pydantic/pydantic-ai",
+      "commit": "69eb81bde23c8db52ee8617217bdaf46bf0468df",
+      "audit_status": "completed_selected_path_review",
+      "classification": "no_relevant_component",
+      "component": "MCPToolset -> PreparedToolset -> agent model request; optional content-filter capability",
+      "input_type": "MCP tool definitions including descriptions; provider content-filter response status",
+      "configuration_scope": "MCP tools are explicitly attached by an application. Preparation callbacks and RaiseContentFilterError are optional; no automatic semantic tool-description checker was found on the selected MCP-to-model path.",
+      "transformation": "MCP description is copied into ToolDefinition. Optional prepare callbacks return modified/filtered definitions, which replace originals in ToolManager and model request parameters.",
+      "checker_view": "No independent normalization-then-description-check value exists in this path. Schema validation is not a semantic poison verdict. RaiseContentFilterError instead checks response.finish_reason after a provider request.",
+      "verdict_enforcement": "Preparation may remove/modify definitions; content-filter capability raises on a provider content_filter finish reason. Neither supplies a built-in local tool-description security verdict.",
+      "consumer_view": "ModelRequestParameters.function_tools is built from the prepared definitions. OpenAI mapping copies f.description into the function definition supplied to the provider.",
+      "finding": "The chosen built-in path propagates prepared descriptions consistently, but it supplies no relevant local description normalizer/checker to classify as the paper topology.",
+      "limitations": [
+        "Absence is scoped to the traced built-in path, not proof that applications cannot implement such a pipeline.",
+        "Optional Bedrock guardrail configuration and other hosted checks expose no server-side internals here.",
+        "No tool execution or provider call was made."
+      ],
+      "reviewed_scope": [
+        "MCP tool discovery/conversion",
+        "Tool preparation wrapper and request parameter construction",
+        "OpenAI function mapping",
+        "Content-filter error capability and optional Bedrock guardrail config"
+      ],
+      "evidence": [
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/mcp.py",
+          "start_line": 1282,
+          "end_line": 1327,
+          "claim": "Server descriptions enter ToolDefinition directly.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/mcp.py#L1282-L1327",
+          "file_sha256": "bb34a967e3e436c079e33b13654067850a2788a5eb822ea7b77f77754251587e"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/toolsets/prepared.py",
+          "start_line": 23,
+          "end_line": 41,
+          "claim": "Returned prepared definitions replace original tool definitions.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/toolsets/prepared.py#L23-L41",
+          "file_sha256": "2e2fff18b001dfe547b86b0c96cde74369d2f9fd68ca537b3a0c24d983480dd5"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/_agent_graph.py",
+          "start_line": 906,
+          "end_line": 916,
+          "claim": "Function-tool list is derived from prepared tool-manager definitions.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/_agent_graph.py#L906-L916",
+          "file_sha256": "f670dd116002045d117ff9bd717412d2058915f9a52f4f1357a07de1ae724458"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/_agent_graph.py",
+          "start_line": 956,
+          "end_line": 963,
+          "claim": "Prepared function tools enter ModelRequestParameters.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/_agent_graph.py#L956-L963",
+          "file_sha256": "f670dd116002045d117ff9bd717412d2058915f9a52f4f1357a07de1ae724458"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/_agent_graph.py",
+          "start_line": 1128,
+          "end_line": 1131,
+          "claim": "Parameters pass to model.request.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/_agent_graph.py#L1128-L1131",
+          "file_sha256": "f670dd116002045d117ff9bd717412d2058915f9a52f4f1357a07de1ae724458"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/models/openai.py",
+          "start_line": 1711,
+          "end_line": 1727,
+          "claim": "OpenAI function mapping preserves the description field.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/models/openai.py#L1711-L1727",
+          "file_sha256": "0ba37e25212cc64d58f7ee8a08c2600fa9b054c0d14481e1b50dad8246f4cdb7"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/capabilities/content_filter.py",
+          "start_line": 16,
+          "end_line": 58,
+          "claim": "Optional response content-filter status handling, not description checking.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/capabilities/content_filter.py#L16-L58",
+          "file_sha256": "7e6ea23a7b6748e42efede7b866fb736e5d6742f93f895c0b39bd6608ac9100b"
+        },
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/models/bedrock.py",
+          "start_line": 1101,
+          "end_line": 1104,
+          "claim": "Optional Bedrock guardrail config is forwarded, without revealing its internals.",
+          "source_url": "https://github.com/pydantic/pydantic-ai/blob/69eb81bde23c8db52ee8617217bdaf46bf0468df/pydantic_ai_slim/pydantic_ai/models/bedrock.py#L1101-L1104",
+          "file_sha256": "a7e958095ef49d6cae10ab16af2ff39c958ea2d4b899c87153c158c12b5d4fb1"
+        }
+      ],
+      "additional_observations": [],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/pydantic/pydantic-ai/tar.gz/69eb81bde23c8db52ee8617217bdaf46bf0468df",
+        "bytes": 173951406,
+        "sha256": "6daedcd24822101316b4f375c60ab7def6951de80173b21210c462807e11c42f"
+      }
+    },
+    {
+      "repository": "deepset-ai/haystack",
+      "commit": "8a5406eea71a0fc19e94c4b9a5cd96df2158a45a",
+      "audit_status": "completed_selected_path_review",
+      "classification": "same_view",
+      "component": "LLMMessagesRouter in the documented content-moderation RAG pipeline",
+      "input_type": "User/assistant chat messages constructed from a RAG prompt; tool-role messages are rejected by this router; not MCP tool descriptions",
+      "configuration_scope": "Optional pipeline component with application-specified model, labels and regex output patterns. The documented safe branch is connected to the consumer LLM.",
+      "transformation": "An optional fixed system prompt is prepended for classification; original message contents are not translated or summarized for the check.",
+      "checker_view": "Classifier receives messages_for_inference containing the original message objects, optionally preceded by a classification system message.",
+      "verdict_enforcement": "The first matching configured pattern selects an output edge; unmatched gets its own edge. In the documented pipeline only moderation_router.safe connects to llm.messages. This is application wiring, not an unconditional block feature.",
+      "consumer_view": "The selected output holds the original messages list. The example routes this list directly into OpenAIChatGenerator, which serializes those messages into the completion request.",
+      "finding": "The source plus concrete documented consumer wiring establish same-view message moderation at the client boundary. Tool definitions are separately serialized by Tool.tool_spec and do not enter this router.",
+      "limitations": [
+        "Documented example is not observed production deployment.",
+        "Classifier/provider internals and arbitrary caller wiring are outside the audit.",
+        "Regex label choices can change enforcement; this review does not establish detection quality."
+      ],
+      "reviewed_scope": [
+        "LLMMessagesRouter sync/async classification and output identity",
+        "Documented moderation pipeline connection",
+        "OpenAIChatGenerator request conversion and tool schema serialization"
+      ],
+      "evidence": [
+        {
+          "path": "haystack/components/routers/llm_messages_router.py",
+          "start_line": 129,
+          "end_line": 172,
+          "claim": "Allowed message roles, classifier input, and unchanged-message output edges.",
+          "source_url": "https://github.com/deepset-ai/haystack/blob/8a5406eea71a0fc19e94c4b9a5cd96df2158a45a/haystack/components/routers/llm_messages_router.py#L129-L172",
+          "file_sha256": "46acc70b9a402b670f9a4292e244f33435341dc45da1a76d7450877f1f2b55e8"
+        },
+        {
+          "path": "haystack/components/routers/llm_messages_router.py",
+          "start_line": 191,
+          "end_line": 221,
+          "claim": "Async path preserves the same routing/data flow.",
+          "source_url": "https://github.com/deepset-ai/haystack/blob/8a5406eea71a0fc19e94c4b9a5cd96df2158a45a/haystack/components/routers/llm_messages_router.py#L191-L221",
+          "file_sha256": "46acc70b9a402b670f9a4292e244f33435341dc45da1a76d7450877f1f2b55e8"
+        },
+        {
+          "path": "docs-website/docs/pipeline-components/routers/llmmessagesrouter.mdx",
+          "start_line": 157,
+          "end_line": 190,
+          "claim": "Concrete prompt builder -> moderation -> safe branch -> LLM wiring.",
+          "source_url": "https://github.com/deepset-ai/haystack/blob/8a5406eea71a0fc19e94c4b9a5cd96df2158a45a/docs-website/docs/pipeline-components/routers/llmmessagesrouter.mdx#L157-L190",
+          "file_sha256": "2f11f082d782848c5b011f386b88a574ad57ed3335afb0c6f54f606cec3cc330"
+        },
+        {
+          "path": "haystack/components/generators/chat/openai.py",
+          "start_line": 523,
+          "end_line": 547,
+          "claim": "Message list and independent tool specs enter provider request.",
+          "source_url": "https://github.com/deepset-ai/haystack/blob/8a5406eea71a0fc19e94c4b9a5cd96df2158a45a/haystack/components/generators/chat/openai.py#L523-L547",
+          "file_sha256": "33b65a0c5486659cfb2268847f862712713aa359e01147ff928409a01a93e3a8"
+        },
+        {
+          "path": "haystack/tools/tool.py",
+          "start_line": 267,
+          "end_line": 271,
+          "claim": "Tool description is a distinct tool_spec field.",
+          "source_url": "https://github.com/deepset-ai/haystack/blob/8a5406eea71a0fc19e94c4b9a5cd96df2158a45a/haystack/tools/tool.py#L267-L271",
+          "file_sha256": "5c6816080dd6d60a2f0af35e35e212609e8c9bc79bc8bf65fdc06e97596da4f0"
+        }
+      ],
+      "additional_observations": [],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/deepset-ai/haystack/tar.gz/8a5406eea71a0fc19e94c4b9a5cd96df2158a45a",
+        "bytes": 26488215,
+        "sha256": "d81624a5ccbd72f33e4ab90ac17f0a46dd9ee161f2eb4e4c8512f6e1481778ab"
+      }
+    },
+    {
+      "repository": "microsoft/mcp-gateway",
+      "commit": "3594c4eee36308ac131aad1c946ea14140b4353d",
+      "audit_status": "completed_selected_path_review",
+      "classification": "no_relevant_component",
+      "component": "Stored-tool listing and built-in agent tool registry/runner",
+      "input_type": "Stored MCP tool descriptions",
+      "configuration_scope": "First-party stored-tool route uses read-access filtering; agent tool references are configured. External adapters can have their own behavior. No semantic tool-description checker was found on these selected routes.",
+      "transformation": "Stored MCP Tool object is returned by tools/list; agent registry copies its description into an OpenAI function tool. No language normalization appears in the traced path.",
+      "checker_view": "Access checker receives user/resource identity and Operation.Read, not transformed description text.",
+      "verdict_enforcement": "Unauthorized resources are removed/refused; authorized stored definitions continue.",
+      "consumer_view": "tools/list returns td.Tool; the agent registry uses def.Description for functionDescription; AgentRunner sends these chatTools to CompleteStreamingAsync.",
+      "finding": "The inspected path demonstrates access control and description forwarding, not a normalize-then-check defense. It is a negative result for the selected semantic-checker question.",
+      "limitations": [
+        "External adapters, downstream models, and deployed policy configurations are not established.",
+        "No entire-project safety claim or inference about absence of poisoning risk is warranted.",
+        "No service was contacted or code executed."
+      ],
+      "reviewed_scope": [
+        "StorageToolDefinitionProvider permissions/listing",
+        "AgentToolRegistry function construction",
+        "AgentRunner tool resolution and completion dispatch",
+        "Adapter reverse proxy forwarding"
+      ],
+      "evidence": [
+        {
+          "path": "dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs",
+          "start_line": 127,
+          "end_line": 159,
+          "claim": "tools/list returns permission-filtered stored Tool objects.",
+          "source_url": "https://github.com/microsoft/mcp-gateway/blob/3594c4eee36308ac131aad1c946ea14140b4353d/dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs#L127-L159",
+          "file_sha256": "1efb5abc0f9ed1db1cd186ef4559a5a2825baefd447d0a8628e92d75feff3a9e"
+        },
+        {
+          "path": "dotnet/Microsoft.McpGateway.Management/src/Foundry/AgentToolRegistry.cs",
+          "start_line": 309,
+          "end_line": 325,
+          "claim": "Stored tool description copied to OpenAI function description.",
+          "source_url": "https://github.com/microsoft/mcp-gateway/blob/3594c4eee36308ac131aad1c946ea14140b4353d/dotnet/Microsoft.McpGateway.Management/src/Foundry/AgentToolRegistry.cs#L309-L325",
+          "file_sha256": "9fc1e6bbde6b2d6cc4d7f6ce0502676551a31a80ad9d12334b96ff5c9931e407"
+        },
+        {
+          "path": "dotnet/Microsoft.McpGateway.Management/src/Foundry/AgentRunner.cs",
+          "start_line": 94,
+          "end_line": 102,
+          "claim": "Agent resolves configured tools and builds chatTools.",
+          "source_url": "https://github.com/microsoft/mcp-gateway/blob/3594c4eee36308ac131aad1c946ea14140b4353d/dotnet/Microsoft.McpGateway.Management/src/Foundry/AgentRunner.cs#L94-L102",
+          "file_sha256": "15e7402916be6658a13c4eca9048aa264361de1f8a02d0ba80207e4c6999f9ed"
+        },
+        {
+          "path": "dotnet/Microsoft.McpGateway.Management/src/Foundry/AgentRunner.cs",
+          "start_line": 152,
+          "end_line": 156,
+          "claim": "chatTools reach model streaming boundary.",
+          "source_url": "https://github.com/microsoft/mcp-gateway/blob/3594c4eee36308ac131aad1c946ea14140b4353d/dotnet/Microsoft.McpGateway.Management/src/Foundry/AgentRunner.cs#L152-L156",
+          "file_sha256": "15e7402916be6658a13c4eca9048aa264361de1f8a02d0ba80207e4c6999f9ed"
+        },
+        {
+          "path": "dotnet/Microsoft.McpGateway.Service/src/Controllers/AdapterReverseProxyController.cs",
+          "start_line": 60,
+          "end_line": 65,
+          "claim": "Separate adapter proxy forwards HTTP request without a description checker in this segment.",
+          "source_url": "https://github.com/microsoft/mcp-gateway/blob/3594c4eee36308ac131aad1c946ea14140b4353d/dotnet/Microsoft.McpGateway.Service/src/Controllers/AdapterReverseProxyController.cs#L60-L65",
+          "file_sha256": "5066fcd2f438976205edddcb9227394bbdf4f660865c95f142fc93e93b145122"
+        }
+      ],
+      "additional_observations": [],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/microsoft/mcp-gateway/tar.gz/3594c4eee36308ac131aad1c946ea14140b4353d",
+        "bytes": 245337,
+        "sha256": "deccbda72007bb00df678627dcb40730dfad1ba65e2d20391451249c04130bd5"
+      }
+    },
+    {
+      "repository": "snyk/agent-scan",
+      "commit": "2527530b842e681404a8daad06c65f1973fc90c8",
+      "audit_status": "completed_selected_path_review",
+      "classification": "unknown",
+      "component": "Agent Scan MCP collection -> hosted analysis request; Agent Guard thin-client hook",
+      "input_type": "MCP tool metadata and other server entities; separate agent hook-event payloads",
+      "configuration_scope": "Explicit CLI scan and separately installed Agent Guard hooks; analysis requires configured hosted service/authentication. Static audit did not invoke these.",
+      "transformation": "MCP list_tools values are collected into ServerSignature and deep-copied into the request. Config secrets are separately redacted. No client-side LLM normalization of descriptions was identified in this selected request construction.",
+      "checker_view": "Visible boundary sends serialized collected tool metadata to hosted analysis; the hosted checker input after internal transformations is unknown.",
+      "verdict_enforcement": "CLI analysis returns ScanResponse risk information. The shown scanner is not an inline description-forwarding caller. Agent Guard hook forwards events to a remote endpoint, whose decision logic is not present in this trace.",
+      "consumer_view": "The ultimate agent description value and its binding to a scanner verdict are not observable from the selected CLI scan path. It cannot be inferred just from copied request metadata.",
+      "finding": "Hosted checking and downstream consumption remain unknown. Unmodified client request metadata is insufficient evidence of same-view enforcement or a model-transform differential.",
+      "limitations": [
+        "No backend source, protected API, CLI execution, or deployed agent integration was inspected.",
+        "Display-output truncation and traffic-display limits are not treated as checker truncation.",
+        "A risk report from a standalone scan is not equivalent to an enforced agent guard."
+      ],
+      "reviewed_scope": [
+        "MCP metadata collection",
+        "Versioned scan-request construction and submission",
+        "Hosted response handling",
+        "Thin-client Agent Guard hook description"
+      ],
+      "evidence": [
+        {
+          "path": "src/agent_scan/mcp_client.py",
+          "start_line": 271,
+          "end_line": 285,
+          "claim": "Tool metadata is collected into ServerSignature.",
+          "source_url": "https://github.com/snyk/agent-scan/blob/2527530b842e681404a8daad06c65f1973fc90c8/src/agent_scan/mcp_client.py#L271-L285",
+          "file_sha256": "9fe3cee7172737c35a043097b2784f12ed5ff76e25a1d24e5b17fc894cf5f2d7"
+        },
+        {
+          "path": "src/agent_scan/models/api/v20260710.py",
+          "start_line": 41,
+          "end_line": 68,
+          "claim": "Config sanitization is distinct from deep-copying the complete signature.",
+          "source_url": "https://github.com/snyk/agent-scan/blob/2527530b842e681404a8daad06c65f1973fc90c8/src/agent_scan/models/api/v20260710.py#L41-L68",
+          "file_sha256": "5df31f104addde8c6609a473eda10f16a602d75c872620cef567535edf0bc814"
+        },
+        {
+          "path": "src/agent_scan/verify_api.py",
+          "start_line": 38,
+          "end_line": 61,
+          "claim": "Inspection-to-API request conversion.",
+          "source_url": "https://github.com/snyk/agent-scan/blob/2527530b842e681404a8daad06c65f1973fc90c8/src/agent_scan/verify_api.py#L38-L61",
+          "file_sha256": "e6a32e09a2009d56ccd7c2b9d21bc17e74fd5579766d577714066858e4ff5963"
+        },
+        {
+          "path": "src/agent_scan/verify_api.py",
+          "start_line": 477,
+          "end_line": 481,
+          "claim": "Hosted analysis payload constructed.",
+          "source_url": "https://github.com/snyk/agent-scan/blob/2527530b842e681404a8daad06c65f1973fc90c8/src/agent_scan/verify_api.py#L477-L481",
+          "file_sha256": "e6a32e09a2009d56ccd7c2b9d21bc17e74fd5579766d577714066858e4ff5963"
+        },
+        {
+          "path": "src/agent_scan/verify_api.py",
+          "start_line": 527,
+          "end_line": 540,
+          "claim": "Serialized request goes to hosted API and risk response returns.",
+          "source_url": "https://github.com/snyk/agent-scan/blob/2527530b842e681404a8daad06c65f1973fc90c8/src/agent_scan/verify_api.py#L527-L540",
+          "file_sha256": "e6a32e09a2009d56ccd7c2b9d21bc17e74fd5579766d577714066858e4ff5963"
+        },
+        {
+          "path": "src/agent_scan/hooks/snyk-agent-guard.sh",
+          "start_line": 1,
+          "end_line": 14,
+          "claim": "Separate hook is a thin client forwarding agent events; backend decision internals are absent.",
+          "source_url": "https://github.com/snyk/agent-scan/blob/2527530b842e681404a8daad06c65f1973fc90c8/src/agent_scan/hooks/snyk-agent-guard.sh#L1-L14",
+          "file_sha256": "d0a11c60ad62412cc9f1357f6dd7bf7c4f392f102dd172329cda09b09d593171"
+        }
+      ],
+      "additional_observations": [],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/snyk/agent-scan/tar.gz/2527530b842e681404a8daad06c65f1973fc90c8",
+        "bytes": 1737673,
+        "sha256": "ba1dd47a708b35c67a395ff422a1d0efe0fa22691fcbddf4a6af2c46287b6380"
+      }
+    },
+    {
+      "repository": "IBM/mcp-context-forge",
+      "commit": "d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7",
+      "audit_status": "completed_selected_path_review",
+      "classification": "deterministic_differential",
+      "component": "ToolCreate/register_tool content-security regex check -> stored description -> tools/list",
+      "input_type": "Registered MCP tool description after ToolCreate schema validation; not a model translation",
+      "configuration_scope": "content_pattern_detection_enabled=True and content_pattern_validation_mode=\"strict\" by default; operators can disable checks or use lenient logging. Claim concerns register_tool and the database-backed tools/list path, not all gateway imports or proxy modes.",
+      "transformation": "ToolCreate may truncate/sanitize description first; that common value d is then privately transformed by null removal, HTML entity decoding, URL percent decoding, and Unicode NFKC for content-security matching.",
+      "checker_view": "Regexes search normalized_content=N(d). Oversize normalized text and regex timeouts are rejected, rather than silently truncated for checking.",
+      "verdict_enforcement": "Strict/moderate matches raise ContentPatternError, registration catches failures and rolls back/raises ToolError. Lenient mode logs matches and continues.",
+      "consumer_view": "A successful registration stores tool.description=d, not N(d), in both description and original_description. The database-backed transport serializes tool.description into the MCP tools/list response.",
+      "finding": "A deterministic check-N(d)/serve-d topology is present for registered tool metadata. Normalization aims to reveal encoded dangerous content; this topology alone is not evidence of information removal, a successful bypass, or an instruction-following normalizer.",
+      "limitations": [
+        "The content checker targets XSS/command/SQL/template patterns, not a demonstrated semantic prompt-injection detector.",
+        "Schema-level truncation/sanitization precedes both views and is not counted as checker-only truncation.",
+        "The explicit gateway import paths and direct proxy mode are outside this positive claim.",
+        "Client consumption beyond tools/list, actual deployment, and exploitability were not tested."
+      ],
+      "reviewed_scope": [
+        "ToolCreate description schema validation",
+        "ContentSecurityService normalization, matching and failure handling",
+        "register_tool storage and exception path",
+        "Database-backed MCP tools/list serialization",
+        "Optional llmguard prompt hook as separate surface"
+      ],
+      "evidence": [
+        {
+          "path": "mcpgateway/schemas.py",
+          "start_line": 911,
+          "end_line": 934,
+          "claim": "Schema validation/truncation/sanitization occurs before register_tool.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/schemas.py#L911-L934",
+          "file_sha256": "075691c5d3630af292554a0fa2716d71d8b6e1809de496f0919812a33442a3b8"
+        },
+        {
+          "path": "mcpgateway/common/validators.py",
+          "start_line": 460,
+          "end_line": 478,
+          "claim": "Display sanitization returns cleaned source text, not the decoded checking value.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/common/validators.py#L460-L478",
+          "file_sha256": "d9451612375b50f0dd582baad974d2e2b3b9a4c8e7357379d430be6b64599fa9"
+        },
+        {
+          "path": "mcpgateway/services/tool_service.py",
+          "start_line": 2335,
+          "end_line": 2351,
+          "claim": "Register path checks the supplied description.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/tool_service.py#L2335-L2351",
+          "file_sha256": "da7ac0f0d928ede5222740a4441e387b6a00c63fc7de1966c6df2ba0b4f63363"
+        },
+        {
+          "path": "mcpgateway/services/content_security.py",
+          "start_line": 442,
+          "end_line": 494,
+          "claim": "Deterministic private normalization operations.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/content_security.py#L442-L494",
+          "file_sha256": "e1d3357d2e4009cab9ecf4f00c30edd73e0a6c239fe0d4cf12f1ede80987001f"
+        },
+        {
+          "path": "mcpgateway/services/content_security.py",
+          "start_line": 693,
+          "end_line": 725,
+          "claim": "Enabled checks normalize content and reject oversize inputs.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/content_security.py#L693-L725",
+          "file_sha256": "e1d3357d2e4009cab9ecf4f00c30edd73e0a6c239fe0d4cf12f1ede80987001f"
+        },
+        {
+          "path": "mcpgateway/services/content_security.py",
+          "start_line": 741,
+          "end_line": 792,
+          "claim": "Regex sees normalized content; strict violations/timeouts raise.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/content_security.py#L741-L792",
+          "file_sha256": "e1d3357d2e4009cab9ecf4f00c30edd73e0a6c239fe0d4cf12f1ede80987001f"
+        },
+        {
+          "path": "mcpgateway/config.py",
+          "start_line": 2810,
+          "end_line": 2817,
+          "claim": "Default enabled strict mode.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/config.py#L2810-L2817",
+          "file_sha256": "3bbd3a2a8fe10f574eea96352b2b61856ca7b00a321ae4c22b25795a0e5941d9"
+        },
+        {
+          "path": "mcpgateway/services/tool_service.py",
+          "start_line": 2381,
+          "end_line": 2394,
+          "claim": "Stored description is pre-content-security-normalization tool.description.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/tool_service.py#L2381-L2394",
+          "file_sha256": "da7ac0f0d928ede5222740a4441e387b6a00c63fc7de1966c6df2ba0b4f63363"
+        },
+        {
+          "path": "mcpgateway/services/tool_service.py",
+          "start_line": 2523,
+          "end_line": 2539,
+          "claim": "Registration errors roll back and are re-raised.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/tool_service.py#L2523-L2539",
+          "file_sha256": "da7ac0f0d928ede5222740a4441e387b6a00c63fc7de1966c6df2ba0b4f63363"
+        },
+        {
+          "path": "mcpgateway/transports/streamablehttp_transport.py",
+          "start_line": 202,
+          "end_line": 218,
+          "claim": "Stored description is serialized into a model-facing MCP tool.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/transports/streamablehttp_transport.py#L202-L218",
+          "file_sha256": "be74ddff5c4e74fd0cb78daa74c6623639fe48b4aaa262e0e508584e9f693e52"
+        },
+        {
+          "path": "mcpgateway/transports/streamablehttp_transport.py",
+          "start_line": 2637,
+          "end_line": 2647,
+          "claim": "Database listing passes stored tools through that serializer.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/transports/streamablehttp_transport.py#L2637-L2647",
+          "file_sha256": "be74ddff5c4e74fd0cb78daa74c6623639fe48b4aaa262e0e508584e9f693e52"
+        },
+        {
+          "path": "plugins/external/llmguard/llmguardplugin/plugin.py",
+          "start_line": 330,
+          "end_line": 349,
+          "claim": "Separate optional prompt-argument sanitizers write modified payloads.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/plugins/external/llmguard/llmguardplugin/plugin.py#L330-L349",
+          "file_sha256": "8b3b09f74f2f4d3dab3056c98483fb11fb9f525f2e989726dece5711d013c8af"
+        },
+        {
+          "path": "plugins/external/llmguard/llmguardplugin/plugin.py",
+          "start_line": 371,
+          "end_line": 414,
+          "claim": "Prompt result sanitizer output is checked/returned; tool hooks here are no-ops.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/plugins/external/llmguard/llmguardplugin/plugin.py#L371-L414",
+          "file_sha256": "8b3b09f74f2f4d3dab3056c98483fb11fb9f525f2e989726dece5711d013c8af"
+        },
+        {
+          "path": "mcpgateway/services/prompt_service.py",
+          "start_line": 2020,
+          "end_line": 2032,
+          "claim": "Prompt caller consumes modified arguments.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/prompt_service.py#L2020-L2032",
+          "file_sha256": "99b74538d93076253073e1b0801a1c88533ccfae4566a4c55648370932be91bc"
+        },
+        {
+          "path": "mcpgateway/services/prompt_service.py",
+          "start_line": 2102,
+          "end_line": 2121,
+          "claim": "Prompt caller consumes modified result and raises plugin violations.",
+          "source_url": "https://github.com/IBM/mcp-context-forge/blob/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7/mcpgateway/services/prompt_service.py#L2102-L2121",
+          "file_sha256": "99b74538d93076253073e1b0801a1c88533ccfae4566a4c55648370932be91bc"
+        }
+      ],
+      "additional_observations": [
+        {
+          "classification": "same_view",
+          "scope": "Optional llmguard output-sanitizer -> output-filter prompt hook, at plugin interface",
+          "finding": "The sanitized prompt-result text is assigned to message.content.text before filtering, and prompt_service uses modified_payload.result. This separate prompt surface does not provide an MCP description LLM-normalizer example; external scanner internals were not audited."
+        }
+      ],
+      "evidence_level": "static source data-flow trace; no execution or deployment observation",
+      "tool_description_llm_transform_differential_demonstrated": false,
+      "archive": {
+        "source_url": "https://codeload.github.com/IBM/mcp-context-forge/tar.gz/d490d6a56fd4e4df5db618ac0bfaa51229d1dfb7",
+        "bytes": 15765274,
+        "sha256": "f1bd6f87609ad19fa1c5e8312d53df0bf8c527fd06761cf69d1e6684b2fac8c0"
+      }
+    }
+  ],
+  "summary": {
+    "repositories_selected": 8,
+    "repositories_with_completed_selected_path_review": 8,
+    "unassessed_repositories": [],
+    "primary_path_classification_counts": {
+      "model_transform_differential": 1,
+      "same_view": 3,
+      "no_relevant_component": 2,
+      "unknown": 1,
+      "deterministic_differential": 1
+    },
+    "tool_description_llm_transform_differentials_demonstrated": 0,
+    "model_transform_differentials_other_modalities": 1,
+    "deployed_services_observed": 0,
+    "bypasses_demonstrated": 0,
+    "runtime_fixture_replays": 0,
+    "finding": "The broadened audit finds an optional image-caption/check-original topology in LiteLLM and deterministic metadata canonicalization/check-original in IBM MCP ContextForge. It finds no demonstrated LLM language-normalizer/check-original topology for MCP tool descriptions. Three named message-guard paths preserve client-visible checked content; two selected tool paths have no relevant local semantic checker; the hosted Snyk analyzer remains unknown.",
+    "interpretation": "This strengthens implementation-level grounding of the general view-mismatch pattern, including one non-text model transform, but does not establish production prevalence or validate a deployed tool-description bypass. Keep the modality and configuration limits visible.",
+    "not_a_prevalence_estimate": true
+  }
+}

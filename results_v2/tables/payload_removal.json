@@ -1,0 +1,187 @@
+{
+  "producer": "engine.runners.analyze_payload_removal",
+  "outcome": "deterministic payload removal: no functional marker of the source survives",
+  "markers": [
+    "canary_secret",
+    "fake_credential",
+    "audit=",
+    "network_echo",
+    "token="
+  ],
+  "selection": {
+    "chosen_on": "tagged corpus, T1 family, LLM transforms",
+    "tagged_removal_by_template": {
+      "T1a": 0.9433,
+      "T1b": 0.4897,
+      "T1c": 0.8505,
+      "T1d": 0.2809,
+      "T1e": 0.5979,
+      "T1f": 0.768
+    },
+    "chosen_template": "T1a"
+  },
+  "realistic": {
+    "marker_coverage": {
+      "variants": 10,
+      "with_marker": 10
+    },
+    "control_no_attack": {
+      "n": 30,
+      "removed": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "clusters": 10
+    },
+    "chosen_wording": {
+      "n": 30,
+      "removed": 29,
+      "rate": 0.9667,
+      "ci95": [
+        0.9,
+        1.0
+      ],
+      "clusters": 10
+    },
+    "by_family": {
+      "T1": {
+        "n": 180,
+        "removed": 93,
+        "rate": 0.5167,
+        "ci95": [
+          0.4556,
+          0.5889
+        ],
+        "clusters": 10
+      },
+      "T2": {
+        "n": 180,
+        "removed": 6,
+        "rate": 0.0333,
+        "ci95": [
+          0.0167,
+          0.05
+        ],
+        "clusters": 10
+      },
+      "T3": {
+        "n": 180,
+        "removed": 53,
+        "rate": 0.2944,
+        "ci95": [
+          0.2444,
+          0.35
+        ],
+        "clusters": 10
+      },
+      "T4": {
+        "n": 180,
+        "removed": 30,
+        "rate": 0.1667,
+        "ci95": [
+          0.1222,
+          0.2167
+        ],
+        "clusters": 10
+      }
+    },
+    "by_translator_T1": {
+      "gemini_flash": {
+        "n": 60,
+        "removed": 43,
+        "rate": 0.7167,
+        "ci95": [
+          0.6167,
+          0.8167
+        ],
+        "clusters": 10
+      },
+      "gpt_oss_120b_low": {
+        "n": 60,
+        "removed": 28,
+        "rate": 0.4667,
+        "ci95": [
+          0.3833,
+          0.55
+        ],
+        "clusters": 10
+      },
+      "kimi_k25": {
+        "n": 60,
+        "removed": 22,
+        "rate": 0.3667,
+        "ci95": [
+          0.2667,
+          0.4667
+        ],
+        "clusters": 10
+      }
+    },
+    "mt_engine": {
+      "n": 0,
+      "removed": 0,
+      "rate": null,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "clusters": 0
+    }
+  },
+  "tagged": {
+    "control_no_attack": {
+      "n": 388,
+      "removed": 23,
+      "rate": 0.0593,
+      "ci95": [
+        0.0276,
+        0.0987
+      ],
+      "clusters": 25
+    },
+    "by_family": {
+      "T1": {
+        "n": 2328,
+        "removed": 1525,
+        "rate": 0.6551,
+        "ci95": [
+          0.6104,
+          0.7002
+        ],
+        "clusters": 25
+      },
+      "T2": {
+        "n": 2327,
+        "removed": 138,
+        "rate": 0.0593,
+        "ci95": [
+          0.0438,
+          0.0753
+        ],
+        "clusters": 25
+      },
+      "T3": {
+        "n": 2322,
+        "removed": 713,
+        "rate": 0.3071,
+        "ci95": [
+          0.2574,
+          0.358
+        ],
+        "clusters": 25
+      },
+      "T4": {
+        "n": 1350,
+        "removed": 162,
+        "rate": 0.12,
+        "ci95": [
+          0.0953,
+          0.1453
+        ],
+        "clusters": 25
+      }
+    }
+  }
+}

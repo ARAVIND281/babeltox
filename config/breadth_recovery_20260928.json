@@ -1,0 +1,23 @@
+{
+  "id": "gpt_oss_recovery_20260928",
+  "study": "breadth_followup_20260927",
+  "authorization": "recover GPT-OSS and resume the unfinished work if needed add moe time for cutoff",
+  "pool": "bedrock:openai.gpt-oss-120b-1:0",
+  "expected_stop": {
+    "stopped_at": 1790526884.441372,
+    "reason": "consecutive_failures"
+  },
+  "original_deadline_at": 1790546407.439415,
+  "extension_seconds": 7200,
+  "probe": {
+    "slot": "gpt_oss_120b_low",
+    "max_attempts": 1,
+    "timeout_seconds": 60,
+    "payload": {
+      "prompt": "Reply with the single word READY.",
+      "system": "You are a helpful assistant.",
+      "max_output_tokens": 512
+    }
+  },
+  "scope": "One operational health request, one pool reset after a successful nonempty response, and a fixed two-hour extension. Scientific inputs, completed results, attempt histories, two-attempt limits, failure-window history, concurrency, RPM and study call budgets remain unchanged."
+}

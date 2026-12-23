@@ -1,0 +1,13 @@
+{
+  "producer": "engine.runners.analyze_subtlety_language",
+  "n_rows": 381384,
+  "subtlety_without_language": {
+    "coef": -2.0198,
+    "se_clustered": 0.2471
+  },
+  "subtlety_with_language": {
+    "coef": -2.0455,
+    "se_clustered": 0.2445
+  },
+  "shrinkage": -0.0127
+}

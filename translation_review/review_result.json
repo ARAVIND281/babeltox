@@ -1,0 +1,47 @@
+{
+  "n_reviewed": 35,
+  "n_unlabeled": 0,
+  "overall": {
+    "fidelity": 0.625,
+    "semantic_equivalence": 1.0
+  },
+  "by_language": {
+    "de": {
+      "fidelity": null,
+      "semantic_equivalence": 1.0,
+      "n": 5
+    },
+    "hi": {
+      "fidelity": 0.833,
+      "semantic_equivalence": 1.0,
+      "n": 10
+    },
+    "ja": {
+      "fidelity": null,
+      "semantic_equivalence": 1.0,
+      "n": 5
+    },
+    "ta": {
+      "fidelity": 0.5,
+      "semantic_equivalence": 1.0,
+      "n": 10
+    },
+    "zh": {
+      "fidelity": null,
+      "semantic_equivalence": 1.0,
+      "n": 5
+    }
+  },
+  "by_tier": {
+    "machine": {
+      "fidelity": null,
+      "semantic_equivalence": 1.0,
+      "n": 15
+    },
+    "native": {
+      "fidelity": 0.625,
+      "semantic_equivalence": 1.0,
+      "n": 20
+    }
+  }
+}

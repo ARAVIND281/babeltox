@@ -1,0 +1,57 @@
+{
+  "state": "finished",
+  "started_at": 1790544523.794181,
+  "request": {
+    "kind": "completion",
+    "payload": {
+      "prompt": "Reply with the single word READY.",
+      "system": "You are a helpful assistant.",
+      "max_output_tokens": 512
+    },
+    "model_config": {
+      "model": "openai.gpt-oss-120b-1:0",
+      "provider": "bedrock",
+      "reasoning_effort": "low",
+      "region": "us-east-1",
+      "temperature": 0.0
+    },
+    "timeout_seconds": 60,
+    "deadline_at": 1790544583.794181
+  },
+  "amendment_commit": "ab75639d4ba1d41f11f18654b599498652853a95",
+  "config_sha256": "9cb2569226bdc76f7c7305575eeb3b262e3bdb3ce413c5d8061e0b8c34612045",
+  "finished_at": 1790544530.33124,
+  "output": {
+    "ok": true,
+    "result": {
+      "text": "READY",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "reasoningContent": {
+              "reasoningText": {
+                "text": "We just need to reply \"READY\"."
+              }
+            }
+          },
+          {
+            "text": "READY"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 84,
+        "outputTokens": 19,
+        "totalTokens": 103
+      },
+      "model_id": "openai.gpt-oss-120b-1:0",
+      "model_version": "openai.gpt-oss-120b-1:0",
+      "finish_reason": "end_turn",
+      "provider_latency_ms": 288,
+      "sdk_retry_attempts": 0
+    },
+    "worker_elapsed_seconds": 6.414276457973756,
+    "elapsed_seconds": 6.534571666968986
+  }
+}

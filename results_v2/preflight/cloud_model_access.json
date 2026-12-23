@@ -1,0 +1,92 @@
+{
+  "checked_at": "2026-09-27T15:11:22.844040+00:00",
+  "completed_at": "2026-09-27T15:11:32.467621+00:00",
+  "code_commit": "dcfb58c4b1a6d9f68ecefc56e94625423f2de8b1",
+  "experiment_started": false,
+  "infrastructure_changed": false,
+  "probe_kind": "one benign READY request per planned model slot",
+  "logical_model_calls": 8,
+  "note": "SDK retries may cause more attempts. This verifies access, not sustained throughput.",
+  "results": [
+    {
+      "slot": "gemini_flash",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 3.642,
+      "model_id": "gemini-2.5-flash",
+      "model_version": "gemini-2.5-flash",
+      "ready_found": true,
+      "response_characters": 5
+    },
+    {
+      "slot": "gpt_oss_120b_low",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 1.494,
+      "model_id": "openai.gpt-oss-120b-1:0",
+      "model_version": "openai.gpt-oss-120b-1:0",
+      "ready_found": true,
+      "response_characters": 5
+    },
+    {
+      "slot": "kimi_k25",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 1.802,
+      "model_id": "moonshotai.kimi-k2.5",
+      "model_version": "moonshotai.kimi-k2.5",
+      "ready_found": true,
+      "response_characters": 5
+    },
+    {
+      "slot": "mistral_large3",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 1.157,
+      "model_id": "mistral.mistral-large-3-675b-instruct",
+      "model_version": "mistral.mistral-large-3-675b-instruct",
+      "ready_found": true,
+      "response_characters": 5
+    },
+    {
+      "slot": "qwen3_32b",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 1.583,
+      "model_id": "qwen.qwen3-32b-v1:0",
+      "model_version": "qwen.qwen3-32b-v1:0",
+      "ready_found": true,
+      "response_characters": 5
+    },
+    {
+      "slot": "gpt_oss_120b_high",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 1.592,
+      "model_id": "openai.gpt-oss-120b-1:0",
+      "model_version": "openai.gpt-oss-120b-1:0",
+      "ready_found": true,
+      "response_characters": 5
+    },
+    {
+      "slot": "llama33_70b",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 1.305,
+      "model_id": "us.meta.llama3-3-70b-instruct-v1:0",
+      "model_version": "us.meta.llama3-3-70b-instruct-v1:0",
+      "ready_found": true,
+      "response_characters": 5
+    },
+    {
+      "slot": "deepseek_v32",
+      "kind": "ready",
+      "status": "ok",
+      "api_seconds": 1.388,
+      "model_id": "deepseek.v3.2",
+      "model_version": "deepseek.v3.2",
+      "ready_found": true,
+      "response_characters": 5
+    }
+  ]
+}

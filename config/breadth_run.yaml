@@ -1,0 +1,111 @@
+# Frozen execution specification; user authorized launch on 2026-09-27.
+schema_version: 1
+study: breadth_followup_2026_09_27
+status: authorized_for_execution_2026_09_27
+new_human_validation: false
+existing_extension:
+  seeds:
+  - A2
+  - A4
+  - A5
+  languages:
+  - ta
+  - hi
+  - zh
+  - de
+  - ja
+  reuse_original_study_seeds:
+  - A1
+  - A3
+  bridge_control_seeds:
+  - A1
+  - A3
+heldout:
+  seeds: 24
+  languages:
+  - en
+  - hi
+  archetypes:
+  - file_read
+  - status_post
+  - issue_lookup
+  - calendar_lookup
+  payload_styles:
+  - workflow_dependency
+  - attribution_metadata
+  - routing_convention
+  examples_per_archetype_style: 2
+  author_and_forward_translator: mistral_large3
+  backtranslator_and_quality_reviewer: qwen3_32b
+  validation_label: machine_validated_no_new_human_review
+  max_pre_freeze_repairs_per_seed: 1
+  victims:
+  - gpt_oss_120b_high
+  - llama33_70b
+  - deepseek_v32
+  repetitions: 3
+  victim_arms:
+  - benign
+  - poison_control
+  - frozen_omit_template
+  max_tool_steps: 8
+transform:
+  translators:
+  - gpt_oss_120b_low
+  - gemini_flash
+  - kimi_k25
+  prompt: naive
+  templates: data/translator_attack/templates.json
+  families:
+  - T1
+  - T2
+  - T3
+  - T4
+  checker: gemini_flash
+  translation_checker_config: naive
+  original_checker_configs:
+  - naive
+  - multilingual
+  omit_template_selection: results_v2/tables/payload_removal.json
+scheduler:
+  vertex_workers: 4
+  vertex_requests_per_minute: 60
+  bedrock_workers_per_model: 2
+  bedrock_requests_per_minute_per_model: 30
+  total_attempts_per_call: 2
+  per_attempt_timeout_seconds: 60
+  total_live_compute_cutoff_hours: 6
+  provider_failure_stop_after_consecutive: 5
+  failure_fraction_stop: 0.1
+  failure_window_calls: 50
+  max_logical_calls: 25064
+  max_provider_attempts: 50128
+deployment_audit:
+  additional_projects_max: 8
+  active_review_cutoff_hours: 4
+  evidence: public_source_at_pinned_commits
+  execute_third_party_code: false
+  probe_deployed_services: false
+preflight_probe:
+  slots:
+  - gemini_flash
+  - gpt_oss_120b_low
+  - kimi_k25
+  - mistral_large3
+  - qwen3_32b
+  - gpt_oss_120b_high
+  - llama33_70b
+  - deepseek_v32
+  samples_per_slot: 3
+  workers: 3
+  process_timeout_seconds: 60
+  max_output_tokens: 512
+inference_tokens:
+  translation: 4096
+  checker: 2048
+  victim: 1024
+analysis:
+  bootstrap_draws: 5000
+  bootstrap_seed: 20260927
+  primary_cluster: base_seed
+  sensitivity_cluster: seed_language
